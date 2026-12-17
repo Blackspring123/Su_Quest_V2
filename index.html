@@ -402,7 +402,7 @@ body.winter-theme-active .toast{background:#fff;color:#173a58;border:1px solid #
       <div class="page-head"><div><div class="eyebrow">YOUR PROGRESS</div><h1>Thành tích học tập 📊</h1><p>Theo dõi nỗ lực và những cột mốc bạn đã đạt được.</p></div></div>
       <div class="stats-grid" id="statsGrid"></div>
       <div class="two-col" style="margin-top:18px"><div class="panel"><h3>Tiến độ từng bài</h3><div class="progress-list" id="bookProgress"></div></div><div class="panel"><h3>Huy hiệu của bạn</h3><div class="badge-list" id="badgeList"></div></div></div>
-      <div class="panel" style="margin-top:18px"><h3>Quản lý dữ liệu</h3><p class="muted" style="font-size:12px">Tiến độ đang được lưu trong bộ nhớ trình duyệt trên thiết bị này. Bạn có thể xuất bản sao hoặc khôi phục dữ liệu.</p><div class="button-row"><button class="secondary" id="exportData">⬇ Xuất tiến độ</button><label class="soft-btn" for="importFile" style="display:inline-flex;align-items:center;cursor:pointer">⬆ Nhập tiến độ</label><input id="importFile" type="file" accept="application/json" class="hide"><button class="danger-btn" id="resetData">Đặt lại tiến độ</button></div></div>
+      <div class="panel" style="margin-top:18px"><h3>Quản lý dữ liệu</h3><p class="muted" style="font-size:12px">Bản sao lưu bao gồm tiến độ học, XP, avatar đang dùng, avatar Noel đã sở hữu, kẹo sự kiện, năng lượng và theme đã mở khóa/đang trang bị.</p><div class="button-row"><button class="secondary" id="exportData">⬇ Xuất tiến độ</button><label class="soft-btn" for="importFile" style="display:inline-flex;align-items:center;cursor:pointer">⬆ Nhập tiến độ</label><input id="importFile" type="file" accept="application/json" class="hide"><button class="danger-btn" id="resetData">Đặt lại tiến độ</button></div></div>
     </section>
   </main>
 </div>
@@ -968,11 +968,21 @@ mcq('Nhận định nào khái quát đúng nhất bài học kết hợp sức 
 lessons.find(l=>l.id==='l95').qs[5].source='Tình huống: Một bài đăng trên mạng xã hội khẳng định về chủ quyền biển đảo nhưng không dẫn nguồn tư liệu, văn bản pháp lí hoặc xuất xứ. Hãy đánh giá cách kiểm chứng thông tin.';
 lessons.forEach(l=>l.qs.forEach((q,i)=>{q.uid=`${l.id}-q${i+1}`;q.lessonId=l.id;}));
 const STORAGE_KEY='suQuest_v2_progress';
+const FULL_BACKUP_KEY='suQuest_v2_full_autosnapshot';
+const BACKUP_FORMAT='su-quest-full-backup';
 const todayKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const defaultState=()=>({xp:0,completed:[],studied:[],challengeDone:[],mistakes:[],attempted:0,correct:0,streak:0,lastStudy:'',hearts:5,heartDay:todayKey(),lessonScores:{},sessions:0,avatar:'🧑‍🎓'});
+function isValidProgress(data){return !!data&&typeof data==='object'&&!Array.isArray(data)&&Array.isArray(data.completed)&&typeof data.xp==='number';}
+function readFullAutoBackup(){try{const raw=localStorage.getItem(FULL_BACKUP_KEY);if(!raw)return null;const data=JSON.parse(raw);return data&&data.format===BACKUP_FORMAT&&data.version>=1?data:null;}catch(e){console.warn('Không đọc được bản sao lưu tự động',e);return null;}}
+const previousAutoBackup=readFullAutoBackup();
 let state=defaultState();
-try{const saved=localStorage.getItem(STORAGE_KEY);if(saved)state={...defaultState(),...JSON.parse(saved)};}catch(e){console.warn('Không đọc được tiến độ cũ',e)}
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){console.warn('Trình duyệt không cho lưu dữ liệu',e);toast('Không thể lưu tự động trong chế độ xem trước. Hãy mở bằng Safari hoặc Chrome.')}}
+try{
+ const saved=localStorage.getItem(STORAGE_KEY);
+ if(saved){const parsed=JSON.parse(saved);if(isValidProgress(parsed))state={...defaultState(),...parsed};else if(previousAutoBackup&&isValidProgress(previousAutoBackup.state))state={...defaultState(),...previousAutoBackup.state};}
+ else if(previousAutoBackup&&isValidProgress(previousAutoBackup.state))state={...defaultState(),...previousAutoBackup.state};
+}catch(e){console.warn('Không đọc được tiến độ cũ; sẽ thử bản sao lưu tự động',e);if(previousAutoBackup&&isValidProgress(previousAutoBackup.state))state={...defaultState(),...previousAutoBackup.state};}
+function saveAutomaticBackup(){try{if(typeof winterData==='undefined')return;localStorage.setItem(FULL_BACKUP_KEY,JSON.stringify({format:BACKUP_FORMAT,version:1,savedAt:new Date().toISOString(),state,winterData}));}catch(e){console.warn('Không thể cập nhật bản sao lưu tự động',e);}}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));saveAutomaticBackup();}catch(e){console.warn('Trình duyệt không cho lưu dữ liệu',e);toast('Không thể lưu tự động trong chế độ xem trước. Hãy mở bằng Safari hoặc Chrome.')}}
 function normalize(s){return String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();}
 function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -1021,8 +1031,44 @@ function addTutorResult(lesson,excerpt){const box=$('#chatBox');const input=$('#
 function answerTutor(){const input=$('#tutorInput');const raw=input.value.trim();if(!raw)return;addBubble(raw,'user');input.value='';const query=normalize(raw);const stop=new Set('vi sao tai the va la cua cho voi trong mot nhung cac da duoc bi du dang khi thi ma co tu den tu dau nao gi day khong nhu ve hay neu can duoc'.split(' '));let terms=query.split(' ').filter(t=>t.length>2&&!stop.has(t));if(!terms.length){addBubble('Bạn thử nhập một từ khóa cụ thể hơn nhé, chẳng hạn “17-2-1979”, “Đại hội VI”, “WTO” hoặc “biên giới Tây Nam”.');return;}const scored=lessons.map((l,index)=>{const fields=[{kind:'title',text:l.title,w:9},{kind:'subtitle',text:l.subtitle,w:6},...l.notes.map(text=>({kind:'note',text,w:4})),...l.keys.map(text=>({kind:'key',text,w:4})),...l.cards.map(c=>({kind:'card',text:c.join(' '),w:2})),...l.qs.map(q=>({kind:'question',text:(q.prompt||'')+' '+(q.explain||''),w:1}))].map(f=>({...f,n:normalize(f.text)}));let found=0,score=0;for(const term of terms){const matches=fields.filter(f=>f.n.includes(term));if(matches.length){found++;score+=Math.max(...matches.map(f=>f.w));}}const coverage=found/terms.length;if(query.length>=4&&fields.some(f=>f.n.includes(query)))score+=12;if(terms.length>=3&&coverage<.5)score*=coverage;return {l,index,fields,found,coverage,score};}).filter(x=>x.found>0).sort((a,b)=>b.score-a.score||b.coverage-a.coverage||a.index-b.index);if(!scored.length||scored[0].coverage<.34){addBubble('Mình chưa tìm thấy bài nhỏ khớp đủ rõ với từ khóa này. Bạn thử rút gọn thành một mốc thời gian, tên sự kiện hoặc khái niệm lịch sử nhé.');return;}const best=scored[0];const noteFields=best.fields.filter(f=>f.kind==='note'||f.kind==='key'||f.kind==='card');const excerpt=noteFields.map(f=>({text:f.text,score:terms.reduce((n,t)=>n+(f.n.includes(t)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score)[0]?.text||best.fields.find(f=>f.kind==='question'&&terms.some(t=>f.n.includes(t)))?.text||best.l.subtitle;addTutorResult(best.l,excerpt);}
 function modal(title,body,actions=''){const b=$('#modalBackdrop'),c=$('#modalContent');c.innerHTML=`<h3>${title}</h3>${body}<div class="button-row" style="justify-content:flex-end;margin-top:17px">${actions||'<button class="primary" id="closeModal">Đóng</button>'}</div>`;b.classList.add('show');}
 function closeModal(){$('#modalBackdrop').classList.remove('show')}
-function exportProgress(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='su-quest-tien-do.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('Đã xuất bản sao tiến độ.');}
-function importProgress(file){const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(r.result);if(!data||!Array.isArray(data.completed)||typeof data.xp!=='number')throw new Error('invalid');state={...defaultState(),...data};save();renderStats();toast('Đã khôi phục tiến độ.');}catch(e){toast('Tệp tiến độ không hợp lệ.')}};r.readAsText(file);}
+function exportProgress(){
+ winterRefreshEnergy();
+ const backup={format:'su-quest-backup',version:2,exportedAt:new Date().toISOString(),state,winterData};
+ const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='su-quest-sao-luu-day-du.json';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ toast('Đã xuất bản sao đầy đủ: tiến độ, kẹo, avatar và theme!');
+}
+function importProgress(file){
+ const r=new FileReader();
+ r.onload=()=>{
+  try{
+   const data=JSON.parse(r.result);
+   if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('invalid-file');
+   const isFullBackup=data.format==='su-quest-backup'&&data.version>=2;
+   const importedState=isFullBackup?data.state:data;
+   if(!isValidProgress(importedState))throw new Error('invalid-progress');
+   const nextState={...defaultState(),...importedState};
+   ['completed','studied','challengeDone','mistakes'].forEach(key=>{if(!Array.isArray(nextState[key]))nextState[key]=[];});
+   if(!nextState.lessonScores||typeof nextState.lessonScores!=='object'||Array.isArray(nextState.lessonScores))nextState.lessonScores={};
+   let nextWinter=winterData;
+   if(isFullBackup){
+    if(!data.winterData||typeof data.winterData!=='object'||Array.isArray(data.winterData))throw new Error('invalid-event-data');
+    nextWinter=normalizeWinterData(data.winterData);
+   }
+   state=nextState;
+   winterData=nextWinter;
+   save();saveWinter();
+   winterRun=null;winterPreviewOpen=false;$('#winterPreviewBar')?.remove();
+   winterApplyTheme();updateTop();renderStats();renderHome();
+   if($('#view-event')?.classList.contains('active'))renderWinterHome();
+   toast(isFullBackup?'Đã khôi phục đầy đủ tiến độ, kẹo, avatar và theme!':'Đã nhập tiến độ cũ. Dữ liệu Noel trên thiết bị hiện tại được giữ nguyên.');
+  }catch(e){console.warn('Không thể nhập bản sao lưu',e);toast('Tệp sao lưu không hợp lệ hoặc bị thiếu dữ liệu.');}
+ };
+ r.onerror=()=>toast('Không thể đọc tệp sao lưu này.');
+ r.readAsText(file);
+}
 function startMistakeQuiz(){const qs=state.mistakes.map(id=>getAllQs().find(q=>q.uid===id)).filter(Boolean);if(qs.length)launchQuiz(qs,{mode:'mistakes',title:'Ôn lại lỗi sai'});}
 function getCurrentNextLesson(){const idx=lessons.findIndex(l=>!state.completed.includes(l.id)&&isUnlocked(l));return lessons[idx]||lessons[0]}
 
@@ -1038,9 +1084,25 @@ const WINTER_AVATARS=[
   {icon:'🎅',name:'Ông già Noel'}
 ];
 const winterDefault=()=>({candies:0,energy:WINTER_MAX_ENERGY,lastEnergyAt:Date.now(),ownedAvatars:[],themeOwned:false,themeEquipped:false});
+function isValidWinterData(data){return !!data&&typeof data==='object'&&!Array.isArray(data)&&Number.isFinite(Number(data.candies))&&Number.isFinite(Number(data.energy))&&Number.isFinite(Number(data.lastEnergyAt))&&Array.isArray(data.ownedAvatars)&&typeof data.themeOwned==='boolean'&&typeof data.themeEquipped==='boolean';}
+function normalizeWinterData(source){
+ const base={...winterDefault(),...(source&&typeof source==='object'&&!Array.isArray(source)?source:{})};
+ const candyNumber=Number(base.candies),energyNumber=Number(base.energy),lastEnergyNumber=Number(base.lastEnergyAt);
+ base.candies=Number.isFinite(candyNumber)?Math.max(0,Math.floor(candyNumber)):0;
+ base.energy=Number.isFinite(energyNumber)?Math.max(0,Math.min(WINTER_MAX_ENERGY,energyNumber)):WINTER_MAX_ENERGY;
+ base.lastEnergyAt=Number.isFinite(lastEnergyNumber)&&lastEnergyNumber>0?lastEnergyNumber:Date.now();
+ base.ownedAvatars=Array.isArray(base.ownedAvatars)?[...new Set(base.ownedAvatars.filter(icon=>typeof icon==='string'&&icon.trim()))]:[];
+ base.themeOwned=base.themeOwned===true||base.themeEquipped===true;
+ base.themeEquipped=base.themeOwned&&base.themeEquipped===true;
+ return base;
+}
 let winterData=winterDefault(),winterRun=null,winterPreviewOpen=false,winterMusicOn=false,winterMusicTimer=null,winterMusicIndex=0,winterMusicGain=null;
-try{const raw=localStorage.getItem(WINTER_STORAGE_KEY);if(raw){const saved=JSON.parse(raw);winterData={...winterDefault(),...saved};winterData.candies=Math.max(0,Number(winterData.candies)||0);winterData.energy=Math.max(0,Math.min(WINTER_MAX_ENERGY,Number(winterData.energy)||0));if(!Array.isArray(winterData.ownedAvatars))winterData.ownedAvatars=[];}}catch(e){console.warn('Không đọc được dữ liệu sự kiện Noel',e)}
-function saveWinter(){try{localStorage.setItem(WINTER_STORAGE_KEY,JSON.stringify(winterData));}catch(e){console.warn('Không thể lưu dữ liệu sự kiện Noel',e);}}
+try{
+ const raw=localStorage.getItem(WINTER_STORAGE_KEY);
+ if(raw){const parsed=JSON.parse(raw);if(isValidWinterData(parsed))winterData=normalizeWinterData(parsed);else if(previousAutoBackup&&isValidWinterData(previousAutoBackup.winterData)){winterData=normalizeWinterData(previousAutoBackup.winterData);localStorage.setItem(WINTER_STORAGE_KEY,JSON.stringify(winterData));}else winterData=normalizeWinterData(parsed);}
+ else if(previousAutoBackup&&isValidWinterData(previousAutoBackup.winterData)){winterData=normalizeWinterData(previousAutoBackup.winterData);localStorage.setItem(WINTER_STORAGE_KEY,JSON.stringify(winterData));}
+}catch(e){console.warn('Không đọc được dữ liệu sự kiện Noel; thử khôi phục từ bản sao lưu tự động',e);if(previousAutoBackup&&isValidWinterData(previousAutoBackup.winterData))winterData=normalizeWinterData(previousAutoBackup.winterData);}
+function saveWinter(){try{localStorage.setItem(WINTER_STORAGE_KEY,JSON.stringify(winterData));saveAutomaticBackup();}catch(e){console.warn('Không thể lưu dữ liệu sự kiện Noel',e);}}
 function winterIsOpen(){return Date.now()<=WINTER_END;}
 function winterEligibleQuestions(){const learned=new Set([...(state.completed||[]),...(state.studied||[])]);return lessons.filter(l=>learned.has(l.id)).flatMap(l=>l.qs);}
 function winterRefreshEnergy(){if(winterData.energy>=WINTER_MAX_ENERGY){winterData.energy=WINTER_MAX_ENERGY;winterData.lastEnergyAt=Date.now();return;}const last=Number(winterData.lastEnergyAt)||Date.now();const elapsed=Date.now()-last;const recovered=Math.floor(elapsed/WINTER_RECHARGE_MS);if(recovered>0){const before=winterData.energy;winterData.energy=Math.min(WINTER_MAX_ENERGY,winterData.energy+recovered);winterData.lastEnergyAt=winterData.energy>=WINTER_MAX_ENERGY?Date.now():last+recovered*WINTER_RECHARGE_MS;if(before!==winterData.energy)saveWinter();}}
@@ -1132,7 +1194,7 @@ $('#librarySearch').addEventListener('input',e=>renderLibrary(e.target.value));
 $('#importFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(f)importProgress(f);e.target.value=''});
 $('#tutorSuggestions').innerHTML=['Vì sao phải Đổi mới năm 1986?','Mốc 17-2-1979','Ý nghĩa của việc gia nhập WTO','Bài học lấy dân làm gốc'].map(s=>`<button data-suggest="${esc(s)}">${esc(s)}</button>`).join('');
 // Khởi tạo giao diện.
-renderHome();renderLibrary();renderChallenges();renderMistakes();updateTop();winterApplyTheme();document.body.classList.add('home-view');winterUpdateTimers();setInterval(winterUpdateTimers,15000);
+renderHome();renderLibrary();renderChallenges();renderMistakes();updateTop();winterApplyTheme();document.body.classList.add('home-view');winterUpdateTimers();saveAutomaticBackup();setInterval(winterUpdateTimers,15000);
 </script>
 </body>
 </html>
