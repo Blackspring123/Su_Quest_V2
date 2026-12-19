@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="Sử Quest — hành trình học Lịch sử 12 Kết nối tri thức qua những bài học ngắn, câu hỏi tương tác và thử thách.">
-<title>Sử Quest 3.0.3 — Mùa Tuyết Kẹo Ngọt</title>
+<title>Sử Quest 3.1 — Mùa Tuyết Kẹo Ngọt</title>
 <style>
 /* ==========================================================================
    1. DESIGN TOKENS & BASE RESET
@@ -1359,6 +1359,586 @@ body.reduced-effects *, body.reduced-effects *:before, body.reduced-effects *:af
   animation: none !important;
   transition-duration: .05s !important;
 }
+
+/* ==========================================================================
+   THƯ MỤC THỬ THÁCH & PHÒNG THI THỬ (THANG ĐIỂM 10)
+   ========================================================================== */
+.challenge-folders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 18px;
+  margin-top: 8px;
+}
+.folder-card {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  padding: 24px 22px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+  color: var(--ink);
+}
+.folder-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(71,121,234,.45);
+  box-shadow: 0 14px 32px rgba(50,70,115,.13);
+}
+.folder-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.folder-ico {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  background: linear-gradient(145deg, #eef4ff, #e0ebff);
+}
+.folder-card.mock .folder-ico {
+  background: linear-gradient(145deg, #fff5dc, #ffe8b8);
+}
+.folder-count {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--blue);
+  background: #edf3ff;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+.folder-card.mock .folder-count {
+  color: #b4690e;
+  background: #fff3d6;
+}
+.folder-card h3 { margin: 4px 0 0; font-size: 19px; }
+.folder-card p { margin: 0; color: var(--muted); font-size: 13px; }
+.folder-cta {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--blue2);
+}
+.folder-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.folder-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--ink);
+}
+.mock-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+}
+.mock-card {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mock-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mock-badge {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .04em;
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue), var(--blue2));
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+.mock-best {
+  font-size: 12px;
+  font-weight: 800;
+  color: #16805c;
+  background: #e6f8f1;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.mock-card h3 { margin: 2px 0 0; font-size: 18px; }
+.mock-card p { margin: 0; font-size: 13px; color: var(--muted); }
+.mock-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.mock-meta-row span {
+  background: #f3f6fc;
+  padding: 4px 9px;
+  border-radius: 8px;
+}
+.mock-scoring-note {
+  margin-top: 18px;
+  background: #f8faff;
+  border: 1px dashed #c8d6f0;
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.mock-scoring-note strong { color: var(--ink); }
+
+/* Exam Room */
+.exam-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 12px 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.exam-title-wrap { min-width: 180px; }
+.exam-title-wrap strong { display: block; font-size: 15px; color: var(--ink); }
+.exam-title-wrap small { font-size: 11.5px; color: var(--muted); }
+.exam-status-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.exam-timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+  font-size: 15px;
+  color: #1f4db8;
+  background: #edf3ff;
+  border: 1px solid #cddcf9;
+  padding: 6px 12px;
+  border-radius: 10px;
+}
+.exam-timer.warn {
+  color: #c2332a;
+  background: #ffeaea;
+  border-color: #f5b9b5;
+}
+.exam-progress-pill {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+  background: #f3f6fc;
+  padding: 6px 11px;
+  border-radius: 10px;
+}
+.exam-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 285px;
+  gap: 16px;
+  align-items: start;
+}
+.exam-main-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+.exam-q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.exam-part-tag {
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--blue2);
+  background: #edf3ff;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+.exam-part-tag.p2 {
+  color: #7a3fb5;
+  background: #f3ebff;
+}
+.exam-flag-btn {
+  border: 1px solid var(--line);
+  background: #f8faff;
+  color: var(--muted);
+  border-radius: 10px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.exam-flag-btn.flagged {
+  background: #fff4d6;
+  border-color: #f2c45a;
+  color: #9c6100;
+}
+.exam-q-prompt {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0 0 14px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.exam-source-box {
+  background: #f8faff;
+  border-left: 4px solid var(--blue);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+.exam-table-wrap { overflow-x: auto; margin-bottom: 14px; }
+.exam-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.exam-data-table th, .exam-data-table td {
+  border: 1px solid #d5dfef;
+  padding: 9px 11px;
+  text-align: left;
+  vertical-align: top;
+}
+.exam-data-table th {
+  background: #edf3ff;
+  color: var(--ink);
+  font-weight: 800;
+}
+.exam-mcq-list { display: flex; flex-direction: column; gap: 10px; }
+.exam-opt {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  background: #f9fbff;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: var(--ink);
+  transition: border-color .14s ease, background .14s ease;
+}
+.exam-opt:hover { border-color: #a9c1f5; background: #f0f5ff; }
+.exam-opt.selected {
+  border-color: var(--blue);
+  background: #e9f1ff;
+}
+.exam-opt-key {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #e6ecf8;
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+}
+.exam-opt.selected .exam-opt-key {
+  background: var(--blue);
+  color: #fff;
+}
+.exam-tf-list { display: flex; flex-direction: column; gap: 10px; }
+.exam-tf-row {
+  border: 1.5px solid var(--line);
+  background: #fafcff;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.exam-tf-text { font-size: 14px; line-height: 1.5; flex: 1; }
+.exam-tf-text b { color: var(--blue2); margin-right: 4px; }
+.exam-tf-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.exam-tf-btn {
+  border: 2px solid var(--line);
+  background: #fff;
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 12.5px;
+  padding: 6px 13px;
+  border-radius: 10px;
+}
+.exam-tf-btn.active-true {
+  border-color: #28a67c;
+  background: #e4f8f0;
+  color: #156e50;
+}
+.exam-tf-btn.active-false {
+  border-color: #d9534f;
+  background: #ffeceb;
+  color: #a92824;
+}
+.exam-nav-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.exam-palette-card {
+  position: sticky;
+  top: 86px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.exam-palette-card h4 { margin: 0 0 8px; font-size: 14px; }
+.exam-palette-label {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin: 12px 0 7px;
+}
+.exam-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.exam-palette-grid.p2 { grid-template-columns: repeat(4, 1fr); }
+.exam-num-btn {
+  position: relative;
+  border: 1.5px solid #d5dfef;
+  background: #f8faff;
+  color: var(--ink);
+  border-radius: 9px;
+  height: 34px;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 0;
+}
+.exam-num-btn.answered {
+  background: #2ab485;
+  border-color: #219970;
+  color: #fff;
+}
+.exam-num-btn.partial {
+  background: #fff2cc;
+  border-color: #e6b842;
+  color: #8a5c00;
+}
+.exam-num-btn.current {
+  outline: 3px solid rgba(71,121,234,.5);
+  outline-offset: 1px;
+}
+.exam-num-btn.flagged::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #f59e0b;
+  border: 1.5px solid #fff;
+}
+.exam-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.exam-legend i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+
+/* Mock Exam Result & Review */
+.exam-score-hero {
+  background: linear-gradient(135deg, #eef4ff, #f7faff);
+  border: 2px solid #d3e0fb;
+  border-radius: 22px;
+  padding: 26px 22px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+.exam-score-big {
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--blue2);
+  line-height: 1.1;
+  margin: 6px 0;
+}
+.exam-score-big small { font-size: 22px; color: var(--muted); font-weight: 800; }
+.exam-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.exam-stat-tile {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+}
+.exam-stat-tile strong { display: block; font-size: 18px; color: var(--ink); }
+.exam-stat-tile span { font-size: 11.5px; color: var(--muted); }
+.exam-review-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+.exam-filter-btn {
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.exam-filter-btn.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.exam-review-card {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.exam-review-card.is-ok { border-left: 5px solid #2ab485; }
+.exam-review-card.is-partial { border-left: 5px solid #e6a825; }
+.exam-review-card.is-bad { border-left: 5px solid #d9534f; }
+.exam-rev-badge {
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.exam-rev-badge.ok { background: #e3f8ef; color: #166f51; }
+.exam-rev-badge.partial { background: #fff3d2; color: #8c5a00; }
+.exam-rev-badge.bad { background: #ffebe9; color: #a72b27; }
+.exam-rev-opt {
+  padding: 7px 11px;
+  border-radius: 9px;
+  margin-top: 6px;
+  font-size: 13.5px;
+  border: 1px solid var(--line);
+  background: #fafcff;
+}
+.exam-rev-opt.correct { background: #e5f8f0; border-color: #6bcba8; color: #11583f; font-weight: 700; }
+.exam-rev-opt.wrong-pick { background: #ffeceb; border-color: #eb9d98; color: #9c2521; font-weight: 700; }
+.exam-explain-box {
+  margin-top: 10px;
+  background: #f5f8ff;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+/* Dark / Winter Theme Overrides for Mock Exam */
+body.winter-theme-active .folder-card,
+body.winter-theme-active .mock-card,
+body.winter-theme-active .exam-topbar,
+body.winter-theme-active .exam-main-card,
+body.winter-theme-active .exam-palette-card,
+body.winter-theme-active .exam-review-card,
+body.winter-theme-active .exam-stat-tile {
+  background: rgba(11, 37, 70, .92);
+  border-color: rgba(128, 191, 231, .28);
+  color: #edf7ff;
+}
+body.winter-theme-active .folder-card h3,
+body.winter-theme-active .mock-card h3,
+body.winter-theme-active .exam-q-prompt,
+body.winter-theme-active .exam-title-wrap strong,
+body.winter-theme-active .folder-breadcrumb,
+body.winter-theme-active .exam-stat-tile strong { color: #f0f8ff; }
+body.winter-theme-active .mock-scoring-note,
+body.winter-theme-active .exam-source-box,
+body.winter-theme-active .exam-explain-box {
+  background: rgba(20, 56, 98, .75);
+  border-color: rgba(128, 191, 231, .35);
+  color: #e4f3ff;
+}
+body.winter-theme-active .exam-opt,
+body.winter-theme-active .exam-tf-row,
+body.winter-theme-active .exam-rev-opt {
+  background: rgba(16, 48, 86, .85);
+  border-color: rgba(128, 191, 231, .28);
+  color: #edf7ff;
+}
+body.winter-theme-active .exam-opt.selected {
+  background: rgba(45, 118, 196, .48);
+  border-color: #7cc4fa;
+}
+body.winter-theme-active .exam-num-btn {
+  background: rgba(22, 58, 99, .9);
+  border-color: rgba(128, 191, 231, .3);
+  color: #dcefff;
+}
+body.winter-theme-active .exam-num-btn.answered { background: #1f9d73; border-color: #3ad19e; color: #fff; }
+body.winter-theme-active .exam-data-table th { background: rgba(31, 86, 140, .85); color: #f2f9ff; }
+body.winter-theme-active .exam-data-table td { border-color: rgba(128, 191, 231, .3); }
+body.winter-theme-active .exam-score-hero {
+  background: linear-gradient(135deg, rgba(16, 54, 96, .94), rgba(10, 36, 68, .94));
+  border-color: rgba(128, 191, 231, .38);
+}
+body.winter-theme-active .exam-score-big { color: #8ad0ff; }
+body.winter-theme-active .exam-meta-row span,
+body.winter-theme-active .exam-progress-pill {
+  background: rgba(26, 70, 114, .75);
+  color: #dcefff;
+}
+
+@media (max-width: 920px) {
+  .exam-layout { grid-template-columns: 1fr; }
+  .exam-palette-card { position: static; }
+  .exam-tf-row { flex-direction: column; align-items: stretch; }
+  .exam-tf-actions { justify-content: flex-end; }
+}
 </style>
 </head>
 <body>
@@ -1424,7 +2004,7 @@ body.reduced-effects *, body.reduced-effects *:before, body.reduced-effects *:af
             <div class="hero-content">
               <div class="eyebrow" style="color:#dce7ff">CHÀO MỪNG NHÀ SỬ HỌC!</div>
               <h2>Kiến thức hôm nay,<br>tự hào ngày mai ✨</h2>
-              <p>Chinh phục Bài 9, 10 và 11 bằng những bài học ngắn, câu hỏi thông hiểu và thử thách tổng hợp.</p>
+              <p>Chinh phục Bài 8, 9, 10 và 11 bằng những bài học ngắn, câu hỏi thông hiểu và thử thách tổng hợp.</p>
               <div class="hero-meter">
                 <div class="meter-label"><span>TIẾN ĐỘ TOÀN HÀNH TRÌNH</span><span id="progressText">0%</span></div>
                 <div class="meter"><span id="progressBar" style="width:0%"></span></div>
@@ -1435,7 +2015,7 @@ body.reduced-effects *, body.reduced-effects *:before, body.reduced-effects *:af
         </div>
 
         <div class="quick-grid">
-          <div class="quick-card"><div class="big">📖</div><b id="doneCount">0/24</b><span>Bài nhỏ hoàn thành</span></div>
+          <div class="quick-card"><div class="big">📖</div><b id="doneCount">0/35</b><span>Bài nhỏ hoàn thành</span></div>
           <div class="quick-card"><div class="big">🧠</div><b id="questionCount">0</b><span>Lượt câu đã trả lời</span></div>
           <div class="quick-card"><div class="big">🎯</div><b id="accuracyCount">—</b><span>Độ chính xác</span></div>
         </div>
@@ -1443,8 +2023,8 @@ body.reduced-effects *, body.reduced-effects *:before, body.reduced-effects *:af
         <div id="lastResultBannerWrap"></div>
         <div id="pathRoot"></div>
 
-        <div class="tip-inline"><span style="font-size:21px">💬</span><span><b>Gợi ý:</b> Mỗi bài nhỏ đều có thể học tự do, gồm phần ghi nhớ, thẻ lật và 6 câu hỏi luyện tập. Hoàn thành 3 bài nhỏ trong phần để mở khóa Thử thách cuối phần.</span></div>
-        <div class="footer-note" id="appFooterNote">Sử Quest 3.0.3 · Phiên bản học tập ngoại tuyến · Tiến độ được lưu trên thiết bị này</div>
+        <div class="tip-inline"><span style="font-size:21px">💬</span><span><b>Gợi ý:</b> Mỗi bài nhỏ đều có thể học tự do, gồm phần ghi nhớ, thẻ lật và tối đa 6 câu hỏi luyện tập mỗi lượt. Hoàn thành hết các bài nhỏ trong phần để mở khóa Thử thách cuối phần.</span></div>
+        <div class="footer-note" id="appFooterNote">Sử Quest 3.1 · Phiên bản học tập ngoại tuyến · Tiến độ được lưu trên thiết bị này</div>
       </section>
 
       <section class="view" id="view-event"><div id="winterRoot"></div></section>
@@ -1467,13 +2047,16 @@ body.reduced-effects *, body.reduced-effects *:before, body.reduced-effects *:af
       <section class="view" id="view-challenges">
         <div class="page-head">
           <div>
-            <div class="eyebrow">QUESTS & BOSS FIGHTS</div>
+            <div class="eyebrow">QUESTS & MOCK EXAMS</div>
             <h1>Đấu trường thử thách 🏆</h1>
-            <p>Ôn tập tổng hợp để kiểm tra khả năng kết nối kiến thức.</p>
+            <p>Chọn thư mục <b>Thử thách cuối phần</b> hoặc <b>Đề thi thử</b> để luyện tập.</p>
           </div>
         </div>
-        <div class="challenge-grid" id="challengeGrid"></div>
+        <div id="challengeFolderRoot"></div>
       </section>
+
+      <section class="view" id="view-mock-exam"></section>
+      <section class="view" id="view-mock-result"></section>
 
       <section class="view" id="view-tutor">
         <div class="page-head">
@@ -1565,7 +2148,7 @@ body.reduced-effects *, body.reduced-effects *:before, body.reduced-effects *:af
 /* ==========================================================================
    1. CẤU HÌNH & TIỆN ÍCH CƠ BẢN
    ========================================================================== */
-const APP_VERSION = "3.0.3";
+const APP_VERSION = "3.1";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
@@ -1635,6 +2218,7 @@ const RAW_SU_QUEST_DATA = (typeof window !== "undefined" && window.SU_QUEST_DATA
 const DATA_LOAD_ERROR = !RAW_SU_QUEST_DATA || !Array.isArray(RAW_SU_QUEST_DATA.units) || !Array.isArray(RAW_SU_QUEST_DATA.lessons);
 
 const units = RAW_SU_QUEST_DATA && Array.isArray(RAW_SU_QUEST_DATA.units) ? RAW_SU_QUEST_DATA.units : [];
+const mockExams = RAW_SU_QUEST_DATA && Array.isArray(RAW_SU_QUEST_DATA.mockExams) ? RAW_SU_QUEST_DATA.mockExams : [];
 const questionBank = (RAW_SU_QUEST_DATA && RAW_SU_QUEST_DATA.questionBank && typeof RAW_SU_QUEST_DATA.questionBank === "object")
   ? RAW_SU_QUEST_DATA.questionBank
   : {};
@@ -1696,6 +2280,7 @@ const defaultState = () => ({
   hearts: 5,
   heartDay: todayKey(),
   lessonScores: {},
+  mockExamResults: {},
   sessions: 0,
   avatar: "🧑‍🎓"
 });
@@ -2225,7 +2810,8 @@ const AudioManager = (() => {
     else if (viewName !== "result") resultCelebrating = false;
 
     if (viewName === "event") return "noel";
-    if (viewName === "lesson" || viewName === "library") return "study";
+    if (viewName === "lesson") return "none";
+    if (viewName === "library") return "study";
     if (viewName === "quiz") return "challenge";
     if (viewName === "result") {
       if (resultCelebrating) return "victory";
@@ -2639,23 +3225,26 @@ function unitChallengeDone(unitId) { return state.challengeDone.includes(unitId)
 function getAllQs() { return lessons.flatMap(l => l.qs); }
 
 function showView(name, opts = {}) {
-  if (name !== "result") {
+  if (name !== "result" && name !== "mock-result") {
     CelebrationFX.stop();
     AudioManager.clearVictoryTimers();
+  }
+  if (name !== "mock-exam") {
+    clearMockExamTimer();
   }
   $$(".view").forEach(v => v.classList.remove("active"));
   const target = $("#view-" + name);
   if (target) target.classList.add("active");
   document.body.classList.toggle("home-view", name === "home");
-  $$("[data-nav]").forEach(b => b.classList.toggle("active", b.dataset.nav === name));
+  $$("[data-nav]").forEach(b => b.classList.toggle("active", b.dataset.nav === name || ((name === "mock-exam" || name === "mock-result") && b.dataset.nav === "challenges")));
   window.scrollTo({ top: 0, behavior: prefersReducedEffects() ? "auto" : "smooth" });
-  AudioManager.syncBgmForView(name, opts);
+  AudioManager.syncBgmForView(name === "mock-exam" ? "quiz" : name === "mock-result" ? "result" : name, opts);
 }
 
 function nav(name) {
   if (name === "home") { renderHome(); showView("home"); }
   else if (name === "library") { renderLibrary($("#librarySearch")?.value || ""); showView("library"); }
-  else if (name === "challenges") { renderChallenges(); showView("challenges"); }
+  else if (name === "challenges") { challengeFolder = null; renderChallenges(); showView("challenges"); }
   else if (name === "tutor") { showView("tutor"); }
   else if (name === "mistakes") { renderMistakes(); showView("mistakes"); }
   else if (name === "stats") { renderStats(); showView("stats"); }
@@ -2722,7 +3311,7 @@ function renderHome() {
         <button class="node-card ${completed ? "done" : ""} ${unlocked ? "" : "locked"}" data-lesson="${l.id}" aria-label="${esc(l.title)}">
           <span class="node-circle" style="background:linear-gradient(145deg,${u.color},${u.color}cc)">${completed ? "✓" : l.icon}</span>
           <span class="node-title">${esc(l.title)}</span>
-          <span class="node-sub">Bài nhỏ ${li + 1} · ${Math.min(6, l.qs.length)} câu/lượt</span>
+          <span class="node-sub">Bài nhỏ ${li + 1} · ${l.practiceOnly ? l.qs.length : Math.min(6, l.qs.length)} câu/lượt</span>
         </button>
         <span class="node-status">${status}</span>`;
       path.appendChild(wrap);
@@ -2738,7 +3327,7 @@ function renderHome() {
         <span class="node-title">Thử thách cuối phần</span>
         <span class="node-sub">8 câu tổng hợp</span>
       </button>
-      <span class="node-status">${chDone ? "<em>Đã chinh phục</em>" : chUnlock ? "Sẵn sàng thử sức" : "🔒 Học xong 3 bài để mở"}</span>`;
+      <span class="node-status">${chDone ? "<em>Đã chinh phục</em>" : chUnlock ? "Sẵn sàng thử sức" : `🔒 Học xong ${ls.length} bài để mở`}</span>`;
     path.appendChild(ch);
   });
 }
@@ -2767,12 +3356,37 @@ function renderLesson() {
   if (!l) return;
   const unit = units.find(u => u.id === l.unit);
   const root = $("#view-lesson");
+  const hasTheory = Boolean(
+    (l.notes && l.notes.length) ||
+    (l.keys && l.keys.length) ||
+    (l.timeline && l.timeline.length) ||
+    (l.cards && l.cards.length)
+  );
+  const isPracticeOnly = Boolean(l.practiceOnly || !hasTheory);
   const timelineHtml = (l.timeline || []).length
     ? `<div class="section-label">⏳ DÒNG THỜI GIAN</div>
        <div class="panel" style="padding:16px 18px">
          <div class="timeline">${l.timeline.map(t => `<div class="time-item"><b>${esc(t[0])}</b><p>${formatStudyText(t[1])}</p></div>`).join("")}</div>
        </div>`
     : "";
+
+  if (isPracticeOnly) {
+    root.innerHTML = `
+      <div class="page-head">
+        <div><button class="soft-btn small" data-back="home">← Trở về lộ trình</button></div>
+        <span class="lesson-badge">BÀI ${l.book} · ${esc(unit.title)}</span>
+      </div>
+      <div class="panel" style="text-align:center;padding:34px 24px">
+        <div class="lesson-art" style="margin:0 auto 14px">${l.icon}</div>
+        <span class="lesson-badge">${l.icon} BÀI LUYỆN TẬP</span>
+        <h1 style="margin-top:10px">${esc(l.title)}</h1>
+        <p class="muted" style="max-width:520px;margin:8px auto 20px">${esc(l.subtitle)}</p>
+        <p class="muted" style="font-size:12px;margin-bottom:22px">📝 ${l.qs.length} câu hỏi · Có giải thích chi tiết sau mỗi câu</p>
+        <button class="primary" id="startLessonQuiz" style="padding:13px 26px;font-size:15px">Bắt đầu luyện tập →</button>
+      </div>
+      <div class="footer-note">Mẹo: Hoàn thành bài luyện tập để củng cố toàn bộ kiến thức Bài ${l.book} và đánh dấu ✓ màu xanh.</div>`;
+    return;
+  }
 
   root.innerHTML = `
     <div class="page-head">
@@ -2788,8 +3402,8 @@ function renderLesson() {
         </div>
         <div class="lesson-art">${l.icon}</div>
       </div>
-      <div class="section-label">📌 KIẾN THỨC TRỌNG TÂM</div>
-      <div class="note-list">${l.notes.map((n, i) => `<div class="note-item"><span class="note-no">${i + 1}</span><p>${formatStudyText(n)}</p></div>`).join("")}</div>
+      ${(l.notes || []).length ? `<div class="section-label">📌 KIẾN THỨC TRỌNG TÂM</div>
+      <div class="note-list">${l.notes.map((n, i) => `<div class="note-item"><span class="note-no">${i + 1}</span><p>${formatStudyText(n)}</p></div>`).join("")}</div>` : ""}
       ${l.keys?.length ? `<div class="keybox"><strong>⭐ GHI NHỚ TRỌNG TÂM</strong><ul>${l.keys.map(k => `<li>${formatStudyText(k)}</li>`).join("")}</ul></div>` : ""}
       ${timelineHtml}
       ${l.cards.length ? `<div class="section-label">THẺ GHI NHỚ — LẬT THẺ ĐỂ XEM ĐÁP ÁN</div>
@@ -2830,7 +3444,7 @@ function startLessonQuiz(id) {
     toast("Bài học này chưa có câu hỏi luyện tập.");
     return;
   }
-  const total = Math.min(6, l.qs.length);
+  const total = l.practiceOnly ? l.qs.length : Math.min(6, l.qs.length);
   const added = shuffle(l.qs.filter(q => q.newInBai9 || q.newInBai10)).slice(0, Math.min(2, total));
   const addedSet = new Set(added);
   const rest = shuffle(l.qs.filter(q => !addedSet.has(q))).slice(0, total - added.length);
@@ -3285,38 +3899,510 @@ function finishQuiz() {
 function startChallenge(unitId) {
   const u = units.find(x => x.id === unitId);
   if (!u || !unitDone(unitId)) {
-    toast("Hoàn thành 3 bài nhỏ để mở thử thách nhé!");
+    toast(`Hoàn thành hết ${unitLessons(unitId).length} bài nhỏ để mở thử thách nhé!`);
     return;
   }
   const pool = unitLessons(unitId).flatMap(l => l.qs);
   launchQuiz(shuffle(pool).slice(0, 8), { mode: "challenge", unitId, title: u.title });
 }
 
-function renderChallenges() {
-  const grid = $("#challengeGrid");
-  grid.innerHTML = "";
-  units.forEach(u => {
-    const done = unitDone(u.id);
-    const won = unitChallengeDone(u.id);
-    const d = document.createElement("div");
-    d.className = "challenge-card";
-    d.innerHTML = `
-      <div class="challenge-icon">${won ? "🏅" : "🏆"}</div>
-      <h3>Bài ${u.book} · ${esc(u.title)}</h3>
-      <p>${done ? "Đã đủ điều kiện: 8 câu tổng hợp." : "Hoàn thành 3 bài nhỏ để mở khóa thử thách."}</p>
-      <button class="${done ? "primary" : "soft-btn"} small" data-challenge="${u.id}" ${done ? "" : "disabled"}>${won ? "Luyện lại thử thách" : done ? "Bắt đầu thử thách" : "🔒 Chưa mở khóa"}</button>`;
-    grid.appendChild(d);
-  });
+let challengeFolder = null;
+let mockExamState = null;
+let mockExamTimerId = null;
+let mockExamReviewFilter = "all";
+let lastMockExamReport = null;
 
-  const daily = document.createElement("div");
-  daily.className = "challenge-card";
-  daily.style.background = "linear-gradient(145deg,#fff5d9,#fffaf0)";
-  daily.innerHTML = `
-    <div class="challenge-icon">☀️</div>
-    <h3>Thử thách mỗi ngày</h3>
-    <p>10 câu hỏi ngẫu nhiên từ cả 3 bài. Không yêu cầu mở khóa.</p>
-    <button class="primary small" id="dailyChallenge">Bắt đầu · +25 XP</button>`;
-  grid.appendChild(daily);
+function formatScoreVn(num) {
+  return (Math.round(Number(num || 0) * 100) / 100).toString().replace(".", ",");
+}
+
+function formatExamTimer(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const mm = String(Math.floor(s / 60)).padStart(2, "0");
+  const ss = String(s % 60).padStart(2, "0");
+  return `${mm}:${ss}`;
+}
+
+function clearMockExamTimer() {
+  if (mockExamTimerId) {
+    clearInterval(mockExamTimerId);
+    mockExamTimerId = null;
+  }
+}
+
+function renderChallenges() {
+  const root = $("#challengeFolderRoot");
+  if (!root) return;
+
+  if (!challengeFolder) {
+    const unitChallengeTotal = units.length + 1;
+    const unitChallengeCleared = state.challengeDone.length;
+    root.innerHTML = `
+      <div class="challenge-folders">
+        <button type="button" class="folder-card" data-open-folder="unit">
+          <div class="folder-card-top">
+            <div class="folder-ico">📁</div>
+            <span class="folder-count">${unitChallengeCleared}/${units.length} phần · ${unitChallengeTotal} mục</span>
+          </div>
+          <h3>Thử thách cuối phần</h3>
+          <p>Gồm toàn bộ thử thách tổng hợp 8 câu của từng phần học và Thử thách mỗi ngày.</p>
+          <span class="folder-cta">Mở thư mục →</span>
+        </button>
+
+        <button type="button" class="folder-card mock" data-open-folder="mock">
+          <div class="folder-card-top">
+            <div class="folder-ico">🗂️</div>
+            <span class="folder-count">${mockExams.length} đề thi thử</span>
+          </div>
+          <h3>Đề thi thử</h3>
+          <p>Giao diện thi chính thống gồm Phần I (trắc nghiệm) &amp; Phần II (Đúng/Sai 4 ý), bấm giờ và chấm thang điểm 10 khi nộp bài.</p>
+          <span class="folder-cta">Mở thư mục →</span>
+        </button>
+      </div>`;
+    return;
+  }
+
+  if (challengeFolder === "unit") {
+    root.innerHTML = `
+      <div class="folder-toolbar">
+        <button type="button" class="soft-btn small" data-open-folder="">← Quay lại thư mục Thử thách</button>
+        <div class="folder-breadcrumb">📁 Thử thách cuối phần</div>
+      </div>
+      <div class="challenge-grid" id="challengeGrid"></div>`;
+    const grid = $("#challengeGrid");
+    units.forEach(u => {
+      const done = unitDone(u.id);
+      const won = unitChallengeDone(u.id);
+      const d = document.createElement("div");
+      d.className = "challenge-card";
+      d.innerHTML = `
+        <div class="challenge-icon">${won ? "🏅" : "🏆"}</div>
+        <h3>Bài ${u.book} · ${esc(u.title)}</h3>
+        <p>${done ? "Đã đủ điều kiện: 8 câu tổng hợp." : "Hoàn thành 3 bài nhỏ để mở khóa thử thách."}</p>
+        <button class="${done ? "primary" : "soft-btn"} small" data-challenge="${u.id}" ${done ? "" : "disabled"}>${won ? "Luyện lại thử thách" : done ? "Bắt đầu thử thách" : "🔒 Chưa mở khóa"}</button>`;
+      grid.appendChild(d);
+    });
+
+    const daily = document.createElement("div");
+    daily.className = "challenge-card";
+    daily.style.background = "linear-gradient(145deg,#fff5d9,#fffaf0)";
+    daily.innerHTML = `
+      <div class="challenge-icon">☀️</div>
+      <h3>Thử thách mỗi ngày</h3>
+      <p>10 câu hỏi ngẫu nhiên từ cả 3 bài. Không yêu cầu mở khóa.</p>
+      <button class="primary small" id="dailyChallenge">Bắt đầu · +25 XP</button>`;
+    grid.appendChild(daily);
+    return;
+  }
+
+  if (challengeFolder === "mock") {
+    const resultsMap = (state.mockExamResults && typeof state.mockExamResults === "object") ? state.mockExamResults : {};
+    root.innerHTML = `
+      <div class="folder-toolbar">
+        <button type="button" class="soft-btn small" data-open-folder="">← Quay lại thư mục Thử thách</button>
+        <div class="folder-breadcrumb">🗂️ Đề thi thử</div>
+      </div>
+      <div class="mock-list-grid" id="mockExamList">
+        ${mockExams.length ? mockExams.map(ex => {
+          const rec = resultsMap[ex.id];
+          const p1Count = (ex.part1 || []).length;
+          const p2Count = (ex.part2 || []).length;
+          const mins = ex.durationMinutes || 45;
+          return `
+            <div class="mock-card">
+              <div class="mock-card-head">
+                <span class="mock-badge">${esc(ex.code || "ĐỀ THI")}</span>
+                ${rec ? `<span class="mock-best">Cao nhất: ${formatScoreVn(rec.bestScore)}/10</span>` : `<span class="muted" style="font-size:11.5px;font-weight:700">Chưa làm</span>`}
+              </div>
+              <h3>${esc(ex.title)}</h3>
+              <p>${esc(ex.subtitle || "")}</p>
+              <div class="mock-meta-row">
+                <span>⏱ ${mins} phút</span>
+                <span>📝 Phần I: ${p1Count} câu TN</span>
+                <span>⚖️ Phần II: ${p2Count} câu Đ/S</span>
+              </div>
+              <div class="button-row" style="margin-top:8px">
+                <button type="button" class="primary small" data-start-exam="${esc(ex.id)}">${rec ? "Làm lại đề →" : "Bắt đầu làm bài →"}</button>
+              </div>
+            </div>`;
+        }).join("") : `<div class="panel empty-state"><div class="big">📄</div><h3>Chưa có đề thi thử</h3><p>Hãy thêm đề mới vào mục <b>mockExams</b> trong tệp <b>su-quest-data.js</b>.</p></div>`}
+      </div>
+      <div class="mock-scoring-note">
+        <strong>Quy tắc tính điểm chuẩn thang 10:</strong><br>
+        • <b>Phần I (Trắc nghiệm 1 lựa chọn):</b> 0,25 điểm / 1 câu đúng (24 câu = 6,0 điểm).<br>
+        • <b>Phần II (Đúng / Sai 4 ý mỗi câu):</b> đúng 1 ý → <b>0,1đ</b> · đúng 2 ý → <b>0,25đ</b> · đúng 3 ý → <b>0,5đ</b> · đúng 4 ý → <b>1,0đ</b> (4 câu = 4,0 điểm).<br>
+        • Kết quả và lời giải chi tiết chỉ hiển thị sau khi bạn bấm <b>Nộp bài</b>.
+      </div>`;
+  }
+}
+
+function openMockExam(examId) {
+  const exam = mockExams.find(x => x.id === examId);
+  if (!exam) return;
+  const p1 = Array.isArray(exam.part1) ? exam.part1 : [];
+  const p2 = Array.isArray(exam.part2) ? exam.part2 : [];
+  const durationSec = (Number(exam.durationMinutes) > 0 ? Number(exam.durationMinutes) : 45) * 60;
+
+  mockExamState = {
+    exam,
+    p1Count: p1.length,
+    p2Count: p2.length,
+    totalCount: p1.length + p2.length,
+    currentIndex: 0,
+    part1Answers: Array(p1.length).fill(null),
+    part2Answers: p2.map(() => [null, null, null, null]),
+    flagged: Array(p1.length + p2.length).fill(false),
+    durationSec,
+    remainingSec: durationSec,
+    startedAt: Date.now()
+  };
+
+  renderMockExam();
+  showView("mock-exam");
+  clearMockExamTimer();
+  mockExamTimerId = setInterval(() => {
+    if (!mockExamState) { clearMockExamTimer(); return; }
+    mockExamState.remainingSec = Math.max(0, mockExamState.remainingSec - 1);
+    const timerEl = $("#examTimer");
+    if (timerEl) {
+      timerEl.textContent = "⏱ " + formatExamTimer(mockExamState.remainingSec);
+      timerEl.classList.toggle("warn", mockExamState.remainingSec <= 300);
+    }
+    if (mockExamState.remainingSec <= 0) {
+      clearMockExamTimer();
+      toast("Hết giờ làm bài! Hệ thống tự động nộp bài.");
+      submitMockExam(true);
+    }
+  }, 1000);
+}
+
+function getMockExamAnsweredSummary(st) {
+  if (!st) return { done: 0, total: 0 };
+  let done = 0;
+  for (let i = 0; i < st.p1Count; i++) {
+    if (st.part1Answers[i] !== null) done++;
+  }
+  for (let j = 0; j < st.p2Count; j++) {
+    if (st.part2Answers[j].every(v => v !== null)) done++;
+  }
+  return { done, total: st.totalCount };
+}
+
+function renderMockExam() {
+  const st = mockExamState;
+  const root = $("#view-mock-exam");
+  if (!st || !root) return;
+  const { done, total } = getMockExamAnsweredSummary(st);
+
+  root.innerHTML = `
+    <div class="exam-topbar">
+      <div class="exam-title-wrap">
+        <strong>${esc(st.exam.code || "ĐỀ THI")} · ${esc(st.exam.title)}</strong>
+        <small>Không hiện đúng/sai cho đến khi nộp bài</small>
+      </div>
+      <div class="exam-status-group">
+        <span class="exam-progress-pill" id="examProgressPill">Đã làm: ${done}/${total} câu</span>
+        <span class="exam-timer ${st.remainingSec <= 300 ? "warn" : ""}" id="examTimer">⏱ ${formatExamTimer(st.remainingSec)}</span>
+        <button type="button" class="primary small" id="examSubmitTopBtn">Nộp bài</button>
+        <button type="button" class="soft-btn small" id="examQuitBtn">Thoát</button>
+      </div>
+    </div>
+    <div class="exam-layout">
+      <div class="exam-main-card" id="examQuestionCard"></div>
+      <aside class="exam-palette-card" id="examPaletteCard"></aside>
+    </div>`;
+  renderMockExamQuestion();
+  renderMockExamPalette();
+}
+
+function renderMockExamQuestion() {
+  const st = mockExamState;
+  const card = $("#examQuestionCard");
+  if (!st || !card) return;
+
+  const idx = st.currentIndex;
+  const isPart1 = idx < st.p1Count;
+  const isFlagged = !!st.flagged[idx];
+  const letters = ["A", "B", "C", "D"];
+  const subLetters = ["a", "b", "c", "d"];
+
+  let bodyHtml = "";
+  let partBadge = "";
+
+  if (isPart1) {
+    const q = st.exam.part1[idx];
+    const picked = st.part1Answers[idx];
+    partBadge = `<span class="exam-part-tag">PHẦN I · CÂU ${idx + 1}/${st.p1Count} (0,25 điểm)</span>`;
+    bodyHtml = `
+      <p class="exam-q-prompt">Câu ${idx + 1}. ${esc(q.prompt)}</p>
+      <div class="exam-mcq-list">
+        ${(q.options || []).map((opt, oi) => `
+          <button type="button" class="exam-opt ${picked === oi ? "selected" : ""}" data-exam-p1="${idx}" data-opt="${oi}">
+            <span class="exam-opt-key">${letters[oi]}</span>
+            <span>${esc(opt)}</span>
+          </button>`).join("")}
+      </div>`;
+  } else {
+    const p2Idx = idx - st.p1Count;
+    const q = st.exam.part2[p2Idx];
+    const picks = st.part2Answers[p2Idx];
+    partBadge = `<span class="exam-part-tag p2">PHẦN II · ĐÚNG/SAI · CÂU ${p2Idx + 1}/${st.p2Count} (tối đa 1,0 điểm)</span>`;
+    const sourceHtml = q.source ? `<div class="exam-source-box">${esc(q.source)}</div>` : "";
+    const tableHtml = q.table && Array.isArray(q.table.headers) && Array.isArray(q.table.rows)
+      ? `<div class="exam-table-wrap"><table class="exam-data-table"><thead><tr>${q.table.headers.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${q.table.rows.map(row => `<tr>${row.map(cell => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+      : "";
+    bodyHtml = `
+      <p class="exam-q-prompt">Câu ${p2Idx + 1}. ${esc(q.prompt)}</p>
+      ${sourceHtml}
+      ${tableHtml}
+      <div class="exam-tf-list">
+        ${(q.statements || []).map((text, si) => `
+          <div class="exam-tf-row">
+            <div class="exam-tf-text"><b>${subLetters[si]})</b> ${esc(text)}</div>
+            <div class="exam-tf-actions">
+              <button type="button" class="exam-tf-btn ${picks[si] === true ? "active-true" : ""}" data-exam-p2="${p2Idx}" data-sub="${si}" data-val="true">Đúng</button>
+              <button type="button" class="exam-tf-btn ${picks[si] === false ? "active-false" : ""}" data-exam-p2="${p2Idx}" data-sub="${si}" data-val="false">Sai</button>
+            </div>
+          </div>`).join("")}
+      </div>`;
+  }
+
+  card.innerHTML = `
+    <div class="exam-q-head">
+      ${partBadge}
+      <button type="button" class="exam-flag-btn ${isFlagged ? "flagged" : ""}" id="examFlagBtn">
+        ${isFlagged ? "🚩 Đã đánh dấu xem lại" : "⚐ Đánh dấu xem lại"}
+      </button>
+    </div>
+    ${bodyHtml}
+    <div class="exam-nav-footer">
+      <button type="button" class="soft-btn small" id="examPrevBtn" ${idx === 0 ? "disabled" : ""}>← Câu trước</button>
+      ${idx === st.totalCount - 1
+        ? `<button type="button" class="primary small" id="examSubmitBottomBtn">Nộp bài ✓</button>`
+        : `<button type="button" class="primary small" id="examNextBtn">Câu tiếp →</button>`}
+    </div>`;
+}
+
+function renderMockExamPalette() {
+  const st = mockExamState;
+  const pal = $("#examPaletteCard");
+  if (!st || !pal) return;
+  const { done, total } = getMockExamAnsweredSummary(st);
+  const pill = $("#examProgressPill");
+  if (pill) pill.textContent = `Đã làm: ${done}/${total} câu`;
+
+  const p1Btns = Array.from({ length: st.p1Count }, (_, i) => {
+    const cls = ["exam-num-btn"];
+    if (st.part1Answers[i] !== null) cls.push("answered");
+    if (st.currentIndex === i) cls.push("current");
+    if (st.flagged[i]) cls.push("flagged");
+    return `<button type="button" class="${cls.join(" ")}" data-exam-jump="${i}" title="Phần I - Câu ${i + 1}">${i + 1}</button>`;
+  }).join("");
+
+  const p2Btns = Array.from({ length: st.p2Count }, (_, j) => {
+    const globalIdx = st.p1Count + j;
+    const vals = st.part2Answers[j];
+    const filled = vals.filter(v => v !== null).length;
+    const cls = ["exam-num-btn"];
+    if (filled === vals.length) cls.push("answered");
+    else if (filled > 0) cls.push("partial");
+    if (st.currentIndex === globalIdx) cls.push("current");
+    if (st.flagged[globalIdx]) cls.push("flagged");
+    return `<button type="button" class="${cls.join(" ")}" data-exam-jump="${globalIdx}" title="Phần II - Câu ${j + 1}">C${j + 1}</button>`;
+  }).join("");
+
+  pal.innerHTML = `
+    <h4>📋 Bảng câu hỏi (${done}/${total})</h4>
+    <div class="exam-palette-label">Phần I · Trắc nghiệm (${st.p1Count} câu)</div>
+    <div class="exam-palette-grid">${p1Btns}</div>
+    <div class="exam-palette-label">Phần II · Đúng / Sai (${st.p2Count} câu)</div>
+    <div class="exam-palette-grid p2">${p2Btns}</div>
+    <div class="exam-legend">
+      <span><i style="background:#2ab485"></i>Đã làm</span>
+      <span><i style="background:#fff2cc;border:1px solid #e6b842"></i>Chưa đủ ý</span>
+      <span><i style="background:#f8faff;border:1px solid #c6d3ea"></i>Chưa làm</span>
+      <span><i style="background:#f59e0b;border-radius:99px"></i>Đánh dấu</span>
+    </div>
+    <button type="button" class="primary small" style="width:100%;margin-top:14px" id="examSubmitPaletteBtn">Nộp bài &amp; Xem điểm</button>`;
+}
+
+function calcPart2Points(correctSubCount) {
+  if (correctSubCount === 1) return 0.1;
+  if (correctSubCount === 2) return 0.25;
+  if (correctSubCount === 3) return 0.5;
+  if (correctSubCount >= 4) return 1;
+  return 0;
+}
+
+function confirmSubmitMockExam() {
+  const st = mockExamState;
+  if (!st) return;
+  const { done, total } = getMockExamAnsweredSummary(st);
+  const missing = total - done;
+  const flaggedCount = st.flagged.filter(Boolean).length;
+  const msg = missing > 0
+    ? `Bạn đã hoàn thành ${done}/${total} câu (còn ${missing} câu chưa trả lời đủ${flaggedCount ? `, ${flaggedCount} câu đang đánh dấu` : ""}). Sau khi nộp sẽ chấm điểm ngay và hiện đáp án chi tiết.`
+    : `Bạn đã trả lời đầy đủ ${total}/${total} câu${flaggedCount ? ` (${flaggedCount} câu đang đánh dấu xem lại)` : ""}. Xác nhận nộp bài để xem điểm?`;
+  modal("Xác nhận nộp bài?", msg, `<button type="button" class="soft-btn" id="closeModal">Làm tiếp</button><button type="button" class="primary" id="confirmSubmitExam">Nộp bài ngay</button>`);
+}
+
+function submitMockExam(autoSubmitted = false) {
+  const st = mockExamState;
+  if (!st) return;
+  clearMockExamTimer();
+  closeModal({ silent: true });
+
+  const p1Details = (st.exam.part1 || []).map((q, i) => {
+    const picked = st.part1Answers[i];
+    const ok = picked === q.answer;
+    return { index: i, q, picked, ok, points: ok ? 0.25 : 0 };
+  });
+  const p1Correct = p1Details.filter(d => d.ok).length;
+  const p1Points = Math.round(p1Correct * 0.25 * 100) / 100;
+
+  const p2Details = (st.exam.part2 || []).map((q, j) => {
+    const picks = st.part2Answers[j];
+    const subOk = (q.answer || []).map((ans, si) => picks[si] === ans);
+    const correctSub = subOk.filter(Boolean).length;
+    const pts = calcPart2Points(correctSub);
+    return { index: j, q, picks, subOk, correctSub, points: pts };
+  });
+  const p2Points = Math.round(p2Details.reduce((sum, d) => sum + d.points, 0) * 100) / 100;
+  const totalPoints = Math.round((p1Points + p2Points) * 100) / 100;
+  const elapsedSec = Math.max(1, st.durationSec - st.remainingSec);
+
+  if (!state.mockExamResults || typeof state.mockExamResults !== "object" || Array.isArray(state.mockExamResults)) {
+    state.mockExamResults = {};
+  }
+  const prev = state.mockExamResults[st.exam.id];
+  state.mockExamResults[st.exam.id] = {
+    bestScore: prev ? Math.max(prev.bestScore || 0, totalPoints) : totalPoints,
+    lastScore: totalPoints,
+    lastAt: new Date().toISOString(),
+    attempts: (prev?.attempts || 0) + 1
+  };
+  const xpBonus = Math.max(10, Math.round(totalPoints * 4));
+  state.xp += xpBonus;
+  save();
+  updateTop();
+
+  lastMockExamReport = {
+    exam: st.exam,
+    autoSubmitted,
+    p1Details,
+    p1Correct,
+    p1Points,
+    p2Details,
+    p2Points,
+    totalPoints,
+    elapsedSec,
+    xpBonus,
+    bestScore: state.mockExamResults[st.exam.id].bestScore
+  };
+  mockExamReviewFilter = "all";
+  mockExamState = null;
+
+  renderMockExamResult();
+  showView("mock-result");
+
+  const tier = totalPoints >= 9 ? "perfect" : totalPoints >= 7.5 ? "great" : totalPoints >= 5 ? "standard" : "support";
+  AudioManager.playVictory(tier);
+  if (totalPoints >= 5) CelebrationFX.burst(tier);
+}
+
+function renderMockExamResult() {
+  const rep = lastMockExamReport;
+  const root = $("#view-mock-result");
+  if (!rep || !root) return;
+  const letters = ["A", "B", "C", "D"];
+  const subLetters = ["a", "b", "c", "d"];
+
+  const filter = mockExamReviewFilter;
+  const showP1 = filter === "all" || filter === "p1" || filter === "ok" || filter === "bad";
+  const showP2 = filter === "all" || filter === "p2" || filter === "ok" || filter === "bad";
+
+  const p1Html = showP1 ? rep.p1Details
+    .filter(d => filter === "all" || filter === "p1" || (filter === "ok" ? d.ok : !d.ok))
+    .map(d => {
+      const statusCls = d.ok ? "is-ok" : "is-bad";
+      const badge = d.ok
+        ? `<span class="exam-rev-badge ok">✓ Đúng · +0,25đ</span>`
+        : d.picked === null
+          ? `<span class="exam-rev-badge bad">Chưa trả lời · 0đ</span>`
+          : `<span class="exam-rev-badge bad">✕ Sai · 0đ</span>`;
+      return `
+        <div class="exam-review-card ${statusCls}">
+          <div class="exam-q-head" style="margin-bottom:8px">
+            <span class="exam-part-tag">PHẦN I · CÂU ${d.index + 1}</span>
+            ${badge}
+          </div>
+          <p class="exam-q-prompt" style="font-size:15px;margin-bottom:8px">${esc(d.q.prompt)}</p>
+          ${(d.q.options || []).map((opt, oi) => {
+            const cls = ["exam-rev-opt"];
+            if (oi === d.q.answer) cls.push("correct");
+            else if (oi === d.picked) cls.push("wrong-pick");
+            const tag = oi === d.q.answer ? " ✓ (Đáp án đúng)" : oi === d.picked ? " ✕ (Bạn chọn)" : "";
+            return `<div class="${cls.join(" ")}"><b>${letters[oi]}.</b> ${esc(opt)}${tag}</div>`;
+          }).join("")}
+          <div class="exam-explain-box"><b>Giải thích:</b> ${esc(d.q.explain || "")}</div>
+        </div>`;
+    }).join("") : "";
+
+  const p2Html = showP2 ? rep.p2Details
+    .filter(d => filter === "all" || filter === "p2" || (filter === "ok" ? d.correctSub === 4 : d.correctSub < 4))
+    .map(d => {
+      const statusCls = d.correctSub === 4 ? "is-ok" : d.correctSub > 0 ? "is-partial" : "is-bad";
+      const badgeCls = d.correctSub === 4 ? "ok" : d.correctSub > 0 ? "partial" : "bad";
+      const tableHtml = d.q.table && Array.isArray(d.q.table.headers)
+        ? `<div class="exam-table-wrap"><table class="exam-data-table"><thead><tr>${d.q.table.headers.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${d.q.table.rows.map(row => `<tr>${row.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+        : "";
+      return `
+        <div class="exam-review-card ${statusCls}">
+          <div class="exam-q-head" style="margin-bottom:8px">
+            <span class="exam-part-tag p2">PHẦN II · CÂU ${d.index + 1}</span>
+            <span class="exam-rev-badge ${badgeCls}">Đúng ${d.correctSub}/4 ý · +${formatScoreVn(d.points)}đ</span>
+          </div>
+          <p class="exam-q-prompt" style="font-size:15px;margin-bottom:8px">${esc(d.q.prompt)}</p>
+          ${d.q.source ? `<div class="exam-source-box">${esc(d.q.source)}</div>` : ""}
+          ${tableHtml}
+          ${(d.q.statements || []).map((text, si) => {
+            const ok = d.subOk[si];
+            const userVal = d.picks[si] === null ? "Chưa chọn" : d.picks[si] ? "Đúng" : "Sai";
+            const rightVal = d.q.answer[si] ? "Đúng" : "Sai";
+            return `<div class="exam-rev-opt ${ok ? "correct" : "wrong-pick"}"><b>${subLetters[si]})</b> ${esc(text)}<br><small>Bạn chọn: <b>${userVal}</b> · Đáp án đúng: <b>${rightVal}</b> ${ok ? "✓" : "✕"}</small></div>`;
+          }).join("")}
+          <div class="exam-explain-box"><b>Giải thích:</b> ${esc(d.q.explain || "")}</div>
+        </div>`;
+    }).join("") : "";
+
+  root.innerHTML = `
+    <div class="exam-score-hero">
+      <div class="eyebrow">${esc(rep.exam.code || "ĐỀ THI THỬ")} · KẾT QUẢ BÀI THI</div>
+      <div class="exam-score-big">${formatScoreVn(rep.totalPoints)} <small>/ 10 điểm</small></div>
+      <p class="muted" style="margin:6px 0 0">${rep.autoSubmitted ? "Hết giờ làm bài · " : ""}Hoàn thành trong <b>${formatExamTimer(rep.elapsedSec)}</b> · Thưởng <b>+${rep.xpBonus} XP</b></p>
+      <div class="exam-breakdown-grid">
+        <div class="exam-stat-tile"><strong>${rep.p1Correct}/${rep.p1Details.length} câu · ${formatScoreVn(rep.p1Points)}đ</strong><span>Phần I (0,25đ/câu)</span></div>
+        <div class="exam-stat-tile"><strong>${formatScoreVn(rep.p2Points)} / 4đ</strong><span>Phần II (Đúng/Sai 4 ý)</span></div>
+        <div class="exam-stat-tile"><strong>${formatScoreVn(rep.bestScore)} / 10</strong><span>Điểm cao nhất của bạn</span></div>
+      </div>
+      <div class="button-row" style="justify-content:center;margin-top:18px">
+        <button type="button" class="soft-btn" id="examBackToFolderBtn">← Về thư mục Đề thi thử</button>
+        <button type="button" class="primary" data-start-exam="${esc(rep.exam.id)}">Làm lại đề ↻</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin:0 0 4px">📖 Xem lại bài làm &amp; đáp án chi tiết</h3>
+      <p class="muted" style="font-size:12.5px;margin:0">Thang chia điểm Phần II: 1 ý = 0,1đ · 2 ý = 0,25đ · 3 ý = 0,5đ · 4 ý = 1,0đ</p>
+      <div class="exam-review-filters">
+        <button type="button" class="exam-filter-btn ${filter === "all" ? "active" : ""}" data-exam-filter="all">Tất cả (${rep.p1Details.length + rep.p2Details.length})</button>
+        <button type="button" class="exam-filter-btn ${filter === "ok" ? "active" : ""}" data-exam-filter="ok">Đúng trọn vẹn</button>
+        <button type="button" class="exam-filter-btn ${filter === "bad" ? "active" : ""}" data-exam-filter="bad">Sai / Thiếu ý</button>
+        <button type="button" class="exam-filter-btn ${filter === "p1" ? "active" : ""}" data-exam-filter="p1">Phần I (${rep.p1Details.length})</button>
+        <button type="button" class="exam-filter-btn ${filter === "p2" ? "active" : ""}" data-exam-filter="p2">Phần II (${rep.p2Details.length})</button>
+      </div>
+      ${p1Html || p2Html ? p1Html + p2Html : `<div class="empty-state"><div class="big">✨</div><b>Không có câu nào thuộc bộ lọc này.</b></div>`}
+    </div>`;
 }
 
 function startDaily() {
@@ -3441,12 +4527,8 @@ function openProfile() {
      <div class="divider"></div>
      <h4 style="margin:0 0 7px;font-size:14px">🎨 Giao diện của bạn</h4>
      ${themePanel}
-     <div class="divider"></div>
-     <h4 style="margin:0 0 4px;font-size:14px">🔊 Âm thanh &amp; Hiệu ứng</h4>
-     ${renderAudioControlsHtml("profile")}
-     <p style="font-size:11px;margin:10px 0 0">Avatar, theme và cài đặt âm thanh đều được lưu trên thiết bị này.</p>`
+     <p style="font-size:11px;margin:12px 0 0">Avatar và theme đều được lưu trên thiết bị này. Để chỉnh nhạc nền và âm thanh, hãy nhấn biểu tượng loa kế bên avatar.</p>`
   );
-  syncAudioUI();
 }
 
 function renderLibrary(filter = "") {
@@ -3501,7 +4583,7 @@ function renderStats() {
     ["🎯", state.attempted ? acc + "%" : "—", "Độ chính xác"]
   ].map(x => `<div class="stat-box"><div class="s-icon">${x[0]}</div><strong>${x[1]}</strong><span>${x[2]}</span></div>`).join("");
 
-  $("#bookProgress").innerHTML = [9, 10, 11].map(b => {
+  $("#bookProgress").innerHTML = [...new Set(units.map(u => u.book))].sort((a, b) => a - b).map(b => {
     const ls = lessons.filter(l => l.book === b);
     const n = ls.filter(l => state.completed.includes(l.id)).length;
     const p = Math.round(n / ls.length * 100);
@@ -3538,7 +4620,7 @@ function addTutorResult(lesson, excerpt) {
   el.innerHTML = `
     <div class="result-kicker">🎯 ĐÃ TÌM THẤY BÀI NHỎ PHÙ HỢP NHẤT</div>
     <div class="result-title">${esc(lesson.icon)} ${esc(lesson.title)}</div>
-    <div class="result-path">Bài ${lesson.book} · ${esc(unit?.title || "")} · Bài nhỏ ${smallNo}/3</div>
+    <div class="result-path">Bài ${lesson.book} · ${esc(unit?.title || "")} · Bài nhỏ ${smallNo}/${unitLessons(lesson.unit).length}</div>
     <div class="result-excerpt">${formatStudyText(excerpt)}</div>
     <button type="button" class="primary" data-library-lesson="${lesson.id}">Mở đúng bài này →</button>`;
   box.insertBefore(el, input.parentElement);
@@ -3649,6 +4731,9 @@ function importProgress(file) {
       });
       if (!nextState.lessonScores || typeof nextState.lessonScores !== "object" || Array.isArray(nextState.lessonScores)) {
         nextState.lessonScores = {};
+      }
+      if (!nextState.mockExamResults || typeof nextState.mockExamResults !== "object" || Array.isArray(nextState.mockExamResults)) {
+        nextState.mockExamResults = {};
       }
 
       let nextWinter = winterData;
@@ -4513,6 +5598,110 @@ document.addEventListener("click", e => {
     const next = lessons[idx + 1];
     if (next && isUnlocked(next)) openLesson(next.id);
     else nav("home");
+    return;
+  }
+
+  const openFolderBtn = e.target.closest("[data-open-folder]");
+  if (openFolderBtn) {
+    AudioManager.playSfx("click");
+    challengeFolder = openFolderBtn.dataset.openFolder || null;
+    renderChallenges();
+    return;
+  }
+
+  const startExamBtn = e.target.closest("[data-start-exam]");
+  if (startExamBtn) {
+    AudioManager.playSfx("click");
+    openMockExam(startExamBtn.dataset.startExam);
+    return;
+  }
+
+  const examP1Btn = e.target.closest("[data-exam-p1]");
+  if (examP1Btn && mockExamState) {
+    AudioManager.playSfx("select");
+    mockExamState.part1Answers[Number(examP1Btn.dataset.examP1)] = Number(examP1Btn.dataset.opt);
+    renderMockExamQuestion();
+    renderMockExamPalette();
+    return;
+  }
+
+  const examP2Btn = e.target.closest("[data-exam-p2]");
+  if (examP2Btn && mockExamState) {
+    AudioManager.playSfx("select");
+    const p2i = Number(examP2Btn.dataset.examP2);
+    const si = Number(examP2Btn.dataset.sub);
+    mockExamState.part2Answers[p2i][si] = examP2Btn.dataset.val === "true";
+    renderMockExamQuestion();
+    renderMockExamPalette();
+    return;
+  }
+
+  const examJumpBtn = e.target.closest("[data-exam-jump]");
+  if (examJumpBtn && mockExamState) {
+    AudioManager.playSfx("click");
+    mockExamState.currentIndex = Number(examJumpBtn.dataset.examJump);
+    renderMockExamQuestion();
+    renderMockExamPalette();
+    window.scrollTo({ top: 0, behavior: prefersReducedEffects() ? "auto" : "smooth" });
+    return;
+  }
+
+  if (e.target.closest("#examFlagBtn") && mockExamState) {
+    AudioManager.playSfx("click");
+    const ci = mockExamState.currentIndex;
+    mockExamState.flagged[ci] = !mockExamState.flagged[ci];
+    renderMockExamQuestion();
+    renderMockExamPalette();
+    return;
+  }
+  if (e.target.closest("#examPrevBtn") && mockExamState && mockExamState.currentIndex > 0) {
+    AudioManager.playSfx("click");
+    mockExamState.currentIndex--;
+    renderMockExamQuestion();
+    renderMockExamPalette();
+    return;
+  }
+  if (e.target.closest("#examNextBtn") && mockExamState && mockExamState.currentIndex < mockExamState.totalCount - 1) {
+    AudioManager.playSfx("click");
+    mockExamState.currentIndex++;
+    renderMockExamQuestion();
+    renderMockExamPalette();
+    return;
+  }
+  if (e.target.closest("#examSubmitTopBtn") || e.target.closest("#examSubmitBottomBtn") || e.target.closest("#examSubmitPaletteBtn")) {
+    AudioManager.playSfx("click");
+    confirmSubmitMockExam();
+    return;
+  }
+  if (e.target.closest("#confirmSubmitExam")) {
+    submitMockExam(false);
+    return;
+  }
+  if (e.target.closest("#examQuitBtn")) {
+    modal("Thoát đề thi thử?", "Bài làm đang làm sẽ không được lưu điểm. Bạn có chắc muốn thoát?", "<button type=\"button\" class=\"soft-btn\" id=\"closeModal\">Làm tiếp</button><button type=\"button\" class=\"danger-btn\" id=\"confirmQuitExam\">Thoát</button>");
+    return;
+  }
+  if (e.target.closest("#confirmQuitExam")) {
+    clearMockExamTimer();
+    mockExamState = null;
+    closeModal();
+    challengeFolder = "mock";
+    renderChallenges();
+    showView("challenges");
+    return;
+  }
+  if (e.target.closest("#examBackToFolderBtn")) {
+    AudioManager.playSfx("click");
+    challengeFolder = "mock";
+    renderChallenges();
+    showView("challenges");
+    return;
+  }
+  const examFilterBtn = e.target.closest("[data-exam-filter]");
+  if (examFilterBtn && lastMockExamReport) {
+    AudioManager.playSfx("select");
+    mockExamReviewFilter = examFilterBtn.dataset.examFilter;
+    renderMockExamResult();
     return;
   }
 
