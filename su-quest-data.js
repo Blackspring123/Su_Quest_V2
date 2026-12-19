@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * SỬ QUEST - TỆP DỮ LIỆU KIẾN THỨC & NGÂN HÀNG CÂU HỎI (v3.0.3)
+ * SỬ QUEST - TỆP DỮ LIỆU KIẾN THỨC & NGÂN HÀNG CÂU HỎI (v3.1)
  * ============================================================================
  * File này tách riêng phần KIẾN THỨC BÀI HỌC và NGÂN HÀNG CÂU HỎI khỏi file
  * giao diện su-quest-v3.0.3.html để bạn dễ dàng quản lý và thêm nhiều câu hỏi mới.
@@ -28,6 +28,46 @@
      1. DANH SÁCH CHỦ ĐỀ / PHẦN HỌC (UNITS)
      ========================================================================== */
   const units = [
+    {
+      "id": "u81",
+      "book": 8,
+      "title": "Từ sau Hiệp định Giơ-ne-vơ đến Đồng khởi (1954–1960)",
+      "subtitle": "Bối cảnh lịch sử, nhiệm vụ hai miền, Nghị quyết 15 và Đại hội III",
+      "icon": "🕊️",
+      "color": "#3f7fd8"
+    },
+    {
+      "id": "u82",
+      "book": 8,
+      "title": "Chống “Chiến tranh đặc biệt” (1961–1965)",
+      "subtitle": "Xây dựng miền Bắc và đánh bại chiến lược mới của Mỹ",
+      "icon": "🛡️",
+      "color": "#e07b42"
+    },
+    {
+      "id": "u83",
+      "book": 8,
+      "title": "Chống “Chiến tranh cục bộ” (1965–1968)",
+      "subtitle": "Hai miền chiến đấu và bước ngoặt Xuân Mậu Thân 1968",
+      "icon": "🔥",
+      "color": "#d65d5d"
+    },
+    {
+      "id": "u84",
+      "book": 8,
+      "title": "Chống “Việt Nam hóa chiến tranh” & Hiệp định Pa-ri (1969–1973)",
+      "subtitle": "Đấu tranh ở Đông Dương, Điện Biên Phủ trên không và Pa-ri 1973",
+      "icon": "✈️",
+      "color": "#2f9e84"
+    },
+    {
+      "id": "u85",
+      "book": 8,
+      "title": "Tổng tiến công Xuân 1975 & Ý nghĩa lịch sử (1973–1975)",
+      "subtitle": "Tạo thời cơ, giải phóng miền Nam, thống nhất đất nước",
+      "icon": "🚩",
+      "color": "#c9922c"
+    },
     {
       "id": "u91",
       "book": 9,
@@ -99,6 +139,340 @@
         * Lưu ý: Câu hỏi luyện tập của từng bài nằm ở mục 3 (questionBank).
      ========================================================================== */
   const lessons = [
+    {
+      "id": "l811",
+      "book": 8,
+      "unit": "u81",
+      "title": "8.1.1 · Bối cảnh lịch sử (trong nước và quốc tế)",
+      "subtitle": "Tình hình sau Hiệp định Giơ-ne-vơ và nhiệm vụ hai miền",
+      "icon": "🗺️",
+      "notes": [
+        "Quốc tế: Chiến tranh lạnh và đối đầu Đông – Tây căng thẳng; phong trào giải phóng dân tộc phát triển mạnh. Liên Xô, Trung Quốc và các nước xã hội chủ nghĩa ủng hộ Việt Nam.",
+        "Trong nước: Hiệp định Giơ-ne-vơ (21-7-1954) được ký kết; Việt Nam tạm thời chia cắt ở vĩ tuyến 17, chờ tổng tuyển cử thống nhất. Miền Bắc được giải phóng, miền Nam do chính quyền Sài Gòn kiểm soát.",
+        "Âm mưu của Mỹ: Mỹ thay Pháp, dựng chính quyền Ngô Đình Diệm; nhằm chia cắt lâu dài Việt Nam, biến miền Nam thành thuộc địa kiểu mới và căn cứ quân sự để ngăn chặn phong trào cách mạng.",
+        "Nhiệm vụ hai miền: Miền Bắc xây dựng chủ nghĩa xã hội và làm hậu phương cho miền Nam. Miền Nam tiếp tục cách mạng dân tộc dân chủ nhân dân, đấu tranh giải phóng miền Nam. Cả nước cùng hướng tới độc lập, thống nhất."
+      ],
+      "keys": [
+        "Giơ-ne-vơ (21-7-1954) → chia cắt tạm thời ở vĩ tuyến 17.",
+        "Mỹ thay Pháp, dựng chính quyền Ngô Đình Diệm, chia cắt lâu dài Việt Nam.",
+        "Hai miền – hai nhiệm vụ chiến lược – một mục tiêu chung là độc lập, thống nhất."
+      ],
+      "cards": [
+        ["Vĩ tuyến 17", "Giới tuyến quân sự tạm thời theo Hiệp định Giơ-ne-vơ, không phải biên giới quốc gia lâu dài."],
+        ["Âm mưu của Mỹ (sau 1954)", "Thay Pháp, dựng chính quyền Ngô Đình Diệm, biến miền Nam thành thuộc địa kiểu mới và căn cứ quân sự."],
+        ["Nhiệm vụ miền Bắc", "Xây dựng chủ nghĩa xã hội, trở thành căn cứ địa và hậu phương vững chắc cho miền Nam."],
+        ["Nhiệm vụ miền Nam", "Tiếp tục cách mạng dân tộc dân chủ nhân dân, đấu tranh giải phóng miền Nam, thống nhất đất nước."]
+      ],
+      "timeline": [
+        ["21-7-1954", "Ký Hiệp định Giơ-ne-vơ về Đông Dương; đất nước tạm thời chia cắt ở vĩ tuyến 17."]
+      ]
+    },
+    {
+      "id": "l812",
+      "book": 8,
+      "unit": "u81",
+      "title": "8.1.2 · Hai miền thực hiện nhiệm vụ khác nhau (1954–1960)",
+      "subtitle": "Khôi phục miền Bắc và đấu tranh giữ lực lượng ở miền Nam",
+      "icon": "⚖️",
+      "notes": [
+        "Miền Bắc (1954–1957): Hoàn thành cải cách ruộng đất, khôi phục kinh tế, hàn gắn hậu quả chiến tranh.",
+        "Miền Bắc (1958–1960): Cải tạo quan hệ sản xuất, bước đầu phát triển kinh tế – xã hội; tạo cơ sở vững chắc để xây dựng CNXH và chi viện miền Nam.",
+        "Miền Nam (1954–1958): Đòi Mỹ – Diệm thi hành Hiệp định Giơ-ne-vơ, đòi quyền tự do, dân chủ và chống khủng bố, đàn áp.",
+        "Chuyển hướng phương thức đấu tranh: Giai đoạn 1954–1956 chủ yếu đấu tranh chính trị; từ năm 1957, trước sự đàn áp gia tăng của Mỹ – Diệm, nhân dân từng bước kết hợp đấu tranh chính trị với đấu tranh vũ trang."
+      ],
+      "keys": [
+        "Miền Bắc: khôi phục kinh tế, cải cách ruộng đất → cải tạo quan hệ sản xuất.",
+        "Miền Nam: đấu tranh chính trị đòi thi hành Giơ-ne-vơ → từ 1957 kết hợp đấu tranh vũ trang.",
+        "Từ khóa: Bắc khôi phục – cải tạo; Nam đấu tranh chính trị – giữ lực lượng."
+      ],
+      "cards": [
+        ["Miền Bắc (1954–1957)", "Hoàn thành cải cách ruộng đất, khôi phục kinh tế và hàn gắn vết thương chiến tranh."],
+        ["Miền Bắc (1958–1960)", "Cải tạo quan hệ sản xuất, bước đầu phát triển kinh tế – xã hội."],
+        ["Miền Nam (1954–1956)", "Chủ yếu đấu tranh chính trị, đòi Mỹ – Diệm thi hành Hiệp định Giơ-ne-vơ."],
+        ["Chuyển biến từ 1957", "Từng bước kết hợp đấu tranh chính trị với đấu tranh vũ trang do Mỹ – Diệm tăng cường khủng bố."]
+      ],
+      "timeline": [
+        ["1954–1957", "Miền Bắc khôi phục kinh tế, hoàn thành cải cách ruộng đất."],
+        ["1954–1958", "Miền Nam đấu tranh chính trị, đòi thi hành Hiệp định Giơ-ne-vơ."],
+        ["1958–1960", "Miền Bắc cải tạo quan hệ sản xuất, bước đầu phát triển kinh tế – xã hội."]
+      ]
+    },
+    {
+      "id": "l813",
+      "book": 8,
+      "unit": "u81",
+      "title": "8.1.3 · Nghị quyết 15, Đồng khởi, Đại hội III và Mặt trận",
+      "subtitle": "Bước phát triển nhảy vọt của cách mạng miền Nam (1959–1960)",
+      "icon": "⚡",
+      "notes": [
+        "Nghị quyết 15 (1-1959): Trước sự đàn áp khốc liệt của Mỹ – Diệm, Đảng xác định con đường cách mạng miền Nam là sử dụng bạo lực cách mạng, kết hợp lực lượng chính trị với lực lượng vũ trang.",
+        "Phong trào Đồng khởi (1959–1960): Nổ ra ở Vĩnh Thạnh, Bác Ái (2-1959), Trà Bồng (8-1959), rồi lan rộng khắp miền Nam; tiêu biểu là Bến Tre (17-1-1960), xuất hiện “Đội quân tóc dài”.",
+        "Kết quả – ý nghĩa Đồng khởi: Làm lung lay chính quyền Ngô Đình Diệm, giáng đòn mạnh vào chính sách thực dân mới; đưa cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công.",
+        "Đại hội III của Đảng (5–10/9/1960): Xác định hai nhiệm vụ chiến lược: miền Bắc tiến hành cách mạng XHCN, giữ vai trò quyết định nhất; miền Nam làm cách mạng dân tộc dân chủ, giữ vai trò quyết định trực tiếp đối với giải phóng miền Nam.",
+        "Mặt trận (20-12-1960): Mặt trận Dân tộc giải phóng miền Nam Việt Nam ra đời, tập hợp các lực lượng yêu nước đấu tranh chống Mỹ và chính quyền Sài Gòn."
+      ],
+      "keys": [
+        "Trình tự vàng: Nghị quyết 15 → Đồng khởi → Đại hội III → Mặt trận.",
+        "Đại hội III: Miền Bắc quyết định nhất; Miền Nam quyết định trực tiếp.",
+        "Đồng khởi chuyển cách mạng miền Nam từ giữ gìn lực lượng sang thế tiến công."
+      ],
+      "cards": [
+        ["Nghị quyết 15 (1-1959)", "Sử dụng bạo lực cách mạng, kết hợp lực lượng chính trị với lực lượng vũ trang."],
+        ["Đồng khởi Bến Tre (17-1-1960)", "Nổ ra ở 3 xã thuộc huyện Mỏ Cày; xuất hiện “Đội quân tóc dài”; chuyển sang thế tiến công."],
+        ["Vai trò hai miền (Đại hội III)", "Miền Bắc: quyết định nhất đối với cách mạng cả nước. Miền Nam: quyết định trực tiếp giải phóng miền Nam."],
+        ["Mặt trận 20-12-1960", "Mặt trận Dân tộc giải phóng miền Nam Việt Nam ra đời, tập hợp các lực lượng yêu nước."]
+      ],
+      "timeline": [
+        ["1/1959", "Hội nghị Trung ương 15 thông qua Nghị quyết 15."],
+        ["2/1959", "Nổi dậy ở Vĩnh Thạnh (Bình Định) và Bác Ái (Ninh Thuận)."],
+        ["8/1959", "Khởi nghĩa ở Trà Bồng (Quảng Ngãi)."],
+        ["17-1-1960", "Đồng khởi tiêu biểu nổ ra ở Bến Tre."],
+        ["5–10/9/1960", "Đại hội đại biểu toàn quốc lần thứ III của Đảng tại Hà Nội."],
+        ["20-12-1960", "Thành lập Mặt trận Dân tộc giải phóng miền Nam Việt Nam."]
+      ]
+    },
+    {
+      "id": "l821",
+      "book": 8,
+      "unit": "u82",
+      "title": "8.2.1 · Miền Bắc và chống “Chiến tranh đặc biệt” (1961–1965)",
+      "subtitle": "Kế hoạch 5 năm lần thứ nhất và đập tan chiến lược dùng người Việt đánh người Việt",
+      "icon": "🛡️",
+      "notes": [
+        "Miền Bắc (1961–1965): Thực hiện kế hoạch Nhà nước 5 năm lần thứ nhất nhằm xây dựng cơ sở vật chất – kỹ thuật của CNXH, phát triển công – nông nghiệp, tăng cường quốc phòng và chi viện miền Nam.",
+        "“Chiến tranh đặc biệt”: Hình thức xâm lược thực dân mới của Mỹ, dùng quân đội Sài Gòn làm lực lượng chủ yếu, có cố vấn và vũ khí Mỹ hỗ trợ; âm mưu “dùng người Việt đánh người Việt”.",
+        "Thủ đoạn chính: Thực hiện kế hoạch Xta-lây – Tay-lo nhằm bình định miền Nam trong 18 tháng; lập “ấp chiến lược” (được coi là “xương sống”), dùng chiến thuật “trực thăng vận”, “thiết xa vận”.",
+        "Đấu tranh và thắng lợi: Kết hợp đấu tranh quân sự, chính trị, binh vận; chiến thắng Ấp Bắc (1-1963), tiếp đó là Bình Giã, An Lão, Ba Gia, Đồng Xoài (1964–1965), làm phá sản chiến lược “Chiến tranh đặc biệt”."
+      ],
+      "keys": [
+        "Lực lượng chủ yếu: Quân đội Sài Gòn. “Xương sống”: Ấp chiến lược.",
+        "Chiến thuật mới: “trực thăng vận” và “thiết xa vận”.",
+        "Thắng lợi tiêu biểu: Ấp Bắc (1-1963) → Bình Giã, An Lão, Ba Gia, Đồng Xoài (1964–1965)."
+      ],
+      "cards": [
+        ["Kế hoạch 5 năm lần I", "1961–1965 ở miền Bắc: xây dựng CNXH, phát triển kinh tế và chi viện miền Nam."],
+        ["Quân đội Sài Gòn vs Ấp chiến lược", "Quân đội Sài Gòn là lực lượng quân sự chủ yếu; ấp chiến lược là “xương sống” của chiến lược."],
+        ["Chiến thuật mới", "“Trực thăng vận” và “thiết xa vận” nhằm cơ động nhanh và đàn áp lực lượng cách mạng."],
+        ["Chiến thắng Ấp Bắc (1-1963)", "Chứng minh quân dân miền Nam có khả năng đánh thắng “Chiến tranh đặc biệt”."]
+      ],
+      "timeline": [
+        ["1961–1965", "Kế hoạch 5 năm lần thứ nhất ở miền Bắc; “Chiến tranh đặc biệt” ở miền Nam."],
+        ["15-2-1961", "Thống nhất các lực lượng vũ trang cách mạng thành Quân Giải phóng miền Nam."],
+        ["1/1963", "Chiến thắng Ấp Bắc (Mỹ Tho)."],
+        ["1964–1965", "Thắng lợi Bình Giã, An Lão, Ba Gia, Đồng Xoài làm phá sản “Chiến tranh đặc biệt”."]
+      ]
+    },
+    {
+      "id": "l831",
+      "book": 8,
+      "unit": "u83",
+      "title": "8.3.1 · “Chiến tranh cục bộ” và hai miền chiến đấu (1965–1968)",
+      "subtitle": "Mỹ trực tiếp tham chiến và chiến tranh phá hoại miền Bắc lần thứ nhất",
+      "icon": "⚔️",
+      "notes": [
+        "“Chiến tranh cục bộ”: Mỹ đưa quân viễn chinh và quân đồng minh trực tiếp tham chiến, phối hợp quân đội Sài Gòn; mở các cuộc hành quân “tìm diệt” và “bình định”.",
+        "Miền Nam chiến đấu: Thắng lợi Vạn Tường (18-8-1965) khẳng định khả năng đánh thắng quân Mỹ; tiếp tục đánh bại hai cuộc phản công mùa khô 1965–1966 và 1966–1967.",
+        "Miền Bắc chống phá hoại lần I: Từ năm 1965, Mỹ mở rộng chiến tranh phá hoại miền Bắc bằng không quân và hải quân. Quân dân miền Bắc vừa chiến đấu, vừa sản xuất, bảo đảm giao thông và chi viện miền Nam.",
+        "Kết quả: Chiến lược “Chiến tranh cục bộ” từng bước thất bại; Mỹ lâm vào thế bị động và buộc phải tính đến điều chỉnh chiến lược."
+      ],
+      "keys": [
+        "Quân Mỹ trực tiếp tham chiến + đồng minh + quân đội Sài Gòn.",
+        "Biện pháp: hành quân “tìm diệt” và “bình định”.",
+        "Vạn Tường (18-8-1965) → đánh bại hai mùa khô → miền Bắc vừa chiến đấu vừa chi viện."
+      ],
+      "cards": [
+        ["Lực lượng “Chiến tranh cục bộ”", "Quân đội Mỹ (nòng cốt), quân đồng minh của Mỹ và quân đội Sài Gòn."],
+        ["“Tìm diệt” & “bình định”", "Tiêu diệt lực lượng chủ lực cách mạng, kiểm soát địa bàn và dân cư."],
+        ["Chiến thắng Vạn Tường (18-8-1965)", "Khẳng định quân dân miền Nam đủ sức đánh thắng quân viễn chinh Mỹ."],
+        ["Sự kiện Vịnh Bắc Bộ (5-8-1964)", "Mỹ lấy cớ đánh phá một số địa điểm ở miền Bắc, mở đầu chiến tranh phá hoại lần I."]
+      ],
+      "timeline": [
+        ["5-8-1964", "Mỹ dựng cớ sự kiện Vịnh Bắc Bộ, ném bom một số địa điểm ở miền Bắc."],
+        ["1965", "Mỹ triển khai “Chiến tranh cục bộ” và mở rộng chiến tranh phá hoại miền Bắc."],
+        ["18-8-1965", "Chiến thắng Vạn Tường (Quảng Ngãi)."],
+        ["1965–1967", "Đánh bại hai cuộc phản công mùa khô 1965–1966 và 1966–1967."]
+      ]
+    },
+    {
+      "id": "l832",
+      "book": 8,
+      "unit": "u83",
+      "title": "8.3.2 · Tổng tiến công và nổi dậy Xuân Mậu Thân 1968",
+      "subtitle": "Bước ngoặt chiến lược mở ra cục diện vừa đánh vừa đàm",
+      "icon": "💥",
+      "notes": [
+        "Diễn biến: Đầu năm 1968, quân dân ta đồng loạt tổng tiến công và nổi dậy trên toàn miền Nam, trọng điểm là các đô thị lớn như Sài Gòn, Huế.",
+        "Tác động: Làm lung lay ý chí xâm lược của Mỹ; buộc Mỹ tuyên bố “phi Mỹ hóa” chiến tranh, hạn chế ném bom miền Bắc và chấp nhận đàm phán tại Pa-ri.",
+        "Ý nghĩa và đánh giá khách quan: Tạo bước ngoặt chiến lược, mở ra cục diện vừa đánh vừa đàm. Tuy nhiên, cuộc chiến chưa kết thúc và lực lượng cách mạng cũng chịu những tổn thất."
+      ],
+      "keys": [
+        "Mậu Thân 1968 → bước ngoặt chiến lược.",
+        "Buộc Mỹ “phi Mỹ hóa”, hạn chế ném bom miền Bắc, đàm phán tại Pa-ri.",
+        "Cần phân biệt tác động chiến lược lớn với việc kết thúc chiến tranh (1975 mới kết thúc)."
+      ],
+      "cards": [
+        ["Trọng điểm Mậu Thân 1968", "Các đô thị lớn trên toàn miền Nam, tiêu biểu là Sài Gòn và Huế."],
+        ["Tác động chiến lược", "Buộc Mỹ tuyên bố “phi Mỹ hóa”, hạn chế ném bom miền Bắc và chấp nhận đàm phán Pa-ri."],
+        ["Cục diện mới", "Mở ra giai đoạn “vừa đánh vừa đàm” trong cuộc kháng chiến chống Mỹ."]
+      ],
+      "timeline": [
+        ["Đầu năm 1968", "Tổng tiến công và nổi dậy Xuân Mậu Thân trên toàn miền Nam."],
+        ["31-3-1968", "Tổng thống Mỹ tuyên bố hạn chế ném bom miền Bắc, chấp nhận đàm phán."],
+        ["13-5-1968", "Đàm phán chính thức Việt Nam Dân chủ Cộng hòa – Mỹ bắt đầu tại Pa-ri."]
+      ]
+    },
+    {
+      "id": "l841",
+      "book": 8,
+      "unit": "u84",
+      "title": "8.4.1 · “Việt Nam hóa chiến tranh” & đấu tranh ở Đông Dương",
+      "subtitle": "Giai đoạn 1969–1973 và cuộc Tiến công chiến lược 1972",
+      "icon": "🌏",
+      "notes": [
+        "“Việt Nam hóa chiến tranh”: Mỹ rút dần quân chiến đấu, tăng vai trò quân đội Sài Gòn nhưng vẫn hỗ trợ hỏa lực, không quân, hậu cần và cố vấn; mở rộng chiến tranh sang Lào và Cam-pu-chia.",
+        "Đoàn kết Đông Dương: Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam thành lập (6-6-1969). Nhân dân ba nước Việt Nam – Lào – Cam-pu-chia phối hợp chiến đấu, đánh bại các cuộc hành quân sang Cam-pu-chia (1970) và Đường 9 – Nam Lào (1971).",
+        "Tiến công chiến lược 1972: Bắt đầu từ tháng 3-1972 trên chiến trường miền Nam, làm thay đổi cục diện chiến tranh và giáng đòn mạnh vào chiến lược “Việt Nam hóa chiến tranh”.",
+        "Kết quả: Mỹ buộc phải thừa nhận thất bại của “Việt Nam hóa chiến tranh”, tăng cường đàm phán dù vẫn tìm cách gây sức ép quân sự."
+      ],
+      "keys": [
+        "Quân đội Sài Gòn là chủ yếu, Mỹ yểm trợ hỏa lực – không quân – hậu cần – cố vấn.",
+        "Mở rộng Đông Dương: Cam-pu-chia (1970), Đường 9 – Nam Lào (2–3/1971).",
+        "Tiến công chiến lược 3-1972 giáng đòn nặng vào “Việt Nam hóa chiến tranh”."
+      ],
+      "cards": [
+        ["Bản chất “Việt Nam hóa”", "Giảm quân Mỹ trực tiếp, tăng quân đội Sài Gòn nhưng Mỹ vẫn cố vấn và yểm trợ hỏa lực, không quân, hậu cần."],
+        ["Chính phủ CMLTCHMNVN", "Thành lập ngày 6-6-1969, tăng cường thế và lực cho cách mạng miền Nam."],
+        ["Đường 9 – Nam Lào (2–3/1971)", "Thắng lợi lớn trong phối hợp chiến đấu của ba nước Đông Dương."],
+        ["Tiến công chiến lược 1972", "Mở màn tháng 3-1972, làm rung chuyển và giáng đòn mạnh vào “Việt Nam hóa chiến tranh”."]
+      ],
+      "timeline": [
+        ["25-1-1969", "Đàm phán bốn bên chính thức bắt đầu tại Pa-ri."],
+        ["6-6-1969", "Thành lập Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam."],
+        ["4/1970", "Hội nghị cấp cao ba nước Việt Nam – Lào – Cam-pu-chia."],
+        ["1970", "Đánh bại cuộc hành quân của Mỹ và quân đội Sài Gòn sang Cam-pu-chia."],
+        ["2–3/1971", "Chiến thắng Đường 9 – Nam Lào."],
+        ["3/1972", "Mở cuộc Tiến công chiến lược năm 1972."]
+      ]
+    },
+    {
+      "id": "l842",
+      "book": 8,
+      "unit": "u84",
+      "title": "8.4.2 · Chống phá hoại lần hai và Hiệp định Pa-ri (1972–1973)",
+      "subtitle": "Chiến thắng “Điện Biên Phủ trên không” và buộc Mỹ rút quân",
+      "icon": "✈️",
+      "notes": [
+        "Chiến tranh phá hoại lần hai: Từ tháng 4-1972, Mỹ đánh phá miền Bắc nhằm phá hoại tiềm lực kinh tế – quốc phòng, ngăn chặn chi viện và gây sức ép trên bàn đàm phán Pa-ri.",
+        "“Điện Biên Phủ trên không” (18–29/12/1972): Trong 12 ngày đêm, quân dân miền Bắc đánh bại cuộc tập kích đường không chiến lược bằng máy bay B-52 của Mỹ vào Hà Nội, Hải Phòng và một số địa phương.",
+        "Hiệp định Pa-ri (27-1-1973): Mỹ cam kết tôn trọng độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ Việt Nam; rút hết quân Mỹ và quân đồng minh, chấm dứt can thiệp quân sự trực tiếp.",
+        "Ý nghĩa: Buộc Mỹ rút quân, tạo điều kiện thuận lợi mới cho cách mạng miền Nam. Tuy nhiên, miền Nam chưa được giải phóng hoàn toàn nên cuộc đấu tranh tiếp tục đến năm 1975."
+      ],
+      "keys": [
+        "4/1972: Mỹ mở chiến tranh phá hoại lần hai (gây sức ép ở bàn đàm phán).",
+        "18–29/12/1972: “Điện Biên Phủ trên không” (12 ngày đêm).",
+        "27-1-1973: Ký Hiệp định Pa-ri → Mỹ phải rút quân."
+      ],
+      "cards": [
+        ["Phá hoại lần hai (từ 4-1972)", "Khác lần một ở mục tiêu gây sức ép trực tiếp trên bàn đàm phán Pa-ri."],
+        ["Điện Biên Phủ trên không", "18–29/12/1972: đánh bại tập kích đường không chiến lược của Mỹ trong 12 ngày đêm."],
+        ["Hiệp định Pa-ri (27-1-1973)", "Mỹ tôn trọng các quyền dân tộc cơ bản của Việt Nam và rút quân về nước."],
+        ["Giới hạn Hiệp định Pa-ri", "Chưa giải phóng hoàn toàn miền Nam; Mỹ vẫn giữ viện trợ cho chính quyền Sài Gòn."]
+      ],
+      "timeline": [
+        ["4/1972", "Mỹ mở rộng chiến tranh phá hoại miền Bắc lần thứ hai."],
+        ["18–29/12/1972", "Chiến thắng “Điện Biên Phủ trên không”."],
+        ["27-1-1973", "Ký kết Hiệp định Pa-ri về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam."]
+      ]
+    },
+    {
+      "id": "l851",
+      "book": 8,
+      "unit": "u85",
+      "title": "8.5.1 · Tình hình sau Hiệp định Pa-ri và tạo thời cơ (1973–1975)",
+      "subtitle": "Nghị quyết 21 và chiến thắng Đường 14 – Phước Long",
+      "icon": "🧭",
+      "notes": [
+        "Tình hình sau Pa-ri: Mỹ rút quân nhưng vẫn tiếp tục viện trợ, can thiệp; chính quyền Sài Gòn phá hoại Hiệp định và mở rộng lấn chiếm. Miền Bắc khôi phục kinh tế, đẩy mạnh chi viện.",
+        "Nghị quyết 21 (7-1973): Đảng khẳng định tiếp tục con đường cách mạng bạo lực, giữ vững thế tiến công, kết hợp đấu tranh quân sự – chính trị – ngoại giao.",
+        "Phước Long (cuối 1974 – đầu 1975): Thắng lợi Đường 14 – Phước Long như một “phép thử” cho thấy quân đội Sài Gòn suy yếu và khả năng Mỹ can thiệp quân sự trở lại bị hạn chế.",
+        "Xác định thời cơ: Thế và lực của cách mạng phát triển mạnh; Bộ Chính trị hoàn chỉnh quyết tâm giải phóng miền Nam trong hai năm 1975–1976, sẵn sàng giải phóng ngay năm 1975 nếu thời cơ đến."
+      ],
+      "keys": [
+        "Mỹ rút quân nhưng còn viện trợ; chính quyền Sài Gòn phá hoại Hiệp định.",
+        "Nghị quyết 21 (7-1973): cách mạng bạo lực, giữ vững thế tiến công, 3 mặt trận.",
+        "Phước Long (6-1-1975) → “phép thử” khẳng định thời cơ giải phóng miền Nam."
+      ],
+      "cards": [
+        ["Sau Hiệp định Pa-ri", "Phân biệt rõ: Mỹ rút quân trực tiếp nhưng vẫn tiếp tục viện trợ cho chính quyền Sài Gòn."],
+        ["Nghị quyết 21 (7-1973)", "Kiên định bạo lực cách mạng, giữ vững thế tiến công, đấu tranh trên 3 mặt trận (quân sự, chính trị, ngoại giao)."],
+        ["Đường 14 – Phước Long", "13-12-1974 đến 6-1-1975: cho thấy quân đội Sài Gòn suy yếu và Mỹ khó quay lại can thiệp quân sự."]
+      ],
+      "timeline": [
+        ["27-1-1973", "Ký Hiệp định Pa-ri; Mỹ phải rút quân."],
+        ["7/1973", "Hội nghị Trung ương 21 họp, đề ra đường lối giữ vững thế tiến công."],
+        ["13-12-1974 – 6-1-1975", "Chiến dịch Đường 14 – Phước Long; giải phóng tỉnh Phước Long ngày 6-1-1975."]
+      ]
+    },
+    {
+      "id": "l852",
+      "book": 8,
+      "unit": "u85",
+      "title": "8.5.2 · Tổng tiến công và nổi dậy Xuân 1975",
+      "subtitle": "Ba chiến dịch lớn liên tiếp giải phóng hoàn toàn miền Nam",
+      "icon": "🚩",
+      "notes": [
+        "Chủ trương: Bộ Chính trị đề ra kế hoạch giải phóng miền Nam trong 1975–1976; khi thời cơ đến, quyết tâm giải phóng ngay năm 1975 với phương châm: thần tốc, táo bạo, bất ngờ, chắc thắng.",
+        "Chiến dịch Tây Nguyên (10–24/3/1975): Mở màn cuộc Tổng tiến công; tiến công Buôn Ma Thuột ngày 10-3, tạo đột biến chiến lược.",
+        "Chiến dịch Huế – Đà Nẵng (21–29/3/1975): Giải phóng Huế ngày 26-3, Đà Nẵng ngày 29-3; làm tan rã hệ thống phòng thủ của chính quyền Sài Gòn ở miền Trung.",
+        "Chiến dịch Hồ Chí Minh (26–30/4/1975): Tiến công Sài Gòn từ nhiều hướng; 11 giờ 30 ngày 30-4-1975, cờ cách mạng tung bay trên nóc Dinh Độc Lập. Miền Nam hoàn toàn giải phóng."
+      ],
+      "keys": [
+        "Phương châm: thần tốc, táo bạo, bất ngờ, chắc thắng.",
+        "Trình tự 3 chiến dịch: Tây Nguyên → Huế – Đà Nẵng → Hồ Chí Minh.",
+        "10-3 (Buôn Ma Thuột) · 26-3 (Huế) · 29-3 (Đà Nẵng) · 30-4-1975 (Sài Gòn)."
+      ],
+      "cards": [
+        ["Tây Nguyên (10–24/3/1975)", "Chiến dịch mở màn; trận then chốt Buôn Ma Thuột (10-3) tạo đột biến chiến lược."],
+        ["Huế – Đà Nẵng (21–29/3/1975)", "Giải phóng Huế (26-3) và Đà Nẵng (29-3), làm tan rã phòng thủ miền Trung."],
+        ["Hồ Chí Minh (26–30/4/1975)", "11 giờ 30 ngày 30-4, cờ cách mạng tung bay trên nóc Dinh Độc Lập; chiến dịch toàn thắng."]
+      ],
+      "timeline": [
+        ["10-3-1975", "Tiến công giải phóng thị xã Buôn Ma Thuột."],
+        ["10–24/3/1975", "Chiến dịch Tây Nguyên."],
+        ["26-3-1975", "Giải phóng thành phố Huế."],
+        ["29-3-1975", "Giải phóng thành phố Đà Nẵng."],
+        ["26–30/4/1975", "Chiến dịch Hồ Chí Minh lịch sử."],
+        ["11h30 ngày 30-4-1975", "Cờ cách mạng tung bay trên nóc Dinh Độc Lập, miền Nam hoàn toàn giải phóng."]
+      ]
+    },
+    {
+      "id": "l853",
+      "book": 8,
+      "unit": "u85",
+      "title": "8.5.3 · Nguyên nhân thắng lợi và ý nghĩa lịch sử",
+      "subtitle": "Khép lại 21 năm kháng chiến chống Mỹ, cứu nước (1954–1975)",
+      "icon": "🌟",
+      "notes": [
+        "Nguyên nhân chủ quan: Sự lãnh đạo đúng đắn, sáng tạo của Đảng (nhân tố hàng đầu); nhân dân yêu nước, đoàn kết chiến đấu; hậu phương miền Bắc vững mạnh; sự phối hợp chiến đấu của ba nước Đông Dương.",
+        "Nguyên nhân khách quan: Sự ủng hộ, giúp đỡ của các nước xã hội chủ nghĩa, lực lượng tiến bộ, nhân dân thế giới và phong trào phản chiến ngay trong lòng nước Mỹ.",
+        "Ý nghĩa đối với Việt Nam: Kết thúc 21 năm kháng chiến chống Mỹ, giải phóng hoàn toàn miền Nam, thống nhất đất nước; mở ra kỷ nguyên hòa bình, độc lập, thống nhất, cả nước đi lên CNXH.",
+        "Ý nghĩa quốc tế: Cổ vũ mạnh mẽ phong trào giải phóng dân tộc, đấu tranh vì hòa bình, độc lập, dân chủ và tiến bộ trên thế giới."
+      ],
+      "keys": [
+        "Chủ quan: Đảng lãnh đạo (hàng đầu) – nhân dân – hậu phương miền Bắc – Đông Dương.",
+        "Khách quan: nước XHCN, lực lượng tiến bộ thế giới, phong trào phản chiến ở Mỹ.",
+        "Ý nghĩa: thống nhất Việt Nam, đi lên CNXH + cổ vũ phong trào giải phóng dân tộc thế giới."
+      ],
+      "cards": [
+        ["Nguyên nhân chủ quan hàng đầu", "Sự lãnh đạo đúng đắn, sáng tạo với đường lối độc lập, tự chủ của Đảng."],
+        ["Nguyên nhân khách quan", "Sự ủng hộ của các nước XHCN, lực lượng tiến bộ thế giới và phong trào phản chiến ở Mỹ."],
+        ["Ý nghĩa với Việt Nam", "Mở ra kỷ nguyên đất nước hòa bình, độc lập, thống nhất, cả nước đi lên CNXH."],
+        ["Ý nghĩa quốc tế", "Cổ vũ mạnh mẽ phong trào giải phóng dân tộc và đấu tranh vì hòa bình, dân chủ trên thế giới."]
+      ],
+      "timeline": [
+        ["30-4-1975", "Thắng lợi hoàn toàn cuộc kháng chiến chống Mỹ, cứu nước (1954–1975), giải phóng miền Nam, thống nhất đất nước."]
+      ]
+    },
     {
       "id": "l91",
       "book": 9,
@@ -597,98 +971,14 @@
       "id": "l99",
       "book": 9,
       "unit": "u93",
-      "title": "Luyện tư duy lịch sử Bài 9",
-      "subtitle": "Đọc nhận định, liên hệ và khái quát",
-      "icon": "🧠",
-      "notes": [
-        "**Mạch kiến thức:** bối cảnh → diễn biến các mặt trận → ý nghĩa → bài học.",
-        "**Mốc thời gian:** luôn gắn ngày tháng với sự kiện và kết quả.",
-        "**Tư liệu lịch sử:** xác định xuất xứ, bối cảnh; đối chiếu với sự kiện đã học."
-      ],
-      "keys": [
-        "Không học mốc rời rạc: nhớ theo cặp **thời gian – sự kiện – kết quả**.",
-        "Đọc tư liệu: chú ý **nguồn – bối cảnh – nội dung**."
-      ],
-      "cards": [
-        [
-          "Khung 5 bước",
-          "Bối cảnh – nguyên nhân – diễn biến – kết quả – ý nghĩa."
-        ],
-        [
-          "Đọc tư liệu",
-          "Ai tạo lập? Khi nào? Trong hoàn cảnh nào? Nhằm mục đích gì?"
-        ],
-        [
-          "Kết luận lịch sử",
-          "Dựa trên chứng cứ, đối chiếu nguồn và phân biệt sự kiện với nhận định."
-        ]
-      ],
-      "timeline": [
-        [
-          "4/1975",
-          "Đất nước thống nhất; nhiệm vụ xây dựng đất nước gắn với bảo vệ chủ quyền và toàn vẹn lãnh thổ."
-        ],
-        [
-          "30/4/1977",
-          "Quân Pôn Pốt tấn công dọc phần lớn tuyến biên giới An Giang."
-        ],
-        [
-          "30/4/1977–5/1/1978",
-          "Giai đoạn 1 của cuộc đấu tranh bảo vệ biên giới Tây Nam: chiến đấu bảo vệ biên giới, kết hợp hoạt động ngoại giao."
-        ],
-        [
-          "12/5/1977",
-          "Chính phủ ra Tuyên bố về lãnh hải, vùng tiếp giáp, vùng đặc quyền kinh tế và thềm lục địa."
-        ],
-        [
-          "6/1/1978–7/1/1979",
-          "Giai đoạn 2: chiến tranh xâm lược mở rộng; Việt Nam phản công tự vệ và phối hợp với lực lượng cách mạng Campuchia."
-        ],
-        [
-          "22/12/1978",
-          "Pôn Pốt tiến công quy mô lớn vào Tây Ninh."
-        ],
-        [
-          "7/1/1979",
-          "Phôm Pênh được giải phóng."
-        ],
-        [
-          "17/2/1979",
-          "Trung Quốc tấn công dọc tuyến biên giới phía Bắc."
-        ],
-        [
-          "5/3/1979",
-          "Trung Quốc tuyên bố rút quân."
-        ],
-        [
-          "1982",
-          "Thành lập huyện đảo Hoàng Sa và huyện đảo Trường Sa."
-        ],
-        [
-          "1984–1989",
-          "Mặt trận Vị Xuyên diễn ra ác liệt."
-        ],
-        [
-          "3/1988",
-          "Cuộc chiến đấu bảo vệ Gạc Ma, Cô Lin, Len Đao."
-        ],
-        [
-          "Cuối 1989",
-          "Tình hình căng thẳng trên tuyến biên giới phía Bắc kéo dài đến cuối năm 1989."
-        ],
-        [
-          "1994",
-          "Việt Nam phê chuẩn UNCLOS 1982."
-        ],
-        [
-          "2007",
-          "Thành lập thị trấn Trường Sa, xã Song Tử Tây và xã Sinh Tồn."
-        ],
-        [
-          "2012",
-          "Quốc hội thông qua Luật Biển Việt Nam."
-        ]
-      ]
+      "title": "Luyện tập",
+      "subtitle": "Tổng hợp câu hỏi trắc nghiệm và đọc tư liệu Bài 9",
+      "icon": "📝",
+      "practiceOnly": true,
+      "notes": [],
+      "keys": [],
+      "cards": [],
+      "timeline": []
     },
     {
       "id": "l101",
@@ -1468,6 +1758,817 @@
      3. NGÂN HÀNG CÂU HỎI THEO MÃ BÀI (questionBank)
      ========================================================================== */
   const questionBank = {
+    // [l811] Bài 8 - 8.1.1 Bối cảnh lịch sử trong nước và quốc tế (4 câu hỏi)
+    "l811": [
+      {
+        "uid": "B8Q001",
+        "type": "mcq",
+        "prompt": "Sau Hiệp định Giơ-ne-vơ năm 1954, Việt Nam ở trong tình trạng nào?",
+        "options": [
+          "Được thống nhất hoàn toàn về lãnh thổ và chính quyền",
+          "Tạm thời bị chia cắt thành hai miền",
+          "Trở thành một liên bang",
+          "Chia thành ba vùng quân sự độc lập"
+        ],
+        "answer": 1,
+        "explain": "Hiệp định quy định tập kết quân sự và giới tuyến tạm thời ở vĩ tuyến 17; đất nước chưa thống nhất.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q002",
+        "type": "mcq",
+        "prompt": "Mục tiêu chiến lược của Mỹ khi thay chân Pháp ở miền Nam là gì?",
+        "options": [
+          "Khôi phục chế độ thuộc địa của Pháp",
+          "Giúp thực hiện tổng tuyển cử thống nhất",
+          "Chia cắt Việt Nam, biến miền Nam thành thuộc địa kiểu mới và căn cứ quân sự",
+          "Trao quyền tự quyết cho nhân dân miền Nam"
+        ],
+        "answer": 2,
+        "explain": "Mỹ hậu thuẫn chính quyền Sài Gòn nhằm chia cắt lâu dài Việt Nam và xây dựng căn cứ ở Đông Nam Á.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8Q003",
+        "type": "mcq",
+        "prompt": "Nhận định nào phản ánh đúng nhất nhiệm vụ cách mạng của hai miền sau năm 1954?",
+        "options": [
+          "Hai miền cùng thực hiện một nhiệm vụ duy nhất",
+          "Miền Bắc đấu tranh giành chính quyền, miền Nam khôi phục kinh tế",
+          "Miền Nam xây dựng CNXH, miền Bắc đấu tranh chống chính quyền Sài Gòn",
+          "Miền Bắc xây dựng CNXH, miền Nam tiếp tục cách mạng dân tộc dân chủ nhân dân; cùng hướng đến thống nhất"
+        ],
+        "answer": 3,
+        "explain": "Đây là hai nhiệm vụ chiến lược khác nhau nhưng có quan hệ mật thiết, cùng hướng tới mục tiêu độc lập, thống nhất.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8Q004",
+        "type": "mcq",
+        "prompt": "Vì sao không nên xem vĩ tuyến 17 là biên giới quốc gia lâu dài sau năm 1954?",
+        "options": [
+          "Vì đây là giới tuyến quân sự tạm thời theo Hiệp định Giơ-ne-vơ",
+          "Vì miền Nam đã là một quốc gia được thống nhất",
+          "Vì Liên hợp quốc không công nhận Việt Nam",
+          "Vì vĩ tuyến 17 không đi qua lãnh thổ Việt Nam"
+        ],
+        "answer": 0,
+        "explain": "Giới tuyến quân sự tạm thời không phải đường biên giới quốc gia; Hiệp định hướng đến tổng tuyển cử thống nhất.",
+        "level": "Vận dụng"
+      }
+    ],
+    // [l812] Bài 8 - 8.1.2 Hai miền thực hiện nhiệm vụ khác nhau 1954–1960 (5 câu hỏi)
+    "l812": [
+      {
+        "uid": "B8Q005",
+        "type": "mcq",
+        "prompt": "Một nhiệm vụ trọng tâm của miền Bắc trong những năm 1954–1957 là gì?",
+        "options": [
+          "Chống chiến lược Việt Nam hóa chiến tranh",
+          "Đàm phán Hiệp định Pa-ri",
+          "Khôi phục kinh tế, hàn gắn vết thương chiến tranh và hoàn thành cải cách ruộng đất",
+          "Mở cuộc Tổng tiến công giải phóng miền Nam"
+        ],
+        "answer": 2,
+        "explain": "Miền Bắc khôi phục kinh tế và hoàn thành cải cách ruộng đất sau chiến tranh.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q006",
+        "type": "mcq",
+        "prompt": "Ý nghĩa quan trọng của công cuộc khôi phục và cải tạo quan hệ sản xuất ở miền Bắc là gì?",
+        "options": [
+          "Khiến Mỹ phải rút quân năm 1956",
+          "Làm miền Bắc trở thành căn cứ địa, hậu phương vững chắc của cả nước",
+          "Chấm dứt ngay mọi hoạt động chiến tranh ở miền Nam",
+          "Thay thế nhiệm vụ cách mạng miền Nam"
+        ],
+        "answer": 1,
+        "explain": "Những chuyển biến kinh tế – xã hội tạo nền tảng cho xây dựng CNXH và thực hiện nghĩa vụ hậu phương.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8Q007",
+        "type": "mcq",
+        "prompt": "Trong giai đoạn 1954–1958, nhân dân miền Nam chủ yếu đấu tranh nhằm mục tiêu nào?",
+        "options": [
+          "Đòi Mỹ – Diệm thi hành Hiệp định Giơ-ne-vơ, bảo vệ hòa bình và quyền tự do dân chủ",
+          "Đánh bại chiến lược Chiến tranh cục bộ",
+          "Buộc Mỹ ký Hiệp định Pa-ri",
+          "Giải phóng hoàn toàn miền Nam bằng một chiến dịch"
+        ],
+        "answer": 0,
+        "explain": "Đấu tranh chính trị đòi thi hành Hiệp định và chống đàn áp là hoạt động chủ yếu giai đoạn này.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q008",
+        "type": "mcq",
+        "prompt": "Vì sao từ năm 1957, phong trào ở miền Nam từng bước kết hợp đấu tranh chính trị với đấu tranh vũ trang?",
+        "options": [
+          "Vì miền Nam đã có chính phủ thống nhất",
+          "Vì chính quyền Mỹ – Diệm gia tăng đàn áp, khủng bố, khiến phong trào phải chuyển hướng phương thức đấu tranh",
+          "Vì miền Bắc ngừng chi viện",
+          "Vì Hiệp định Pa-ri đã được ký"
+        ],
+        "answer": 1,
+        "explain": "Sự đàn áp khốc liệt của Mỹ – Diệm khiến phong trào phải thay đổi phương thức đấu tranh để bảo vệ lực lượng.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8TF01",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về bối cảnh và giai đoạn 1954–1960.",
+        "statements": [
+          "Sau Hiệp định Giơ-ne-vơ, Việt Nam tạm thời chia cắt thành hai miền với giới tuyến quân sự tạm thời ở vĩ tuyến 17.",
+          "Mỹ thay chân Pháp ở miền Nam và dựng chính quyền đứng đầu là Ngô Đình Diệm.",
+          "Miền Bắc sau năm 1954 tiếp tục là vùng chiến tranh do Pháp kiểm soát.",
+          "Miền Nam giai đoạn 1954–1958 chủ yếu đấu tranh đòi thi hành Hiệp định Giơ-ne-vơ và bảo vệ lực lượng cách mạng."
+        ],
+        "answer": [true, true, false, true],
+        "explain": "Đúng: a, b, d. Sai: c. (a) Vĩ tuyến 17 là giới tuyến quân sự tạm thời; (b) Đây là diễn biến cơ bản sau Hiệp định; (c) Miền Bắc được hoàn toàn giải phóng, tiến lên xây dựng CNXH; (d) Đấu tranh chính trị là hình thức chủ yếu trong giai đoạn đầu.",
+        "level": "Thông hiểu"
+      }
+    ],
+    // [l813] Bài 8 - 8.1.3 Nghị quyết 15, Đồng khởi, Đại hội III và Mặt trận (9 câu hỏi)
+    "l813": [
+      {
+        "uid": "B8Q009",
+        "type": "mcq",
+        "prompt": "Hội nghị lần thứ 15 Ban Chấp hành Trung ương Đảng (tháng 1-1959) xác định điều gì?",
+        "options": [
+          "Ngừng mọi hoạt động cách mạng ở miền Nam",
+          "Chỉ đấu tranh ngoại giao",
+          "Chuyển trọng tâm cách mạng về đô thị miền Bắc",
+          "Sử dụng bạo lực cách mạng ở miền Nam, kết hợp lực lượng chính trị với lực lượng vũ trang"
+        ],
+        "answer": 3,
+        "explain": "Nghị quyết 15 mở đường cho cách mạng miền Nam sử dụng bạo lực cách mạng, kết hợp hai lực lượng.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q010",
+        "type": "mcq",
+        "prompt": "Phong trào Đồng khởi tiêu biểu ở Bến Tre bùng nổ ngày nào?",
+        "options": ["20-12-1960", "5-9-1960", "17-1-1960", "27-1-1973"],
+        "answer": 2,
+        "explain": "Ngày 17-1-1960, phong trào bắt đầu ở ba xã thuộc huyện Mỏ Cày, Bến Tre.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q011",
+        "type": "mcq",
+        "prompt": "Ý nghĩa nổi bật của phong trào Đồng khởi (1959–1960) là gì?",
+        "options": [
+          "Đưa cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công",
+          "Kết thúc cuộc kháng chiến chống Mỹ",
+          "Đánh bại hoàn toàn Chiến tranh cục bộ",
+          "Buộc Mỹ ký Hiệp định Pa-ri"
+        ],
+        "answer": 0,
+        "explain": "Đồng khởi làm lung lay chính quyền Ngô Đình Diệm và đánh dấu bước phát triển nhảy vọt của cách mạng miền Nam.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8Q012",
+        "type": "mcq",
+        "prompt": "Đại hội đại biểu toàn quốc lần thứ III của Đảng họp tại Hà Nội trong thời gian nào?",
+        "options": ["5–10/9/1960", "20–30/12/1960", "26–30/4/1975", "1–10/1/1959"],
+        "answer": 0,
+        "explain": "Đại hội III diễn ra từ ngày 5 đến ngày 10-9-1960 tại Hà Nội.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q013",
+        "type": "mcq",
+        "prompt": "Đại hội III xác định vai trò của cách mạng miền Bắc như thế nào?",
+        "options": [
+          "Giữ vai trò quyết định nhất đối với sự phát triển của cách mạng cả nước",
+          "Quyết định trực tiếp đối với giải phóng miền Nam",
+          "Không có vai trò đối với cách mạng miền Nam",
+          "Chỉ có vai trò hỗ trợ ngoại giao"
+        ],
+        "answer": 0,
+        "explain": "Cách mạng miền Bắc giữ vai trò quyết định nhất đối với sự phát triển của cách mạng cả nước.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8Q014",
+        "type": "mcq",
+        "prompt": "Theo Đại hội III, cách mạng miền Nam có vai trò nào?",
+        "options": [
+          "Chỉ làm nhiệm vụ xây dựng kinh tế",
+          "Quyết định nhất đối với toàn bộ cách mạng cả nước",
+          "Quyết định trực tiếp đối với sự nghiệp giải phóng miền Nam",
+          "Chỉ thực hiện nhiệm vụ ngoại giao"
+        ],
+        "answer": 2,
+        "explain": "Cách mạng miền Nam giữ vai trò quyết định trực tiếp đối với sự nghiệp giải phóng miền Nam.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8Q015",
+        "type": "mcq",
+        "prompt": "Mặt trận Dân tộc giải phóng miền Nam Việt Nam thành lập ngày nào?",
+        "options": ["20-12-1960", "17-1-1960", "15-2-1961", "5-9-1960"],
+        "answer": 0,
+        "explain": "Mặt trận Dân tộc giải phóng miền Nam Việt Nam thành lập ngày 20-12-1960.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8TF02",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về Nghị quyết 15, Đồng khởi và Đại hội III.",
+        "statements": [
+          "Nghị quyết 15 được thông qua tháng 1-1959, xác định sử dụng bạo lực cách mạng ở miền Nam.",
+          "Phong trào Đồng khởi ở Bến Tre bắt đầu ngày 17-1-1960.",
+          "Đại hội III của Đảng họp tháng 9-1960 tại Hà Nội.",
+          "Đại hội III xác định cách mạng miền Nam có vai trò quyết định nhất đối với sự phát triển của toàn bộ cách mạng cả nước."
+        ],
+        "answer": [true, true, true, false],
+        "explain": "Đúng: a, b, c. Sai: d. Vai trò quyết định nhất thuộc về cách mạng miền Bắc; cách mạng miền Nam giữ vai trò quyết định trực tiếp đối với giải phóng miền Nam.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8S01",
+        "type": "order",
+        "prompt": "Sắp xếp các sự kiện sau theo đúng trình tự thời gian.",
+        "items": [
+          "Đại hội đại biểu toàn quốc lần thứ III của Đảng",
+          "Hội nghị Trung ương 15 thông qua Nghị quyết 15",
+          "Mặt trận Dân tộc giải phóng miền Nam Việt Nam ra đời",
+          "Đồng khởi Bến Tre bùng nổ"
+        ],
+        "answer": [1, 3, 0, 2],
+        "explain": "Thứ tự đúng: Nghị quyết 15 (1-1959) → Đồng khởi Bến Tre (17-1-1960) → Đại hội III (5–10/9/1960) → Thành lập Mặt trận (20-12-1960).",
+        "level": "Vận dụng"
+      }
+    ],
+    // [l821] Bài 8 - 8.2.1 Xây dựng miền Bắc và chống Chiến tranh đặc biệt (9 câu hỏi)
+    "l821": [
+      {
+        "uid": "B8Q016",
+        "type": "mcq",
+        "prompt": "Kế hoạch Nhà nước 5 năm lần thứ nhất ở miền Bắc diễn ra trong thời gian nào?",
+        "options": ["1958–1960", "1961–1965", "1954–1957", "1965–1968"],
+        "answer": 1,
+        "explain": "Kế hoạch Nhà nước 5 năm lần thứ nhất được triển khai trong giai đoạn 1961–1965.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q017",
+        "type": "mcq",
+        "prompt": "Trọng tâm của kế hoạch Nhà nước 5 năm lần thứ nhất ở miền Bắc là gì?",
+        "options": [
+          "Tập trung chống chiến tranh phá hoại lần thứ hai",
+          "Tổ chức tổng tuyển cử thống nhất",
+          "Thực hiện Việt Nam hóa chiến tranh",
+          "Xây dựng chủ nghĩa xã hội, phát triển kinh tế và cải thiện đời sống"
+        ],
+        "answer": 3,
+        "explain": "Miền Bắc tập trung xây dựng CNXH, phát triển công nghiệp, nông nghiệp và kinh tế quốc doanh.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8Q018",
+        "type": "mcq",
+        "prompt": "Chiến tranh đặc biệt của Mỹ ở miền Nam (1961–1965) được tiến hành chủ yếu bằng lực lượng nào?",
+        "options": [
+          "Quân đội Sài Gòn",
+          "Quân đội đồng minh không có quân Sài Gòn",
+          "Quân đội các nước Đông Dương",
+          "Quân đội Mỹ"
+        ],
+        "answer": 0,
+        "explain": "Quân đội Sài Gòn là lực lượng quân sự chủ yếu dưới sự chỉ huy của cố vấn Mỹ và trang bị vũ khí Mỹ.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q019",
+        "type": "mcq",
+        "prompt": "Biện pháp được xem là “xương sống” của chiến lược Chiến tranh đặc biệt là gì?",
+        "options": [
+          "Phong tỏa đường biển",
+          "Đàm phán bốn bên",
+          "Chiến tranh phá hoại miền Bắc",
+          "Ấp chiến lược"
+        ],
+        "answer": 3,
+        "explain": "Ấp chiến lược được coi là “xương sống” nhằm kiểm soát dân cư và tách lực lượng cách mạng khỏi quần chúng.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q020",
+        "type": "mcq",
+        "prompt": "Các chiến thuật “trực thăng vận” và “thiết xa vận” gắn với chiến lược nào?",
+        "options": [
+          "Chiến tranh phá hoại miền Bắc",
+          "Việt Nam hóa chiến tranh",
+          "Chiến tranh đặc biệt",
+          "Chiến tranh cục bộ"
+        ],
+        "answer": 2,
+        "explain": "Đây là các chiến thuật cơ động mới được Mỹ – Sài Gòn sử dụng trong Chiến tranh đặc biệt.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q021",
+        "type": "mcq",
+        "prompt": "Chiến thắng Ấp Bắc diễn ra vào thời gian nào?",
+        "options": ["Tháng 3-1972", "Tháng 8-1965", "Tháng 1-1963", "Tháng 12-1972"],
+        "answer": 2,
+        "explain": "Chiến thắng Ấp Bắc (Mỹ Tho) diễn ra tháng 1-1963.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q022",
+        "type": "mcq",
+        "prompt": "Nhóm thắng lợi nào góp phần làm phá sản Chiến tranh đặc biệt trong những năm 1964–1965?",
+        "options": [
+          "Bình Giã, An Lão, Ba Gia, Đồng Xoài",
+          "Tây Nguyên, Huế – Đà Nẵng",
+          "Đường 9 – Nam Lào, Phước Long",
+          "Vạn Tường, Núi Thành, Mậu Thân"
+        ],
+        "answer": 0,
+        "explain": "Bình Giã, An Lão, Ba Gia, Đồng Xoài là các thắng lợi tiêu biểu giai đoạn cuối của Chiến tranh đặc biệt.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8TF03",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về chiến lược Chiến tranh đặc biệt (1961–1965).",
+        "statements": [
+          "Trong Chiến tranh đặc biệt, quân đội Sài Gòn là lực lượng chủ yếu, có cố vấn và phương tiện Mỹ hỗ trợ.",
+          "Ấp chiến lược là biện pháp then chốt nhằm kiểm soát dân cư và tách cách mạng khỏi quần chúng.",
+          "Chiến thắng Ấp Bắc diễn ra tháng 1-1963.",
+          "Bình Giã, An Lão, Ba Gia, Đồng Xoài là những thắng lợi tiêu biểu trong giai đoạn 1964–1965."
+        ],
+        "answer": [true, true, true, true],
+        "explain": "Đúng: cả 4 ý (a, b, c, d). Đây là các đặc trưng lực lượng, biện pháp (“xương sống”) và thắng lợi tiêu biểu làm phá sản Chiến tranh đặc biệt.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8S02",
+        "type": "order",
+        "prompt": "Sắp xếp các sự kiện sau theo đúng trình tự thời gian.",
+        "items": [
+          "Thắng lợi Đồng Xoài",
+          "Chiến thắng Ấp Bắc",
+          "Bắt đầu chiến lược Chiến tranh đặc biệt",
+          "Chiến thắng Bình Giã"
+        ],
+        "answer": [2, 1, 3, 0],
+        "explain": "Thứ tự đúng: Chiến tranh đặc biệt (1961–1965) → Ấp Bắc (1-1963) → Bình Giã (1964) → Đồng Xoài (1965).",
+        "level": "Vận dụng"
+      }
+    ],
+    // [l831] Bài 8 - 8.3.1 Chiến tranh cục bộ và hai miền chiến đấu (5 câu hỏi)
+    "l831": [
+      {
+        "uid": "B8Q023",
+        "type": "mcq",
+        "prompt": "Chiến tranh cục bộ của Mỹ ở miền Nam được triển khai trong giai đoạn nào?",
+        "options": ["1969–1973", "1961–1965", "1954–1960", "1965–1968"],
+        "answer": 3,
+        "explain": "Chiến tranh cục bộ diễn ra từ năm 1965 đến năm 1968.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q024",
+        "type": "mcq",
+        "prompt": "Lực lượng tham chiến trong chiến lược Chiến tranh cục bộ gồm những thành phần nào?",
+        "options": [
+          "Chỉ quân đội Sài Gòn",
+          "Quân đội Việt Nam Dân chủ Cộng hòa và quân đội Lào",
+          "Chỉ quân đội Mỹ",
+          "Quân đội Mỹ, quân đồng minh của Mỹ và quân đội Sài Gòn"
+        ],
+        "answer": 3,
+        "explain": "Chiến tranh cục bộ có quân viễn chinh Mỹ trực tiếp tham chiến làm nòng cốt, cùng quân đồng minh và quân đội Sài Gòn.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8Q025",
+        "type": "mcq",
+        "prompt": "Chiến thắng Vạn Tường diễn ra ngày nào?",
+        "options": ["17-1-1960", "10-3-1975", "27-1-1973", "18-8-1965"],
+        "answer": 3,
+        "explain": "Vạn Tường (Quảng Ngãi) là thắng lợi tiêu biểu ngày 18-8-1965.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q026",
+        "type": "mcq",
+        "prompt": "Mục tiêu của các cuộc hành quân “tìm diệt” và “bình định” là gì?",
+        "options": [
+          "Rút quân Mỹ khỏi miền Nam",
+          "Tạo điều kiện cho tổng tuyển cử tự do",
+          "Khôi phục quan hệ ngoại giao với miền Bắc",
+          "Tiêu diệt lực lượng chủ lực cách mạng, kiểm soát địa bàn và dân cư"
+        ],
+        "answer": 3,
+        "explain": "Mỹ mở các cuộc hành quân nhằm tiêu diệt bộ đội chủ lực cách mạng và kiểm soát vùng nông thôn, đô thị.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8Q027",
+        "type": "mcq",
+        "prompt": "Sau sự kiện Vịnh Bắc Bộ tháng 8-1964, Mỹ đã làm gì?",
+        "options": [
+          "Mở rộng đánh phá miền Bắc bằng không quân và hải quân",
+          "Ký Hiệp định Pa-ri",
+          "Chấm dứt viện trợ cho chính quyền Sài Gòn",
+          "Rút hết quân khỏi Việt Nam"
+        ],
+        "answer": 0,
+        "explain": "Mỹ lấy cớ sự kiện Vịnh Bắc Bộ (5-8-1964) để đánh phá miền Bắc, sau đó mở rộng chiến tranh phá hoại lần thứ nhất.",
+        "level": "Thông hiểu"
+      }
+    ],
+    // [l832] Bài 8 - 8.3.2 Tổng tiến công và nổi dậy Xuân Mậu Thân 1968 (3 câu hỏi)
+    "l832": [
+      {
+        "uid": "B8Q028",
+        "type": "mcq",
+        "prompt": "Tác động chiến lược nổi bật của Tổng tiến công và nổi dậy Xuân Mậu Thân 1968 là gì?",
+        "options": [
+          "Buộc Mỹ xuống thang, tuyên bố phi Mỹ hóa và chấp nhận đàm phán",
+          "Kết thúc hoàn toàn chiến tranh",
+          "Làm chính quyền Sài Gòn sụp đổ",
+          "Buộc Mỹ rút hết quân ngay trong năm 1968"
+        ],
+        "answer": 0,
+        "explain": "Mậu Thân 1968 tạo bước ngoặt, buộc Mỹ điều chỉnh chiến lược và chấp nhận đàm phán tại Pa-ri.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8Q029",
+        "type": "mcq",
+        "prompt": "Vì sao cần phân biệt tác động chiến lược của Mậu Thân 1968 với kết quả quân sự trực tiếp?",
+        "options": [
+          "Vì không có lực lượng chính trị tham gia",
+          "Vì cuộc tiến công không liên quan đến Mỹ",
+          "Vì cuộc tiến công có tác động chính trị – chiến lược lớn nhưng lực lượng cách mạng cũng chịu tổn thất",
+          "Vì cuộc tiến công chỉ diễn ra ở miền Bắc"
+        ],
+        "answer": 2,
+        "explain": "Cần đánh giá toàn diện, không đồng nhất bước ngoặt chiến lược với việc kết thúc hoàn toàn chiến tranh.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B8TF04",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về Chiến tranh cục bộ và Xuân Mậu Thân 1968.",
+        "statements": [
+          "Chiến tranh cục bộ có sự tham chiến trực tiếp của quân đội Mỹ và quân đồng minh.",
+          "Chiến thắng Vạn Tường diễn ra ngày 18-8-1965.",
+          "Mậu Thân 1968 buộc Mỹ chấp nhận đàm phán và điều chỉnh chiến lược.",
+          "Sau Mậu Thân 1968, chiến tranh lập tức kết thúc và miền Nam được giải phóng."
+        ],
+        "answer": [true, true, true, false],
+        "explain": "Đúng: a, b, c. Sai: d. Cuộc kháng chiến tiếp tục đến ngày 30-4-1975 mới giành thắng lợi hoàn toàn.",
+        "level": "Thông hiểu"
+      }
+    ],
+    // [l841] Bài 8 - 8.4.1 Việt Nam hóa chiến tranh và đấu tranh ở Đông Dương (6 câu hỏi)
+    "l841": [
+      {
+        "uid": "B8Q030",
+        "type": "mcq",
+        "prompt": "Việt Nam hóa chiến tranh được Mỹ triển khai trong giai đoạn nào?",
+        "options": ["1961–1965", "1965–1968", "1973–1975", "1969–1973"],
+        "answer": 3,
+        "explain": "Việt Nam hóa chiến tranh diễn ra từ năm 1969 đến năm 1973.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q031",
+        "type": "mcq",
+        "prompt": "Đặc điểm lực lượng của Việt Nam hóa chiến tranh là gì?",
+        "options": [
+          "Chỉ dựa vào lực lượng quân đồng minh",
+          "Quân đội Sài Gòn là chủ yếu, có hỏa lực, không quân, hậu cần Mỹ hỗ trợ và cố vấn Mỹ chỉ huy",
+          "Không có viện trợ quân sự của Mỹ",
+          "Quân đội Mỹ là lực lượng duy nhất"
+        ],
+        "answer": 1,
+        "explain": "Mỹ giảm quân trực tiếp nhưng vẫn duy trì cố vấn, viện trợ và yểm trợ hỏa lực, không quân, hậu cần.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8Q032",
+        "type": "mcq",
+        "prompt": "Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam ra đời ngày nào?",
+        "options": ["6-6-1969", "30-4-1975", "27-1-1973", "20-12-1960"],
+        "answer": 0,
+        "explain": "Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam thành lập ngày 6-6-1969.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q033",
+        "type": "mcq",
+        "prompt": "Chiến thắng Đường 9 – Nam Lào diễn ra trong thời gian nào?",
+        "options": ["3/1975", "12/1972", "4–6/1970", "2–3/1971"],
+        "answer": 3,
+        "explain": "Chiến dịch Đường 9 – Nam Lào diễn ra từ tháng 2 đến tháng 3-1971.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8Q034",
+        "type": "mcq",
+        "prompt": "Cuộc Tiến công chiến lược năm 1972 bắt đầu từ thời điểm nào?",
+        "options": ["Tháng 12-1974", "Tháng 7-1973", "Tháng 1-1968", "Tháng 3-1972"],
+        "answer": 3,
+        "explain": "Cuộc Tiến công chiến lược năm 1972 bắt đầu từ tháng 3-1972 trên chiến trường miền Nam.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8TF05",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về Việt Nam hóa chiến tranh và Hiệp định Pa-ri.",
+        "statements": [
+          "Việt Nam hóa chiến tranh dùng quân đội Sài Gòn làm lực lượng chủ yếu, Mỹ hỗ trợ hỏa lực và hậu cần.",
+          "Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam ra đời ngày 6-6-1969.",
+          "Chiến dịch Đường 9 – Nam Lào diễn ra tháng 2–3/1971.",
+          "Hiệp định Pa-ri được ký ngày 30-4-1975."
+        ],
+        "answer": [true, true, true, false],
+        "explain": "Đúng: a, b, c. Sai: d. Hiệp định Pa-ri được ký ngày 27-1-1973; ngày 30-4-1975 là ngày giải phóng Sài Gòn.",
+        "level": "Thông hiểu"
+      }
+    ],
+    // [l842] Bài 8 - 8.4.2 Chống phá hoại lần hai và Hiệp định Pa-ri (5 câu hỏi)
+    "l842": [
+      {
+        "uid": "B8Q035",
+        "type": "mcq",
+        "prompt": "Chiến thắng “Điện Biên Phủ trên không” diễn ra trong thời gian nào?",
+        "options": ["5–10/9/1960", "18–29/12/1972", "2–3/1971", "10–24/3/1975"],
+        "answer": 1,
+        "explain": "Quân dân miền Bắc đánh bại cuộc tập kích đường không của Mỹ trong 12 ngày đêm (18–29/12/1972).",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8Q036",
+        "type": "mcq",
+        "prompt": "Hiệp định Pa-ri về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam được ký ngày nào?",
+        "options": ["30-4-1975", "25-1-1969", "27-1-1973", "18-12-1972"],
+        "answer": 2,
+        "explain": "Hiệp định Pa-ri được ký kết ngày 27-1-1973.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q037",
+        "type": "mcq",
+        "prompt": "Nội dung quan trọng của Hiệp định Pa-ri là gì?",
+        "options": [
+          "Miền Bắc ngừng chi viện cho miền Nam",
+          "Mỹ và các nước cam kết tôn trọng độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ Việt Nam; Mỹ rút quân",
+          "Quân đội Mỹ được ở lại vô thời hạn",
+          "Việt Nam chấp nhận chia cắt vĩnh viễn"
+        ],
+        "answer": 1,
+        "explain": "Hiệp định xác nhận các quyền dân tộc cơ bản của Việt Nam và quy định Mỹ rút quân về nước.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8TF06",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về miền Bắc năm 1972 và Hiệp định Pa-ri.",
+        "statements": [
+          "Mỹ mở rộng chiến tranh phá hoại miền Bắc lần thứ hai từ tháng 4-1972.",
+          "Cuộc tập kích đường không chiến lược cuối năm 1972 kéo dài 12 ngày đêm, từ 18 đến 29-12.",
+          "Chiến thắng Điện Biên Phủ trên không góp phần buộc Mỹ trở lại bàn đàm phán.",
+          "Hiệp định Pa-ri được ký trước khi diễn ra cuộc tập kích 12 ngày đêm."
+        ],
+        "answer": [true, true, true, false],
+        "explain": "Đúng: a, b, c. Sai: d. Hiệp định Pa-ri được ký ngày 27-1-1973, sau chiến thắng 12 ngày đêm tháng 12-1972.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8S03",
+        "type": "order",
+        "prompt": "Sắp xếp các bước ngoặt lịch sử sau theo đúng trình tự thời gian.",
+        "items": [
+          "Hiệp định Pa-ri được ký kết",
+          "Tổng tiến công và nổi dậy Xuân Mậu Thân",
+          "Chiến thắng Vạn Tường",
+          "Chiến thắng Điện Biên Phủ trên không"
+        ],
+        "answer": [2, 1, 3, 0],
+        "explain": "Thứ tự đúng: Vạn Tường (18-8-1965) → Mậu Thân (1968) → Điện Biên Phủ trên không (18–29/12/1972) → Hiệp định Pa-ri (27-1-1973).",
+        "level": "Vận dụng"
+      }
+    ],
+    // [l851] Bài 8 - 8.5.1 Giai đoạn 1973–1975 và tạo thời cơ (4 câu hỏi)
+    "l851": [
+      {
+        "uid": "B8Q038",
+        "type": "mcq",
+        "prompt": "Hội nghị Trung ương 21 diễn ra vào thời gian nào?",
+        "options": ["Tháng 3-1975", "Tháng 1-1959", "Tháng 7-1973", "Tháng 9-1960"],
+        "answer": 2,
+        "explain": "Hội nghị Trung ương lần thứ 21 của Đảng diễn ra tháng 7-1973.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q039",
+        "type": "mcq",
+        "prompt": "Nghị quyết Hội nghị Trung ương 21 nhấn mạnh điều gì?",
+        "options": [
+          "Chỉ đấu tranh ngoại giao, không sử dụng hình thức khác",
+          "Ngừng đấu tranh để chờ tổng tuyển cử",
+          "Tiếp tục con đường cách mạng bạo lực, nắm vững tiến công và đấu tranh trên ba mặt trận",
+          "Chuyển toàn bộ lực lượng ra miền Bắc"
+        ],
+        "answer": 2,
+        "explain": "Nghị quyết 21 xác định tiếp tục cách mạng bạo lực, kết hợp quân sự, chính trị và ngoại giao.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8Q040",
+        "type": "mcq",
+        "prompt": "Vì sao chiến thắng Phước Long cuối 1974 – đầu 1975 có ý nghĩa như một phép thử?",
+        "options": [
+          "Cho thấy khả năng can thiệp quân sự trở lại của Mỹ rất hạn chế và quân đội Sài Gòn suy yếu",
+          "Làm kết thúc chiến dịch Hồ Chí Minh",
+          "Chứng minh Mỹ đã ký Hiệp định Giơ-ne-vơ",
+          "Đánh dấu chính quyền Sài Gòn đã đầu hàng"
+        ],
+        "answer": 0,
+        "explain": "Phản ứng của Mỹ sau Phước Long giúp Đảng đánh giá đúng thời cơ chiến lược để giải phóng miền Nam.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B8TF07",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về giai đoạn 1973–1975.",
+        "statements": [
+          "Sau Hiệp định Pa-ri, Mỹ rút quân nhưng tiếp tục viện trợ cho chính quyền Sài Gòn.",
+          "Hội nghị Trung ương 21 (7-1973) nhấn mạnh tiếp tục con đường cách mạng bạo lực, giữ vững tiến công.",
+          "Chiến thắng Phước Long giúp đánh giá khả năng Mỹ can thiệp quân sự trở lại bị hạn chế.",
+          "Chiến dịch Hồ Chí Minh mở màn cuộc Tổng tiến công Xuân 1975."
+        ],
+        "answer": [true, true, true, false],
+        "explain": "Đúng: a, b, c. Sai: d. Chiến dịch Tây Nguyên mở màn cuộc Tổng tiến công; Chiến dịch Hồ Chí Minh là chiến dịch cuối cùng.",
+        "level": "Thông hiểu"
+      }
+    ],
+    // [l852] Bài 8 - 8.5.2 Tổng tiến công và nổi dậy Xuân 1975 (6 câu hỏi)
+    "l852": [
+      {
+        "uid": "B8Q041",
+        "type": "mcq",
+        "prompt": "Chiến dịch nào mở màn cuộc Tổng tiến công và nổi dậy Xuân 1975?",
+        "options": [
+          "Chiến dịch Đường 9 – Nam Lào",
+          "Chiến dịch Hồ Chí Minh",
+          "Chiến dịch Tây Nguyên",
+          "Chiến dịch Huế – Đà Nẵng"
+        ],
+        "answer": 2,
+        "explain": "Chiến dịch Tây Nguyên (10–24/3/1975) mở màn cuộc Tổng tiến công và nổi dậy Xuân 1975.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q042",
+        "type": "mcq",
+        "prompt": "Buôn Ma Thuột được tiến công và giải phóng vào ngày nào?",
+        "options": ["10-3-1975", "30-4-1975", "29-3-1975", "26-3-1975"],
+        "answer": 0,
+        "explain": "Trận then chốt mở màn Chiến dịch Tây Nguyên diễn ra ngày 10-3-1975 tại Buôn Ma Thuột.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q043",
+        "type": "mcq",
+        "prompt": "Trình tự đúng của ba chiến dịch lớn trong Xuân 1975 là gì?",
+        "options": [
+          "Tây Nguyên → Hồ Chí Minh → Huế – Đà Nẵng",
+          "Huế – Đà Nẵng → Tây Nguyên → Hồ Chí Minh",
+          "Hồ Chí Minh → Tây Nguyên → Huế – Đà Nẵng",
+          "Tây Nguyên → Huế – Đà Nẵng → Hồ Chí Minh"
+        ],
+        "answer": 3,
+        "explain": "Ba chiến dịch diễn ra nối tiếp theo trình tự: Tây Nguyên, Huế – Đà Nẵng, Hồ Chí Minh.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8Q044",
+        "type": "mcq",
+        "prompt": "Thành phố Huế và Đà Nẵng lần lượt được giải phóng vào các ngày nào?",
+        "options": [
+          "17-1 và 20-12-1960",
+          "26-3 và 29-3-1975",
+          "29-3 và 30-4-1975",
+          "10-3 và 24-3-1975"
+        ],
+        "answer": 1,
+        "explain": "Huế được giải phóng ngày 26-3, Đà Nẵng được giải phóng ngày 29-3-1975.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q045",
+        "type": "mcq",
+        "prompt": "Ngày 30-4-1975, sự kiện nào đánh dấu thắng lợi của Chiến dịch Hồ Chí Minh?",
+        "options": [
+          "Cờ cách mạng tung bay trên nóc Dinh Độc Lập, chính quyền Sài Gòn đầu hàng",
+          "Mặt trận Dân tộc giải phóng miền Nam ra đời",
+          "Đại hội III của Đảng khai mạc",
+          "Hiệp định Pa-ri được ký"
+        ],
+        "answer": 0,
+        "explain": "Sự kiện diễn ra lúc 11 giờ 30 ngày 30-4-1975, đánh dấu miền Nam hoàn toàn giải phóng.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8S04",
+        "type": "order",
+        "prompt": "Sắp xếp ba chiến dịch lớn của Tổng tiến công và nổi dậy Xuân 1975 theo đúng trình tự thời gian.",
+        "items": [
+          "Chiến dịch Hồ Chí Minh",
+          "Chiến dịch Tây Nguyên",
+          "Chiến dịch Huế – Đà Nẵng"
+        ],
+        "answer": [1, 2, 0],
+        "explain": "Thứ tự đúng: Tây Nguyên mở màn (10–24/3), tiếp theo là Huế – Đà Nẵng (21–29/3), cuối cùng là Chiến dịch Hồ Chí Minh (26–30/4/1975).",
+        "level": "Vận dụng"
+      }
+    ],
+    // [l853] Bài 8 - 8.5.3 Nguyên nhân thắng lợi và ý nghĩa lịch sử (5 câu hỏi)
+    "l853": [
+      {
+        "uid": "B8Q046",
+        "type": "mcq",
+        "prompt": "Nguyên nhân chủ quan có ý nghĩa hàng đầu đối với thắng lợi của cuộc kháng chiến chống Mỹ là gì?",
+        "options": [
+          "Sự ủng hộ quốc tế",
+          "Sự thay đổi chính sách của các nước lớn",
+          "Phong trào phản chiến ở Mỹ",
+          "Sự lãnh đạo đúng đắn, sáng tạo của Đảng"
+        ],
+        "answer": 3,
+        "explain": "Sự lãnh đạo của Đảng với đường lối chính trị, quân sự đúng đắn là nhân tố chủ quan hàng đầu.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8Q047",
+        "type": "mcq",
+        "prompt": "Yếu tố nào sau đây thuộc nguyên nhân khách quan của thắng lợi?",
+        "options": [
+          "Sự lãnh đạo của Đảng",
+          "Truyền thống yêu nước của nhân dân",
+          "Hậu phương miền Bắc",
+          "Sự ủng hộ và giúp đỡ của các nước xã hội chủ nghĩa, lực lượng tiến bộ và nhân dân thế giới"
+        ],
+        "answer": 3,
+        "explain": "Sự hỗ trợ quốc tế và phong trào phản chiến ở Mỹ là những yếu tố khách quan.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8Q048",
+        "type": "mcq",
+        "prompt": "Ý nghĩa lịch sử đối với Việt Nam của thắng lợi năm 1975 là gì?",
+        "options": [
+          "Khiến Việt Nam không cần tiếp tục xây dựng đất nước",
+          "Mở ra kỷ nguyên đất nước hòa bình, độc lập, thống nhất, đi lên CNXH",
+          "Làm Việt Nam trở thành một cường quốc quân sự",
+          "Chấm dứt mọi xung đột trên thế giới"
+        ],
+        "answer": 1,
+        "explain": "Thắng lợi kết thúc 21 năm chiến tranh, thống nhất đất nước và mở ra thời kỳ mới đi lên CNXH.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B8Q049",
+        "type": "mcq",
+        "prompt": "Ý nghĩa quốc tế nổi bật của thắng lợi năm 1975 là gì?",
+        "options": [
+          "Xóa bỏ mọi hình thức chủ nghĩa thực dân trên thế giới",
+          "Cổ vũ phong trào giải phóng dân tộc và đấu tranh vì hòa bình, dân chủ trên thế giới",
+          "Làm chấm dứt ngay Chiến tranh lạnh",
+          "Làm tan rã Liên hợp quốc"
+        ],
+        "answer": 1,
+        "explain": "Thắng lợi có tác động quốc tế sâu rộng, cổ vũ các phong trào giải phóng dân tộc và lực lượng tiến bộ.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B8TF08",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về nguyên nhân thắng lợi và ý nghĩa lịch sử.",
+        "statements": [
+          "Sự lãnh đạo đúng đắn của Đảng là nguyên nhân chủ quan hàng đầu của thắng lợi.",
+          "Sự ủng hộ của các nước xã hội chủ nghĩa và lực lượng tiến bộ là nhân tố khách quan.",
+          "Thắng lợi năm 1975 mở ra kỷ nguyên độc lập, thống nhất, cả nước đi lên CNXH.",
+          "Thắng lợi năm 1975 chỉ có ý nghĩa trong phạm vi Việt Nam, không tác động đến phong trào thế giới."
+        ],
+        "answer": [true, true, true, false],
+        "explain": "Đúng: a, b, c. Sai: d. Thắng lợi cổ vũ mạnh mẽ phong trào giải phóng dân tộc và đấu tranh vì hòa bình, dân chủ trên thế giới.",
+        "level": "Thông hiểu"
+      }
+    ],
     // [l91] Lớp 9 - Bối cảnh sau tháng 4-1975 (8 câu hỏi)
     "l91": [
       {
@@ -2512,87 +3613,135 @@
       }
     ],
 
-    // [l99] Lớp 9 - Luyện tư duy lịch sử Bài 9 (6 câu hỏi)
+    // [l99] Lớp 9 - Luyện tập (9 câu hỏi)
     "l99": [
       {
         "type": "mcq",
-        "prompt": "Khi phân tích một sự kiện lịch sử, trình tự nào giúp lập luận đầy đủ nhất?",
+        "prompt": "Một trong những điểm giống nhau giữa cuộc chiến đấu bảo vệ Tổ quốc ở vùng biên giới Tây Nam và biên giới phía Bắc là",
         "options": [
-          "Bối cảnh – nguyên nhân – diễn biến – kết quả – ý nghĩa.",
-          "Ý nghĩa – kết quả – bối cảnh – nguyên nhân.",
-          "Chỉ nêu ngày tháng và nhân vật.",
-          "Nêu cảm nhận trước rồi tìm dữ kiện sau."
+          "Bảo vệ chủ quyền quốc gia, dân tộc.",
+          "Đều chống lại kẻ thù là quân Trung Quốc.",
+          "Đều chống lại kẻ thù là quân Pôn Pốt.",
+          "Đều mở ra bước ngoặt mới trong lịch sử dân tộc."
         ],
         "answer": 0,
-        "explain": "Khung năm bước giúp người học thấy được mối quan hệ từ điều kiện hình thành đến tác động của sự kiện.",
+        "explain": "Cả hai cuộc chiến đấu ở biên giới Tây Nam và biên giới phía Bắc đều nhằm bảo vệ vững chắc độc lập, chủ quyền quốc gia, dân tộc và toàn vẹn lãnh thổ Việt Nam.",
         "level": "Thông hiểu"
       },
       {
         "type": "mcq",
-        "prompt": "Khi so sánh hai cuộc đấu tranh, việc đầu tiên nên làm là gì?",
+        "prompt": "Nội dung nào dưới đây không phản ánh đúng ý nghĩa của cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 năm 1975 đến nay?",
         "options": [
-          "Xác định tiêu chí so sánh chung.",
-          "Chọn sự kiện mình thích hơn.",
-          "Chỉ so sánh độ dài thời gian.",
-          "Kết luận trước khi tìm điểm giống và khác."
+          "Bảo vệ vững chắc độc lập, chủ quyền quốc gia, dân tộc.",
+          "Làm thất bại âm mưu và hành động xâm lược của các thế lực thù địch.",
+          "Tạo điều kiện thuận lợi cho công cuộc xây dựng đất nước.",
+          "Mở ra thời kì mới, thời kì độc lập, tự chủ lâu dài cho dân tộc."
         ],
-        "answer": 0,
-        "explain": "Tiêu chí rõ giúp so sánh có hệ thống và tránh nhận xét cảm tính.",
+        "answer": 3,
+        "explain": "“Mở ra thời kì mới, thời kì độc lập, tự chủ lâu dài cho dân tộc” là ý nghĩa của chiến thắng Bạch Đằng năm 938 (Ngô Quyền), không phải ý nghĩa của cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4-1975.",
         "level": "Thông hiểu"
       },
       {
-        "type": "tf",
-        "prompt": "Một tư liệu lịch sử đơn lẻ luôn phản ánh đầy đủ mọi khía cạnh của sự kiện.",
+        "type": "mcq",
+        "prompt": "Tập đoàn Pôn Pốt lên nắm quyền lãnh đạo chính trị ở đất nước Cam-pu-chia vào thời gian nào?",
         "options": [
-          "Đúng",
-          "Sai"
+          "Tháng 1 - 1975",
+          "Tháng 4 - 1975",
+          "Tháng 5 - 1975",
+          "Tháng 9 - 1975"
         ],
         "answer": 1,
-        "explain": "Tư liệu có thể phản ánh một góc nhìn hoặc một phần sự kiện; cần đặt trong bối cảnh và đối chiếu nguồn khác.",
+        "explain": "Tháng 4-1975, tập đoàn Pôn Pốt lên nắm quyền ở Cam-pu-chia và sớm thực hiện các hoạt động khiêu khích, xâm phạm lãnh thổ Việt Nam.",
+        "level": "Nhận biết"
+      },
+      {
+        "type": "mcq",
+        "prompt": "Hoạt động khiêu khích về quân sự của tập đoàn Pôn Pốt đối với chủ quyền lãnh thổ Việt Nam (tháng 5 - 1975) được mở đầu bằng việc đánh chiếm địa bàn nào?",
+        "options": [
+          "Đảo Côn Đảo và đảo Lý Sơn",
+          "Đảo Phú Quý và quần đảo Hoàng Sa",
+          "Đảo Phú Quốc và đảo Thổ Chu",
+          "Đảo Cô Tô và quần đảo Trường Sa"
+        ],
+        "answer": 2,
+        "explain": "Tháng 5-1975, quân Pôn Pốt đánh chiếm đảo Phú Quốc và đảo Thổ Chu, mở đầu các hoạt động xâm phạm chủ quyền lãnh thổ Việt Nam.",
+        "level": "Nhận biết"
+      },
+      {
+        "type": "mcq",
+        "prompt": "Quân Pôn Pốt đã huy động bao nhiêu sư đoàn bộ binh để mở cuộc tấn công quy mô lớn vào toàn tuyến biên giới tỉnh Tây Ninh cuối năm 1978?",
+        "options": [
+          "15 sư đoàn bộ binh",
+          "19 sư đoàn bộ binh",
+          "17 sư đoàn bộ binh",
+          "21 sư đoàn bộ binh"
+        ],
+        "answer": 1,
+        "explain": "Ngày 22-12-1978, tập đoàn Pôn Pốt huy động 19 sư đoàn bộ binh cùng nhiều đơn vị pháo binh, xe tăng tiến công quy mô lớn vào toàn tuyến biên giới tỉnh Tây Ninh.",
+        "level": "Nhận biết"
+      },
+      {
+        "type": "mcq",
+        "prompt": "Việc Quốc hội Việt Nam thông qua Luật Biển năm 2012 nhằm mục đích cốt lõi nào sau đây?",
+        "options": [
+          "Tạo điều kiện để các tàu thuyền quân sự nước ngoài tự do tuần tra trong vùng nội thủy",
+          "Tạo cơ sở pháp lý vững chắc để bảo vệ vững chắc chủ quyền biển đảo và phát triển kinh tế biển",
+          "Độc chiếm quyền khai thác tài nguyên thiên nhiên trên toàn bộ khu vực Biển Đông",
+          "Chấm dứt hiệu lực của các điều ước quốc tế về biển mà Việt Nam đã tham gia trước đó"
+        ],
+        "answer": 1,
+        "explain": "Luật Biển Việt Nam năm 2012 tạo cơ sở pháp lý vững chắc để quản lý, bảo vệ chủ quyền biển, đảo và thúc đẩy phát triển kinh tế biển bền vững.",
         "level": "Thông hiểu"
       },
       {
         "type": "mcq",
-        "prompt": "Một bài viết không ghi tác giả, không dẫn nguồn nhưng khẳng định chắc chắn về một sự kiện. Nên làm gì?",
+        "prompt": "Nhận định nào dưới đây phản ánh đúng tinh thần của bài học về phát huy sức mạnh đại đoàn kết dân tộc trong sự nghiệp bảo vệ Tổ quốc hiện nay?",
         "options": [
-          "Kiểm tra xuất xứ và đối chiếu với nguồn đáng tin cậy trước khi sử dụng.",
-          "Mặc nhiên xem là sự thật.",
-          "Dùng số lượt chia sẻ làm chứng cứ.",
-          "Bỏ qua bối cảnh lịch sử."
+          "Củng cố khối đại đoàn kết toàn dân, lấy mục tiêu giữ vững độc lập, chủ quyền làm điểm tương đồng",
+          "Chỉ phát huy vai trò của các lực lượng vũ trang chính quy đang làm nhiệm vụ ở biên giới",
+          "Đóng cửa nền kinh tế để tập trung toàn bộ nguồn lực quốc gia cho nhiệm vụ quốc phòng",
+          "Đồng nhất sức mạnh của khối đại đoàn kết dân tộc với sức mạnh của các liên minh quân sự"
         ],
         "answer": 0,
-        "explain": "Độ tin cậy của tư liệu cần được kiểm chứng, không thể chỉ dựa vào giọng điệu khẳng định.",
+        "explain": "Bài học phát huy sức mạnh đại đoàn kết dân tộc nhấn mạnh việc củng cố khối đoàn kết toàn dân trên cơ sở mục tiêu chung là giữ vững độc lập, chủ quyền và toàn vẹn lãnh thổ.",
         "level": "Vận dụng"
       },
       {
-        "type": "multi",
-        "prompt": "Khi kiểm tra một tư liệu lịch sử, những câu hỏi nào hữu ích?",
-        "options": [
-          "Ai tạo lập tư liệu?",
-          "Tư liệu ra đời khi nào và trong hoàn cảnh nào?",
-          "Tư liệu nhằm mục đích gì?",
-          "Tư liệu có phù hợp với những chứng cứ khác không?"
+        "type": "tfset",
+        "prompt": "Đọc đoạn tư liệu dưới đây và xác định tính đúng/sai của từng nhận định.",
+        "source": "“... Con hiểu lòng mẹ héo hon, đau xót khi con của mẹ còn phải lăn mình trong lửa đạn, những lá thư của con, của các em gửi đến mẹ chỉ nói lên một phần vạn sự gian khổ ác liệt ... lòng con bao giờ cũng ao ước được trở về với mẹ với ba, với miền Bắc ngàn vạn yêu thương”. (Nhật kí Đặng Thuỳ Trâm, NXB Hội Nhà văn, Hà Nội, 2023, tr.252 – 253)",
+        "statements": [
+          "Đoạn tư liệu phản ánh nỗi buồn và bi quan của những người con khi phải xa gia đình vì chiến tranh.",
+          "Đoạn tư liệu phản ánh sự khốc liệt của chiến tranh.",
+          "Đoạn tư liệu là minh chứng về tình cảm gia đình sâu nặng và trách nhiệm của người trẻ đối với cuộc kháng chiến chống Mỹ, cứu nước.",
+          "Đoạn tư liệu phản ánh tính phi nghĩa trong cuộc chiến tranh ở Việt Nam do Mỹ gây ra."
         ],
         "answer": [
-          0,
-          1,
-          2,
-          3
+          false,
+          true,
+          true,
+          false
         ],
-        "explain": "Cả bốn câu hỏi đều giúp đánh giá xuất xứ, bối cảnh, mục đích và mức độ đáng tin cậy của tư liệu.",
+        "explain": "Đúng: b, c. Sai: a, d. Đoạn tư liệu thể hiện sự ác liệt của chiến tranh cùng nỗi nhớ thương gia đình sâu nặng và tinh thần trách nhiệm của thế hệ trẻ, không thể hiện thái độ bi quan và không trực tiếp phân tích tính phi nghĩa của chiến tranh do Mỹ gây ra.",
         "level": "Vận dụng"
       },
       {
-        "type": "mcq",
-        "prompt": "Phát biểu nào là một nhận định có lập luận lịch sử tốt?",
-        "options": [
-          "Kết luận được hỗ trợ bằng dữ kiện và giải thích mối quan hệ giữa chúng.",
-          "Kết luận chỉ dựa trên cảm xúc cá nhân.",
-          "Nêu mốc thời gian nhưng không giải thích.",
-          "Lặp lại đề bài bằng cách khác."
+        "type": "tfset",
+        "prompt": "Đọc đoạn tư liệu dưới đây và xác định tính đúng/sai của từng nhận định.",
+        "source": "“Sau thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước..., độc lập và thống nhất trở thành điều kiện cơ bản nhằm phát huy sức mạnh toàn diện của đất nước... Tuy nhiên, hậu quả của chiến tranh trên cả nước còn rất nặng nề; đất nước lại bị Mỹ bao vây, cấm vận; mối quan hệ giữa Việt Nam - Trung Quốc - Cam-pu-chia xuất hiện một số vấn đề phức tạp”. (Bộ Giáo dục và Đào tạo, SGK Lịch sử 12 – Bộ sách Kết nối tri thức với cuộc sống, NXB Giáo dục Việt Nam, 2024, tr.54 - 55)",
+        "statements": [
+          "Sau thắng lợi năm 1975, Việt Nam phải đối mặt với tình trạng bị Mỹ bao vây và cấm vận.",
+          "Mối quan hệ giữa Việt Nam với các nước láng giềng như Trung Quốc và Cam-pu-chia diễn biến hoàn toàn tốt đẹp, không có tranh chấp.",
+          "Đoạn trích chỉ ra sau khi ký Hiệp định Giơ-ne-vơ, đất nước Việt Nam tạm thời bị chia cắt làm hai miền với hai chế độ chính trị khác nhau.",
+          "Đoạn tư liệu phản ánh những thuận lợi cơ bản và những thách thức lớn về bối cảnh lịch sử của Việt Nam sau tháng 4 - 1975."
         ],
-        "answer": 0,
-        "explain": "Lập luận lịch sử tốt cần chứng cứ, giải thích và kết luận phù hợp với dữ kiện.",
+        "answer": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "explain": "Đúng: a, d. Sai: b, c. Đoạn tư liệu nêu rõ bối cảnh sau năm 1975: thuận lợi là độc lập và thống nhất; khó khăn là hậu quả chiến tranh nặng nề, Mỹ bao vây cấm vận và quan hệ với Trung Quốc – Cam-pu-chia xuất hiện những vấn đề phức tạp (không phải sau Hiệp định Giơ-ne-vơ 1954).",
         "level": "Vận dụng"
       }
     ],
@@ -2691,7 +3840,6 @@
         "answer": 0,
         "explain": "Định hướng của giai đoạn đầu là đổi mới chính trị tích cực, vững chắc.",
         "level": "Nhận biết",
-        "source": "Trích lọc từ phần luyện tập Bài 10, PDF tr. 50.",
         "newInBai10": true
       },
       {
@@ -2706,7 +3854,6 @@
         "answer": 2,
         "explain": "Đổi mới được tiến hành toàn diện, đồng bộ; kinh tế là trọng tâm, không phải lĩnh vực duy nhất.",
         "level": "Thông hiểu",
-        "source": "Trích lọc từ phần luyện tập Bài 10, PDF tr. 51.",
         "newInBai10": true
       },
       {
@@ -2721,7 +3868,6 @@
         "answer": 0,
         "explain": "Khủng hoảng kinh tế – xã hội trong nước là yêu cầu trực tiếp đặt ra nhiệm vụ đổi mới.",
         "level": "Thông hiểu",
-        "source": "Trích lọc từ phần luyện tập Bài 10, PDF tr. 51.",
         "newInBai10": true
       },
       {
@@ -2873,7 +4019,6 @@
         "answer": 3,
         "explain": "Đổi mới toàn diện và đồng bộ nhưng lấy đổi mới kinh tế làm trọng tâm.",
         "level": "Nhận biết",
-        "source": "Trích lọc từ phần luyện tập Bài 10, PDF tr. 50.",
         "newInBai10": true
       },
       {
@@ -2888,7 +4033,6 @@
         "answer": 3,
         "explain": "Định hướng phát triển là nền kinh tế thị trường định hướng xã hội chủ nghĩa.",
         "level": "Nhận biết",
-        "source": "Trích lọc từ phần luyện tập Bài 10, PDF tr. 50.",
         "newInBai10": true
       },
       {
@@ -2903,7 +4047,6 @@
         "answer": 1,
         "explain": "Nền kinh tế nhiều thành phần có sự quản lí của Nhà nước nhằm phát huy quyền làm chủ kinh tế của nhân dân.",
         "level": "Thông hiểu",
-        "source": "Trích lọc từ phần luyện tập Bài 10, PDF tr. 51.",
         "newInBai10": true
       },
       {
@@ -2918,7 +4061,6 @@
         "answer": 0,
         "explain": "Ba chương trình lương thực – thực phẩm, hàng tiêu dùng và hàng xuất khẩu nhằm giải quyết các nhu cầu cấp thiết và tạo chuyển biến kinh tế.",
         "level": "Thông hiểu",
-        "source": "Trích lọc từ phần luyện tập Bài 10, PDF tr. 52.",
         "newInBai10": true
       },
       {
@@ -3033,7 +4175,6 @@
         "answer": 1,
         "explain": "Chủ trương đối ngoại hướng tới hòa bình, hữu nghị, hợp tác; đồng thời mở rộng, đa phương hóa và đa dạng hóa quan hệ.",
         "level": "Nhận biết",
-        "source": "Trích lọc từ phần luyện tập Bài 10, PDF tr. 51.",
         "newInBai10": true
       }
     ],
@@ -3146,7 +4287,6 @@
         "answer": 2,
         "explain": "Giai đoạn 1996–2006 được xác định là thời kì đẩy mạnh công nghiệp hóa, hiện đại hóa.",
         "level": "Nhận biết",
-        "source": "Trích lọc từ phần luyện tập Bài 10, PDF tr. 52.",
         "newInBai10": true
       },
       {
@@ -3161,7 +4301,6 @@
         "answer": 0,
         "explain": "Phát triển kinh tế tri thức là một nội dung gắn với quá trình công nghiệp hóa, hiện đại hóa.",
         "level": "Thông hiểu",
-        "source": "Trích lọc từ phần luyện tập Bài 10, PDF tr. 52.",
         "newInBai10": true
       }
     ],
@@ -3252,7 +4391,6 @@
         "answer": 1,
         "explain": "Giai đoạn này đẩy mạnh công nghiệp hóa, hiện đại hóa gắn với mở rộng hội nhập kinh tế quốc tế.",
         "level": "Thông hiểu",
-        "source": "Trích lọc từ phần luyện tập Bài 10, PDF tr. 52.",
         "newInBai10": true
       }
     ],
@@ -3352,7 +4490,6 @@
         "answer": 1,
         "explain": "Thành tựu đạt được khẳng định tính đúng đắn và sự phù hợp của đường lối Đổi mới với thực tiễn, xu thế thời đại.",
         "level": "Thông hiểu",
-        "source": "Trích lọc từ phần luyện tập Bài 10, PDF tr. 53.",
         "newInBai10": true
       },
       {
@@ -3367,7 +4504,6 @@
         "answer": 3,
         "explain": "Chủ động nắm bắt thời cơ giúp đất nước thích ứng với biến động và tận dụng điều kiện phát triển.",
         "level": "Vận dụng",
-        "source": "Trích lọc từ phần luyện tập Bài 10, PDF tr. 53.",
         "newInBai10": true
       }
     ],
@@ -3480,7 +4616,6 @@
         "answer": 1,
         "explain": "Từ năm 2006 đến nay, chủ trương nhấn mạnh hội nhập quốc tế toàn diện, sâu rộng và chủ động, tích cực.",
         "level": "Thông hiểu",
-        "source": "Trích lọc từ phần luyện tập Bài 10, PDF tr. 52.",
         "newInBai10": true
       }
     ],
@@ -3702,7 +4837,6 @@
         "answer": 0,
         "explain": "Đổi mới phải kiên định mục tiêu độc lập dân tộc và chủ nghĩa xã hội.",
         "level": "Nhận biết",
-        "source": "Trích lọc từ phần luyện tập Bài 10, PDF tr. 51.",
         "newInBai10": true
       },
       {
@@ -3717,7 +4851,6 @@
         "answer": 3,
         "explain": "Theo câu hỏi trong tài liệu, điểm tương đồng được nhấn mạnh là cả hai quá trình đều diễn ra khi đất nước gặp tình trạng không ổn định, khủng hoảng kéo dài.",
         "level": "Vận dụng",
-        "source": "Trích lọc từ phần luyện tập Bài 10, PDF tr. 53.",
         "newInBai10": true
       }
     ],
@@ -4276,10 +5409,517 @@
     ]
   };
 
+  /* ==========================================================================
+     4. NGÂN HÀNG ĐỀ THI THỬ (mockExams)
+        * Cấu trúc chuẩn thang điểm 10:
+          - Phần I (part1): 24 câu trắc nghiệm (0,25 điểm/câu = 6,0 điểm)
+          - Phần II (part2): 4 câu Đúng/Sai 4 ý (đúng 1 ý: 0,1đ | 2 ý: 0,25đ | 3 ý: 0,5đ | 4 ý: 1,0đ = 4,0 điểm)
+        * Muốn thêm Đề thi thử 02, 03...: copy một object đề mẫu và đổi "id" (vd: "de02").
+        * Lưu ý: Đề 01 bên dưới là bộ câu hỏi ôn tập tự biên soạn bám sát cấu trúc HK1
+          Lịch sử 12; bạn có thể tự chỉnh sửa hoặc dán câu hỏi riêng vào đây bất cứ lúc nào.
+     ========================================================================== */
+  const mockExams = [
+    {
+      "id": "de01",
+      "code": "ĐỀ 01",
+      "title": "Đề thi thử 01",
+      "subtitle": "Ôn tập cuối học kì I · Môn Lịch sử 12 (24 trắc nghiệm + 4 Đúng/Sai)",
+      "durationMinutes": 45,
+      "part1": [
+        {
+          "prompt": "Trong giai đoạn 1969–1973, Mỹ thực hiện chiến lược chiến tranh nào ở miền Nam Việt Nam?",
+          "options": ["Chiến tranh đặc biệt", "Chiến tranh cục bộ", "Việt Nam hóa chiến tranh", "Chiến tranh đơn phương"],
+          "answer": 2,
+          "explain": "Sau thất bại của Chiến tranh cục bộ (1965–1968), từ năm 1969 Mỹ chuyển sang chiến lược “Việt Nam hóa chiến tranh” kéo dài đến năm 1973."
+        },
+        {
+          "prompt": "Điểm chung nổi bật về ý nghĩa của chiến dịch Điện Biên Phủ (1954) và chiến dịch Hồ Chí Minh (1975) là gì?",
+          "options": ["Là những thắng lợi quân sự quyết định đưa cuộc kháng chiến đến kết thúc", "Đều kết hợp tiến công quân sự với nổi dậy đồng loạt tại tất cả đô thị lớn", "Đều tiêu diệt hoàn toàn bộ máy thống trị của thực dân Pháp", "Đều sử dụng lực lượng du kích làm nòng cốt duy nhất"],
+          "answer": 0,
+          "explain": "Cả hai chiến dịch đều là đòn quyết định kết thúc thắng lợi hai cuộc kháng chiến chống Pháp (1954) và chống Mỹ (1975)."
+        },
+        {
+          "prompt": "Một triển vọng tích cực của Cộng đồng ASEAN hiện nay là gì?",
+          "options": ["Mức độ liên kết và hợp tác giữa các nước thành viên ngày càng sâu rộng", "Trở thành tổ chức quân sự thống nhất của châu Á", "Xóa bỏ hoàn toàn sự khác biệt về thể chế chính trị", "Đạt vị thế trung tâm kinh tế duy nhất của thế giới"],
+          "answer": 0,
+          "explain": "ASEAN có triển vọng mở rộng hợp tác toàn diện trên cả ba trụ cột và tăng cường liên kết nội khối."
+        },
+        {
+          "prompt": "Trong những năm 1946–1950, thắng lợi nào của ta đã làm phá sản hoàn toàn kế hoạch “đánh nhanh, thắng nhanh” của thực dân Pháp?",
+          "options": ["Chiến dịch Thượng Lào (1953)", "Chiến dịch Việt Bắc thu – đông (1947)", "Chiến dịch Điện Biên Phủ (1954)", "Chiến dịch Huế – Đà Nẵng (1975)"],
+          "answer": 1,
+          "explain": "Chiến thắng Việt Bắc thu – đông năm 1947 buộc Pháp chuyển từ “đánh nhanh, thắng nhanh” sang “đánh lâu dài”."
+        },
+        {
+          "prompt": "So với chiến dịch Việt Bắc thu – đông 1947, điểm khác biệt cơ bản về loại hình của chiến dịch Biên giới thu – đông 1950 là gì?",
+          "options": ["Diễn ra ở địa bàn ngoài lãnh thổ Việt Nam", "Là chiến dịch tiến công do quân ta chủ động mở", "Chống lại một đối tượng hoàn toàn mới", "Không có sự phối hợp của lực lượng địa phương"],
+          "answer": 1,
+          "explain": "Việt Bắc 1947 là chiến dịch phản công, còn Biên giới 1950 là chiến dịch tiến công lớn đầu tiên do quân ta chủ động phát động."
+        },
+        {
+          "prompt": "Sự kiện nào KHÔNG phải là nguyên nhân trực tiếp dẫn đến thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước (1954–1975)?",
+          "options": ["Chiến thắng phát xít của phe Đồng minh năm 1945", "Sự ủng hộ, giúp đỡ của các nước xã hội chủ nghĩa và bạn bè quốc tế", "Sự lãnh đạo đúng đắn, sáng tạo của Đảng", "Tinh thần yêu nước, đoàn kết của toàn dân tộc"],
+          "answer": 0,
+          "explain": "Chiến thắng phát xít năm 1945 gắn trực tiếp với bối cảnh Cách mạng tháng Tám, không phải nguyên nhân trực tiếp của thắng lợi năm 1975."
+        },
+        {
+          "prompt": "Ngày 30 tháng 8 năm 1945 đã diễn ra sự kiện lịch sử quan trọng nào ở nước ta?",
+          "options": ["Hiệp định Sơ bộ được kí kết", "Chiến dịch Biên giới mở màn", "Vua Bảo Đại tuyên bố thoái vị tại Huế", "Hiệp định Giơ-ne-vơ được thông qua"],
+          "answer": 2,
+          "explain": "Chiều 30-8-1945, vua Bảo Đại tuyên bố thoái vị, đánh dấu sự chấm dứt của chế độ quân chủ ở Việt Nam."
+        },
+        {
+          "prompt": "Biểu hiện nào phản ánh xu thế đa cực trong quan hệ quốc tế sau Chiến tranh lạnh?",
+          "options": ["Liên Xô tiếp tục duy trì vị thế siêu cường duy nhất", "Các trung tâm kinh tế, tài chính và quyền lực mới gia tăng vai trò", "Hệ thống trật tự hai cực I-an-ta được củng cố trở lại", "Chỉ còn một quốc gia chi phối mọi quyết định toàn cầu"],
+          "answer": 1,
+          "explain": "Sau Chiến tranh lạnh, thế giới chuyển dần sang đa cực với sự vươn lên của nhiều trung tâm quyền lực và kinh tế lớn."
+        },
+        {
+          "prompt": "Thắng lợi nào giúp quân dân Việt Nam giành được quyền chủ động trên chiến trường chính Bắc Bộ trong kháng chiến chống Pháp?",
+          "options": ["Chiến dịch Thượng Lào (1953)", "Chiến dịch Tây Nguyên (1975)", "Chiến dịch Huế – Đà Nẵng (1975)", "Chiến dịch Biên giới thu – đông (1950)"],
+          "answer": 3,
+          "explain": "Chiến thắng Biên giới năm 1950 giúp ta khai thông biên giới Việt – Trung và giành quyền chủ động chiến lược trên chiến trường chính Bắc Bộ."
+        },
+        {
+          "prompt": "Chiến dịch Hồ Chí Minh lịch sử (26–30/4/1975) nhằm giải phóng địa bàn trọng yếu nào?",
+          "options": ["Điện Biên Phủ", "Tây Nguyên", "Sài Gòn – Gia Định", "Huế – Đà Nẵng"],
+          "answer": 2,
+          "explain": "Mục tiêu của chiến dịch Hồ Chí Minh là giải phóng Sài Gòn – Gia Định, trung tâm đầu não của chính quyền Sài Gòn."
+        },
+        {
+          "prompt": "Từ khóa nào sau đây thuộc nội dung đường lối kháng chiến chống thực dân Pháp (1946–1954) do Đảng đề ra?",
+          "options": ["Tự do", "Thần tốc", "Toàn diện", "Đa phương"],
+          "answer": 2,
+          "explain": "Đường lối kháng chiến chống Pháp gồm các nội dung: toàn dân, toàn diện, trường kỳ, tự lực cánh sinh và tranh thủ sự ủng hộ quốc tế."
+        },
+        {
+          "prompt": "Khi cuộc kháng chiến toàn quốc chống thực dân Pháp bùng nổ (19-12-1946), chiến sự diễn ra trước tiên ở khu vực nào?",
+          "options": ["Vùng núi cao", "Các đô thị", "Vùng trung du", "Đồng bằng nông thôn"],
+          "answer": 1,
+          "explain": "Đêm 19-12-1946, các trận đánh mở đầu nổ ra tại Hà Nội và nhiều đô thị nhằm giam chân địch, bảo vệ cơ quan đầu não rút về căn cứ."
+        },
+        {
+          "prompt": "Điểm mới nổi bật của Cách mạng tháng Tám năm 1945 so với các cuộc khởi nghĩa trước đó trong lịch sử Việt Nam là gì?",
+          "options": ["Giành lại độc lập cho đất nước", "Đánh đuổi thế lực ngoại xâm", "Chấm dứt mọi xung đột trong tương lai", "Kết hợp chặt chẽ giải phóng dân tộc với giải phóng xã hội"],
+          "answer": 3,
+          "explain": "Cách mạng tháng Tám không chỉ giành độc lập dân tộc mà còn xóa bỏ chế độ quân chủ, lập nhà nước dân chủ cộng hòa, đưa nhân dân làm chủ."
+        },
+        {
+          "prompt": "Hội nghị toàn quốc của Đảng họp tại Tân Trào (14 và 15-8-1945) đã thông qua nội dung trọng tâm nào?",
+          "options": ["Đường lối kháng chiến chống Pháp", "Kế hoạch lãnh đạo Tổng khởi nghĩa giành chính quyền", "Kế hoạch 5 năm lần thứ nhất", "Chủ trương khởi nghĩa từng phần ở từng xã"],
+          "answer": 1,
+          "explain": "Hội nghị toàn quốc tại Tân Trào (14–15/8/1945) quyết định phát động và thông qua kế hoạch Tổng khởi nghĩa trên cả nước."
+        },
+        {
+          "prompt": "Đường lối kháng chiến toàn quốc chống thực dân Pháp (1946–1954) mang tính chất cơ bản nào sau đây?",
+          "options": ["Chính nghĩa và nhân dân", "Bành trướng và phòng ngự", "Dân tộc và quân phiệt", "Liên minh và khép kín"],
+          "answer": 0,
+          "explain": "Cuộc kháng chiến vì độc lập, chủ quyền nên mang tính chính nghĩa và được tiến hành bởi đông đảo nhân dân."
+        },
+        {
+          "prompt": "Thắng lợi quân sự tiêu biểu của quân dân miền Nam khi đối đầu với chiến lược Chiến tranh cục bộ của Mỹ (1965–1968) là gì?",
+          "options": ["Trận Vạn Tường (1965)", "Chiến thắng Đồng Xoài (1965)", "Chiến thắng Bình Giã (1964)", "Chiến dịch Việt Bắc (1947)"],
+          "answer": 0,
+          "explain": "Chiến thắng Vạn Tường (8-1965) ở Quảng Ngãi khẳng định quân dân miền Nam có khả năng đánh bại quân chiến đấu Mỹ."
+        },
+        {
+          "prompt": "Một trong những nguyên tắc hoạt động cốt lõi được ghi nhận trong Hiến chương Liên hợp quốc là gì?",
+          "options": ["Chỉ ưu tiên lợi ích của các nước sáng lập", "Chỉ can thiệp khi tất cả các nước lớn đồng ý tuyệt đối", "Áp dụng chế tài quân sự với mọi quốc gia trung lập", "Không đe dọa hoặc sử dụng vũ lực trong quan hệ quốc tế"],
+          "answer": 3,
+          "explain": "Hiến chương LHQ quy định các nước thành viên không đe dọa dùng vũ lực hoặc sử dụng vũ lực chống lại toàn vẹn lãnh thổ và độc lập chính trị của nước khác."
+        },
+        {
+          "prompt": "Trong Tổng khởi nghĩa tháng Tám năm 1945, tỉnh nào dưới đây thuộc nhóm 4 tỉnh giành chính quyền ở tỉnh lị sớm nhất (18-8-1945)?",
+          "options": ["Thái Nguyên", "Quảng Ninh", "Hà Nội", "Hải Dương"],
+          "answer": 3,
+          "explain": "Bốn tỉnh giành chính quyền sớm nhất ngày 18-8-1945 là Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam."
+        },
+        {
+          "prompt": "Sau Hiệp định Giơ-ne-vơ năm 1954, quốc gia nào từng bước thay chân Pháp dựng lên chính quyền Ngô Đình Diệm ở miền Nam Việt Nam?",
+          "options": ["Pháp", "Anh", "Mỹ", "Đức"],
+          "answer": 2,
+          "explain": "Từ sau năm 1954, Mỹ hậu thuẫn chính quyền Ngô Đình Diệm nhằm chia cắt lâu dài Việt Nam và biến miền Nam thành căn cứ quân sự."
+        },
+        {
+          "prompt": "Tên gọi chính xác của một trong ba trụ cột xây dựng Cộng đồng ASEAN là gì?",
+          "options": ["Cộng đồng Chính trị – An ninh ASEAN", "Cộng đồng Kinh tế – Văn hóa ASEAN", "Cộng đồng Quốc phòng ASEAN", "Cộng đồng Y tế – Giáo dục ASEAN"],
+          "answer": 0,
+          "explain": "Ba trụ cột gồm: Cộng đồng Chính trị – An ninh (APSC), Cộng đồng Kinh tế (AEC) và Cộng đồng Văn hóa – Xã hội (ASCC)."
+        },
+        {
+          "prompt": "Theo thỏa thuận của Hội nghị I-an-ta (2-1945), khu vực nào dưới đây nằm trong phạm vi ảnh hưởng của Mỹ?",
+          "options": ["Bắc Triều Tiên", "Đông Âu", "Đông Đức", "Tây Âu"],
+          "answer": 3,
+          "explain": "Theo trật tự I-an-ta, Tây Âu nằm trong phạm vi ảnh hưởng của Mỹ; Đông Âu, Đông Đức và Bắc Triều Tiên thuộc phạm vi ảnh hưởng của Liên Xô."
+        },
+        {
+          "prompt": "Sự kiện nào thuộc sự nghiệp đấu tranh bảo vệ Tổ quốc của nhân dân Việt Nam từ sau tháng 4-1975 đến nay?",
+          "options": ["Tổng khởi nghĩa tháng Tám năm 1945", "Chiến đấu bảo vệ biên giới phía Bắc", "Chiến dịch Điện Biên Phủ năm 1954", "Cuộc Tổng tiến công và nổi dậy Xuân 1975"],
+          "answer": 1,
+          "explain": "Sau năm 1975, Việt Nam thực hiện cuộc đấu tranh bảo vệ biên giới Tây Nam, biên giới phía Bắc và chủ quyền biển, đảo."
+        },
+        {
+          "prompt": "Quốc gia nào sau đây là một trong 5 thành viên sáng lập ASEAN năm 1967?",
+          "options": ["Nhật Bản", "Vê-nê-xu-ê-la", "Ma-lai-xi-a", "Hà Lan"],
+          "answer": 2,
+          "explain": "5 nước sáng lập ASEAN (8-8-1967) gồm: In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin, Xin-ga-po và Thái Lan."
+        },
+        {
+          "prompt": "Thắng lợi của cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4-1975 đến nay mang lại ý nghĩa quốc tế nào sau đây?",
+          "options": ["Giúp Việt Nam hoàn thành công nghiệp hóa ngay trong thập niên 1980", "Góp phần bảo vệ hòa bình, ổn định ở khu vực và trên thế giới", "Biến Việt Nam thành cực quyền lực lớn nhất toàn cầu", "Mở rộng lãnh thổ sang nhiều quốc gia láng giềng"],
+          "answer": 1,
+          "explain": "Bảo vệ vững chắc độc lập, chủ quyền của Việt Nam đồng thời góp phần duy trì hòa bình, ổn định ở Đông Nam Á, châu Á và thế giới."
+        }
+      ],
+      "part2": [
+        {
+          "prompt": "Đọc thông tin tóm tắt về tư tưởng quân sự Việt Nam thời cận – hiện đại và xác định mỗi nhận định là Đúng hay Sai.",
+          "source": "Tóm tắt nội dung: Tư tưởng quân sự Việt Nam thời cận – hiện đại phát triển trên cơ sở vừa kế thừa truyền thống dân tộc, vừa tiếp thu chọn lọc tư tưởng mới của thời đại. Đối tượng tác chiến chủ yếu trong thời kỳ này là các cường quốc thực dân, đế quốc có tiềm lực kinh tế và vũ khí hiện đại.",
+          "statements": [
+            "Tinh thần yêu nước và nghệ thuật quân sự đúng đắn được phát huy cao độ trong các cuộc kháng chiến bảo vệ Tổ quốc.",
+            "Tư tưởng quân sự thời kỳ này hướng tới mục tiêu mở rộng biên giới sang các nước láng giềng.",
+            "Tư tưởng quân sự Việt Nam thời cận – hiện đại là một hệ thống hoàn toàn tách rời lịch sử truyền thống dân tộc.",
+            "Đối tượng chiến tranh bảo vệ Tổ quốc thời cận – hiện đại có điểm mới so với thời kỳ trung đại."
+          ],
+          "answer": [true, false, false, true],
+          "explain": "Đúng: a, d. Sai: b, c. Việt Nam đấu tranh vì mục tiêu tự vệ và giải phóng dân tộc (không mở rộng cương giới), đồng thời tư tưởng quân sự luôn kết hợp giữa kế thừa truyền thống với tiếp thu cái mới."
+        },
+        {
+          "prompt": "Dựa vào bảng dữ kiện về các mốc tiêu biểu trong kháng chiến chống Pháp, hãy xác định mỗi nhận định là Đúng hay Sai.",
+          "table": {
+            "headers": ["Thời gian", "Sự kiện chính"],
+            "rows": [
+              ["Năm 1947", "Pháp tiến công lên Việt Bắc; quân dân ta phản công thắng lợi."],
+              ["Năm 1950", "Ta mở chiến dịch Biên giới, giải phóng đường số 4 và giành thế chủ động trên chiến trường chính Bắc Bộ."],
+              ["Năm 1951", "Đại hội đại biểu toàn quốc lần thứ II của Đảng họp tại Chiêm Hóa (Tuyên Quang)."],
+              ["Năm 1954", "Thắng lợi Điện Biên Phủ làm phá sản kế hoạch Na-va, tạo đà cho Hội nghị Giơ-ne-vơ."]
+            ]
+          },
+          "statements": [
+            "Trong cả ba chiến dịch 1947, 1950 và 1954, quân dân Việt Nam đều là bên chủ động phát động tiến công trước.",
+            "Đại hội lần thứ II của Đảng (1951) diễn ra khi cuộc kháng chiến chống Pháp đã bước vào giai đoạn kết thúc.",
+            "Chiến dịch Biên giới năm 1950 nhằm tiêu diệt một bộ phận quan trọng sinh lực địch, khai thông biên giới Việt – Trung, mở rộng và củng cố căn cứ địa Việt Bắc.",
+            "Thắng lợi Việt Bắc thu – đông 1947 mở đầu sự chuyển biến có lợi về so sánh lực lượng cho Việt Nam."
+          ],
+          "answer": [false, false, true, true],
+          "explain": "Đúng: c, d. Sai: a, b. Năm 1947 Pháp tấn công trước nên ta phản công; năm 1951 kháng chiến đang phát triển sang thế chủ động chứ chưa kết thúc (năm 1954 mới kết thúc). Với ý c, việc buộc Pháp rút khỏi đường số 4 là kết quả của chiến dịch, còn mục tiêu chính là tiêu diệt một bộ phận sinh lực địch, khai thông biên giới Việt – Trung, mở rộng và củng cố căn cứ địa Việt Bắc."
+        },
+        {
+          "prompt": "Dựa vào kiến thức về ý nghĩa của Cách mạng tháng Tám năm 1945, hãy xác định mỗi nhận định là Đúng hay Sai.",
+          "source": "Tóm tắt nội dung: Lần đầu tiên trong lịch sử phong trào cách mạng thuộc địa và nửa thuộc địa, một Đảng mới 15 năm tuổi đã lãnh đạo nhân dân giành chính quyền trên toàn quốc, trở thành niềm tự hào của dân tộc Việt Nam và cổ vũ mạnh mẽ các dân tộc bị áp bức trên thế giới.",
+          "statements": [
+            "Cách mạng tháng Tám 1945 đã trực tiếp xóa bỏ hoàn toàn hệ thống tư bản chủ nghĩa trên toàn thế giới.",
+            "Sau tháng 8-1945, mọi nguy cơ xâm lược từ thực dân, đế quốc bên ngoài đã chấm dứt vĩnh viễn.",
+            "Sự kiện có cả ý nghĩa dân tộc sâu sắc lẫn ý nghĩa cổ vũ quốc tế đối với các nước thuộc địa.",
+            "Thắng lợi năm 1945 là minh chứng về vai trò lãnh đạo tiên phong của chính đảng vô sản tại một nước thuộc địa."
+          ],
+          "answer": [false, false, true, true],
+          "explain": "Đúng: c, d. Sai: a, b. Cách mạng tháng Tám không xóa bỏ toàn bộ hệ thống tư bản toàn cầu và thực dân Pháp sớm quay lại xâm lược nước ta cuối năm 1945."
+        },
+        {
+          "prompt": "Đọc thông tin tóm tắt về tình hình miền Nam Việt Nam sau Hiệp định Giơ-ne-vơ 1954 và xác định mỗi nhận định là Đúng hay Sai.",
+          "source": "Tóm tắt nội dung: Sau năm 1954, Mỹ tìm cách thay thế Pháp kiểm soát bộ máy chính quyền, kinh tế và quân sự ở miền Nam Việt Nam, biến nơi đây thành thuộc địa kiểu mới và căn cứ quân sự nằm trong chiến lược ngăn chặn phong trào giải phóng dân tộc ở Đông Nam Á, tạo thế bao vây miền Bắc Việt Nam và nước Cộng hòa Nhân dân Trung Hoa, chống phá phe xã hội chủ nghĩa.",
+          "statements": [
+            "Sau Hiệp định Giơ-ne-vơ 1954, Mỹ từng bước can thiệp nhằm biến miền Nam Việt Nam thành thuộc địa kiểu mới.",
+            "Một trong những mục tiêu chiến lược của Mỹ ở miền Nam là ngăn chặn phong trào giải phóng dân tộc tại châu Âu.",
+            "Diễn biến và mức độ ác liệt của cuộc chiến ở Việt Nam chỉ do riêng hai cường quốc Liên Xô và Mỹ quyết định hoàn toàn.",
+            "Một trong những âm mưu của Mỹ khi can thiệp vào miền Nam Việt Nam là biến miền Nam thành căn cứ quân sự, góp phần tạo thế bao vây miền Bắc Việt Nam và nước Cộng hòa Nhân dân Trung Hoa, chống phá phe xã hội chủ nghĩa."
+          ],
+          "answer": [true, false, false, true],
+          "explain": "Đúng: a, d. Sai: b, c. Mục tiêu của Mỹ là đối phó phong trào độc lập ở Đông Nam Á (không phải châu Âu), và diễn biến chiến tranh chịu tác động trực tiếp từ cuộc đấu tranh của nhân dân Việt Nam cùng chính sách của Mỹ. Ý d đã lược bỏ cụm “trước hết là Trung Quốc” (không có thứ tự ưu tiên này trong tư liệu gốc) và sửa cách diễn đạt chính xác nên nhận định là Đúng."
+        }
+      ]
+    },
+    {
+      "id": "de02",
+      "code": "ĐỀ 02",
+      "title": "Đề thi thử 02",
+      "subtitle": "Ôn tập cuối học kì I · Môn Lịch sử 12 (24 trắc nghiệm + 4 Đúng/Sai)",
+      "durationMinutes": 45,
+      "part1": [
+        {
+          "prompt": "Cuộc chiến tranh phá hoại miền Bắc lần thứ nhất (1965–1968) của Mỹ KHÔNG nhằm mục tiêu nào sau đây?",
+          "options": [
+            "Phá hủy tiềm lực kinh tế, quốc phòng và công cuộc xây dựng CNXH ở miền Bắc",
+            "Ngăn chặn chi viện từ bên ngoài vào miền Bắc và từ miền Bắc vào miền Nam",
+            "Tạo ưu thế quân sự, chính trị cho đàm phán ngoại giao giữa Mỹ và Việt Nam",
+            "Làm suy giảm tinh thần và ý chí kháng chiến của nhân dân hai miền"
+          ],
+          "answer": 2,
+          "explain": "Đợt phá hoại lần thứ nhất (1965–1968) tập trung phá tiềm lực, cắt chi viện và uy hiếp tinh thần (A, B, D). Mục tiêu gây sức ép trực tiếp trên bàn đàm phán Pa-ri gắn với đợt phá hoại lần thứ hai (1972)."
+        },
+        {
+          "prompt": "Tại Hội nghị I-an-ta (2-1945), lãnh đạo 3 cường quốc nào đã thống nhất việc thành lập Liên hợp quốc?",
+          "options": ["Đức – Pháp – Mỹ", "Liên Xô – Anh – Pháp", "Mỹ – Anh – Pháp", "Liên Xô – Anh – Mỹ"],
+          "answer": 3,
+          "explain": "Ba cường quốc tham dự Hội nghị I-an-ta (2-1945) là Liên Xô, Mỹ và Anh; Đức và Pháp không tham dự hội nghị này."
+        },
+        {
+          "prompt": "Bộ phận được xem là “xương sống” trong chiến lược “Chiến tranh đặc biệt” (1961–1965) của Mỹ ở miền Nam Việt Nam là gì?",
+          "options": ["Quân đội Sài Gòn", "Ấp chiến lược", "Quân viễn chinh Mỹ", "Vũ khí hiện đại của Mỹ"],
+          "answer": 1,
+          "explain": "Trong chiến lược “Chiến tranh đặc biệt” (1961–1965), Mỹ và chính quyền Sài Gòn coi ấp chiến lược là “xương sống”. Quân đội Sài Gòn là lực lượng quân sự chủ yếu được sử dụng dưới sự chỉ huy và viện trợ của Mỹ, còn quân viễn chinh Mỹ giữ vai trò nòng cốt trong “Chiến tranh cục bộ”."
+        },
+        {
+          "prompt": "Lý do trực tiếp khiến Đảng, Chính phủ và Chủ tịch Hồ Chí Minh phát động toàn quốc kháng chiến (19-12-1946) là gì?",
+          "options": [
+            "Việt Nam đã hoàn tất toàn bộ việc chuẩn bị lực lượng lâu dài",
+            "Pháp đang tăng viện quân sự sang Việt Nam",
+            "Việt Nam không thể tiếp tục nhân nhượng, giải quyết bằng biện pháp hòa bình với Pháp",
+            "Việt Nam đã nhận được viện trợ quân sự đầy đủ từ Liên Xô"
+          ],
+          "answer": 2,
+          "explain": "Sau nhiều nỗ lực hòa hoãn, đến tối hậu thư ngày 18-12-1946 của Pháp đòi kiểm soát Hà Nội, khả năng hòa bình không còn nữa nên ta buộc phải phát động kháng chiến toàn quốc."
+        },
+        {
+          "prompt": "Bài học kinh nghiệm từ kháng chiến chống Pháp (1945–1954) vẫn có giá trị vận dụng cao trong sự nghiệp xây dựng đất nước hiện nay là gì?",
+          "options": [
+            "Tận dụng thời cơ khởi nghĩa vũ trang kịp thời",
+            "Kết hợp đấu tranh quân sự với ngoại giao",
+            "Đoàn kết toàn dân, phát huy sức mạnh của nhân dân",
+            "Kiên quyết, khéo léo trong các chiến dịch quân sự"
+          ],
+          "answer": 2,
+          "explain": "Trong xây dựng đất nước thời bình, bài học cốt lõi là phát huy vai trò của nhân dân, huy động các nguồn lực và củng cố khối đại đoàn kết toàn dân (A gắn với Cách mạng tháng Tám; B, D thiên về đấu tranh quân sự)."
+        },
+        {
+          "prompt": "Biện pháp cơ bản được Mỹ duy trì xuyên suốt trong các chiến lược chiến tranh ở miền Nam Việt Nam (1961–1973) là gì?",
+          "options": [
+            "Sử dụng quân đội các nước đồng minh làm chủ lực",
+            "Tiến hành chiến tranh tổng lực trên cả hai miền",
+            "Luôn lấy quân chiến đấu Mỹ làm nòng cốt",
+            "Ra sức chiếm đất, giành dân, kiểm soát lãnh thổ"
+          ],
+          "answer": 3,
+          "explain": "Cả ba chiến lược (Đặc biệt, Cục bộ, Việt Nam hóa) đều nhằm kiểm soát đất đai, dân cư và chống lực lượng cách mạng. Thành phần quân lực nòng cốt thay đổi theo từng giai đoạn nên A, C không xuyên suốt."
+        },
+        {
+          "prompt": "Cuộc Tiến công chiến lược Đông – Xuân 1953–1954 KHÔNG có ý nghĩa nào dưới đây?",
+          "options": [
+            "Giáng đòn quyết định đập tan hoàn toàn ý chí xâm lược của thực dân Pháp",
+            "Bước đầu làm phá sản kế hoạch Na-va của Pháp",
+            "Khẳng định sự lãnh đạo đúng đắn, sáng suốt của Đảng",
+            "Tạo điều kiện thuận lợi dẫn tới chiến dịch Điện Biên Phủ"
+          ],
+          "answer": 0,
+          "explain": "Ý nghĩa “đòn quyết định” gắn với chiến thắng Điện Biên Phủ năm 1954, còn Đông – Xuân 1953–1954 là bước mở đầu làm phân tán lực lượng địch và bước đầu phá sản kế hoạch Na-va."
+        },
+        {
+          "prompt": "Quan hệ giữa Việt Nam và ASEAN chuyển từ đối đầu sang đối thoại sau khi giải quyết xong “vấn đề” nào?",
+          "options": ["Biển Đông", "Việt Nam", "Cam-pu-chia", "Nhân quyền"],
+          "answer": 2,
+          "explain": "Sau khi vấn đề Cam-pu-chia được giải quyết (Hiệp định hòa bình Pa-ri 1991), quan hệ Việt Nam – ASEAN được cải thiện và Việt Nam chính thức gia nhập ASEAN ngày 28-7-1995."
+        },
+        {
+          "prompt": "Sau năm 1975, cuộc đấu tranh bảo vệ biên giới Tây Nam của nhân dân Việt Nam nhằm chống lại kẻ thù nào?",
+          "options": ["Phát xít Nhật", "Đế quốc Mỹ", "Thực dân Pháp", "Quân Pôn Pốt"],
+          "answer": 3,
+          "explain": "Chính quyền Pôn Pốt (Khmer Đỏ) mở các cuộc tấn công xâm phạm vùng biên giới Tây Nam, buộc quân dân ta tiến hành chiến đấu bảo vệ chủ quyền và giúp nhân dân Cam-pu-chia thoát nạn diệt chủng."
+        },
+        {
+          "prompt": "Nội dung hợp tác nào của ASEAN trực tiếp hướng đến thúc đẩy thương mại, đầu tư và tăng trưởng kinh tế trong khu vực?",
+          "options": ["An ninh hạt nhân", "Quân sự chung", "Kinh tế", "Thể thao khu vực"],
+          "answer": 2,
+          "explain": "Hợp tác kinh tế là trọng tâm thúc đẩy thương mại, đầu tư và tăng trưởng kinh tế trong ASEAN thông qua Khu vực Mậu dịch Tự do ASEAN (AFTA) và Cộng đồng Kinh tế ASEAN (AEC)."
+        },
+        {
+          "prompt": "Khi mở cuộc tấn công vào biên giới phía Bắc Việt Nam năm 1979, quân đội Trung Quốc chủ yếu sử dụng thủ đoạn nào?",
+          "options": ["Đánh chắc, tiến chắc", "Vây thành, diệt viện", "Đánh nhanh, thắng nhanh", "Tiến quân thần tốc đường biển"],
+          "answer": 2,
+          "explain": "Quân Trung Quốc huy động lực lượng lớn tấn công ồ ạt trên phạm vi rộng dọc biên giới phía Bắc nhằm đạt mục tiêu quân sự trong thời gian ngắn theo kiểu “đánh nhanh, thắng nhanh”."
+        },
+        {
+          "prompt": "Ngày 13-8-1945, khi nhận tin Nhật sắp đầu hàng Đồng minh, Trung ương Đảng và Tổng bộ Việt Minh đã thành lập cơ quan nào?",
+          "options": [
+            "Ủy ban lâm thời Khu giải phóng",
+            "Ủy ban Khởi nghĩa toàn quốc",
+            "Ủy ban Dân tộc giải phóng Việt Nam",
+            "Ủy ban Quân sự cách mạng Bắc Kì"
+          ],
+          "answer": 1,
+          "explain": "Ngày 13-8-1945, Ủy ban Khởi nghĩa toàn quốc được thành lập và ban bố Quân lệnh số 1. Ủy ban Dân tộc giải phóng Việt Nam được lập sau đó tại Đại hội Quốc dân Tân Trào."
+        },
+        {
+          "prompt": "Trong công cuộc bảo vệ chủ quyền biển, đảo hiện nay, bài học lịch sử nào có thể được vận dụng linh hoạt?",
+          "options": [
+            "Chỉ đàm phán hòa bình sau khi nhún nhường không còn hiệu quả",
+            "Lấy chiến tranh quân sự làm chủ đạo kèm ngoại giao phụ trợ",
+            "Giữ vững nguyên tắc “dĩ bất biến, ứng vạn biến” trong mọi tình huống",
+            "Tuyệt đối không trao đổi, đàm phán trong bất kỳ hoàn cảnh nào"
+          ],
+          "answer": 2,
+          "explain": "“Bất biến” là độc lập, chủ quyền và toàn vẹn lãnh thổ; “vạn biến” là sự linh hoạt trong sách lược, biện pháp hòa bình phù hợp luật pháp quốc tế."
+        },
+        {
+          "prompt": "Nhận định nào KHÔNG phản ánh đúng ý nghĩa của cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4-1975 đến nay?",
+          "options": [
+            "Bảo vệ vững chắc độc lập, chủ quyền quốc gia, dân tộc",
+            "Tạo điều kiện thuận lợi cho công cuộc xây dựng đất nước",
+            "Mở ra thời kì mới, thời kì độc lập, tự chủ lâu dài cho dân tộc",
+            "Làm thất bại âm mưu và hành động xâm phạm lãnh thổ của thế lực thù địch"
+          ],
+          "answer": 2,
+          "explain": "Cụm từ “mở ra thời kì độc lập, tự chủ lâu dài” không phản ánh đúng ý nghĩa riêng của giai đoạn bảo vệ Tổ quốc sau tháng 4-1975 (vốn gắn với việc giữ vững thành quả độc lập, thống nhất đã giành được từ 1975)."
+        },
+        {
+          "prompt": "Cuộc kháng chiến chống thực dân Pháp (1945–1954) của nhân dân Việt Nam diễn ra trong bối cảnh quốc tế nào?",
+          "options": [
+            "Hệ thống xã hội chủ nghĩa ở Liên Xô đang khủng hoảng tan rã",
+            "Trật tự đa cực đã hoàn toàn định hình trên thế giới",
+            "Quan hệ quốc tế chịu sự chi phối của trật tự hai cực I-an-ta",
+            "Chiến tranh lạnh đã chấm dứt trên toàn cầu"
+          ],
+          "answer": 2,
+          "explain": "Giai đoạn 1945–1954 nằm ngay trong thời kỳ trật tự hai cực I-an-ta và Chiến tranh lạnh diễn ra sâu sắc (A, B, D thuộc các thập niên cuối thế kỷ XX)."
+        },
+        {
+          "prompt": "Từ sau Chiến tranh thế giới thứ hai đến nửa đầu thập niên 1970, đặc trưng nổi bật trong quan hệ Mỹ – Liên Xô là gì?",
+          "options": ["Hợp tác toàn diện", "Đồng minh quân sự", "Đối đầu", "Đối tác chiến lược"],
+          "answer": 2,
+          "explain": "Sau khi Chiến tranh thế giới thứ hai kết thúc, quan hệ đồng minh tan vỡ, Mỹ và Liên Xô bước vào giai đoạn đối đầu kéo dài trong Chiến tranh lạnh (đầu thập niên 1970 mới bắt đầu hòa hoãn)."
+        },
+        {
+          "prompt": "Trong Cách mạng tháng Tám năm 1945, lực lượng vũ trang giữ vai trò như thế nào?",
+          "options": [
+            "Lực lượng đông đảo duy nhất quyết định mọi mặt",
+            "Lực lượng chính trị cơ bản thay thế quần chúng",
+            "Lực lượng xung kích, hỗ trợ lực lượng chính trị",
+            "Lực lượng phụ trợ chỉ xuất hiện ở Hà Nội"
+          ],
+          "answer": 2,
+          "explain": "Cách mạng tháng Tám là cuộc tổng khởi nghĩa của quần chúng: lực lượng chính trị giữ vai trò quyết định, còn lực lượng vũ trang đóng vai trò nòng cốt xung kích hỗ trợ."
+        },
+        {
+          "prompt": "Sự kiện nào đánh dấu thực dân Pháp chính thức mở đầu cuộc chiến tranh xâm lược Việt Nam lần thứ hai?",
+          "options": [
+            "Pháp kiểm soát một số tuyến đường giao thông ở miền Bắc",
+            "Đêm 23-9-1945, quân Pháp đánh úp trụ sở Ủy ban Nhân dân Nam Bộ",
+            "Pháp gửi tối hậu thư tại Hà Nội ngày 18-12-1946",
+            "Pháp đàm phán sơ bộ với đại diện Chính phủ Việt Nam"
+          ],
+          "answer": 1,
+          "explain": "Ngày 23-9-1945, thực dân Pháp đánh úp trụ sở Ủy ban Nhân dân Nam Bộ ở Sài Gòn, chính thức mở đầu cuộc xâm lược Việt Nam lần thứ hai. Mốc 18-12-1946 gắn với toàn quốc kháng chiến."
+        },
+        {
+          "prompt": "Bài học nào từ các cuộc đấu tranh bảo vệ Tổ quốc từ năm 1945 có ý nghĩa toàn diện nhất đối với sự nghiệp bảo vệ Tổ quốc hiện nay?",
+          "options": [
+            "Chỉ ưu tiên đối ngoại để thay thế mọi năng lực trong nước",
+            "Phụ thuộc hoàn toàn vào nguồn viện trợ bên ngoài",
+            "Chỉ chú trọng phát triển quân sự, bỏ qua kinh tế – xã hội",
+            "Kết hợp sức mạnh dân tộc với sức mạnh thời đại, gắn xây dựng với bảo vệ"
+          ],
+          "answer": 3,
+          "explain": "Nội lực là nền tảng quyết định, ngoại lực là nguồn hỗ trợ quan trọng; kết hợp chặt chẽ phát triển kinh tế – xã hội với củng cố quốc phòng, an ninh. Các đáp án A, B, C đều phiến diện."
+        },
+        {
+          "prompt": "Trong kháng chiến chống Mỹ (1954–1975), thắng lợi nào buộc Mỹ phải tuyên bố “phi Mỹ hóa” chiến tranh xâm lược?",
+          "options": [
+            "Cuộc Tiến công chiến lược 1972",
+            "Cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân 1968",
+            "Trận “Điện Biên Phủ trên không” cuối năm 1972",
+            "Cuộc Tổng tiến công và nổi dậy Xuân 1975"
+          ],
+          "answer": 1,
+          "explain": "Mậu Thân 1968 giáng đòn mạnh vào ý chí xâm lược, buộc Mỹ xuống thang, tuyên bố “phi Mỹ hóa” và chấp nhận đàm phán tại Pa-ri. Năm 1972 buộc Mỹ “Mỹ hóa” trở lại rồi ký Hiệp định Pa-ri."
+        },
+        {
+          "prompt": "Điểm khác biệt rõ nhất về nguyên nhân thắng lợi của kháng chiến chống Pháp (1945–1954) so với Cách mạng tháng Tám (1945) là gì?",
+          "options": [
+            "Sự lãnh đạo đúng đắn của Đảng và Chủ tịch Hồ Chí Minh",
+            "Truyền thống yêu nước, bất khuất của nhân dân",
+            "Tình đoàn kết chiến đấu của nhân dân ba nước Đông Dương",
+            "Khối đại đoàn kết toàn dân tộc"
+          ],
+          "answer": 2,
+          "explain": "Cả hai đều có sự lãnh đạo của Đảng và sức mạnh đại đoàn kết dân tộc; riêng kháng chiến chống Pháp nổi bật sự phối hợp, liên minh chiến đấu của nhân dân Việt Nam, Lào và Cam-pu-chia."
+        },
+        {
+          "prompt": "Trong Tổng khởi nghĩa tháng Tám năm 1945, tỉnh nào sau đây thuộc nhóm giành chính quyền sớm nhất ở tỉnh lị (18-8-1945)?",
+          "options": ["Nam Định", "Thái Nguyên", "Quảng Ninh", "Bắc Giang"],
+          "answer": 3,
+          "explain": "Bốn tỉnh giành chính quyền ở tỉnh lị sớm nhất ngày 18-8-1945 là Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam."
+        },
+        {
+          "prompt": "Vì sao Chiến dịch Hồ Chí Minh mang ý nghĩa quyết định trong cuộc Tổng tiến công và nổi dậy Xuân 1975?",
+          "options": [
+            "Làm lung lay tinh thần đối phương ở vùng ven biên giới",
+            "Chấm dứt hoàn toàn kế hoạch tìm diệt ở nông thôn năm 1966",
+            "Mở đầu cuộc tổng tiến công trên chiến trường Tây Nguyên",
+            "Đập tan đầu não và sào huyệt cuối cùng của chính quyền Sài Gòn"
+          ],
+          "answer": 3,
+          "explain": "Chiến dịch Hồ Chí Minh đánh thẳng vào Sài Gòn – Gia Định, đập tan cơ quan đầu não cuối cùng dẫn đến sự sụp đổ hoàn toàn của chính quyền Sài Gòn ngày 30-4-1975."
+        },
+        {
+          "prompt": "Điểm giống nhau về ý nghĩa giữa Tổng tiến công và nổi dậy Xuân 1975 với Chiến dịch Điện Biên Phủ 1954 là gì?",
+          "options": [
+            "Buộc đối phương ký ngay hiệp định ngừng bắn giống nhau",
+            "Đều vận dụng chiến thuật đánh nhanh, thắng nhanh",
+            "Đều trực tiếp chấm dứt chiến tranh mà không cần ngoại giao",
+            "Là thắng lợi quân sự lớn nhất của ta trong mỗi cuộc kháng chiến"
+          ],
+          "answer": 3,
+          "explain": "Cả hai đều là đỉnh cao quân sự quyết định của hai cuộc kháng chiến (A sai với 1975; B sai với phương châm Điện Biên Phủ; C sai với 1954 vì còn gắn với Hiệp định Giơ-ne-vơ)."
+        }
+      ],
+      "part2": [
+        {
+          "prompt": "Đọc thông tin tóm tắt về Nghị quyết Hội nghị Trung ương 15 (1-1959) và xác định mỗi nhận định là Đúng hay Sai.",
+          "source": "Tóm tắt nội dung: Tháng 1-1959, Nghị quyết 15 xác định con đường cách mạng miền Nam, làm rõ mục tiêu giải phóng miền Nam, bảo vệ miền Bắc, thống nhất đất nước. Chủ trương này đáp ứng kịp thời nguyện vọng của đồng bào miền Nam; tại một số nơi do bức xúc cao độ, khi mới nghe truyền đạt tinh thần nghị quyết, các Đảng bộ đã sớm phát động khởi nghĩa.",
+          "statements": [
+            "Nghị quyết 15 là nguyên nhân sâu xa dẫn tới sự bùng nổ của phong trào Đồng khởi.",
+            "Nghị quyết 15 chủ trương đấu tranh vũ trang song song với đấu tranh chính trị trên cả ba vùng chiến lược ngay từ đầu.",
+            "Nội dung nghị quyết có nêu mục tiêu giải phóng miền Nam, bảo vệ miền Bắc và thống nhất nước nhà.",
+            "Nghị quyết 15 đáp ứng kịp thời nguyện vọng tha thiết của nhân dân miền Nam muốn vùng lên chống Mỹ – Diệm."
+          ],
+          "answer": [false, false, true, true],
+          "explain": "Đúng: c, d. Sai: a, b. (a) Nguyên nhân sâu xa là chính sách đàn áp của Mỹ – Diệm và mâu thuẫn xã hội gay gắt, còn Nghị quyết 15 là nguyên nhân/chủ trương chỉ đạo trực tiếp; (b) Nghị quyết 15 chủ yếu dựa vào lực lượng chính trị kết hợp vũ trang, cách diễn đạt “song song trên cả ba vùng chiến lược” thuộc giai đoạn phát triển về sau."
+        },
+        {
+          "prompt": "Đọc thông tin tóm tắt về Nghị quyết Hội nghị Trung ương 21 (7-1973) và xác định mỗi nhận định là Đúng hay Sai.",
+          "source": "Tóm tắt nội dung: Tháng 7-1973, sau Hiệp định Pa-ri, Nghị quyết 21 khẳng định nhiệm vụ cơ bản của miền Nam là tiếp tục cách mạng dân tộc dân chủ nhân dân, kiên định con đường bạo lực cách mạng và thế tiến công, kết hợp ba mặt trận quân sự – chính trị – ngoại giao; miền Bắc tiếp tục khôi phục kinh tế và đẩy mạnh chi viện.",
+          "statements": [
+            "Nghị quyết 21 là văn kiện quan trọng chỉ đạo nhiệm vụ chiến lược của cả hai miền ở giai đoạn cuối kháng chiến chống Mỹ.",
+            "Nghị quyết 21 của Đảng tạo được thế và lực mới, mở ra thời cơ tiến công chiến lược giải phóng hoàn toàn miền Nam.",
+            "Theo nội dung nghị quyết, nhiệm vụ cơ bản của cách mạng miền Nam từ 7-1973 là tiếp tục cách mạng dân tộc dân chủ nhân dân.",
+            "Trong giai đoạn 1945–1975, thực tiễn cho thấy không thể chỉ trông chờ kết quả thống nhất hoàn toàn vào các hội nghị quốc tế."
+          ],
+          "answer": [true, true, true, true],
+          "explain": "Đúng: cả 4 ý (a, b, c, d). Nghị quyết 21 (7-1973) khẳng định tiếp tục con đường cách mạng bạo lực, chỉ đạo tạo thế, tạo lực và thời cơ tiến lên giải phóng miền Nam. Thời cơ trực tiếp cho cuộc Tổng tiến công năm 1975 được hình thành thêm qua chuyển biến chiến trường cuối 1974 – đầu 1975, nhưng không phủ nhận vai trò tạo thế và lực mới của Nghị quyết 21."
+        },
+        {
+          "prompt": "Đọc thông tin tóm tắt về ý nghĩa Chiến thắng Điện Biên Phủ (1954) và xác định mỗi nhận định là Đúng hay Sai.",
+          "source": "Tóm tắt nội dung: Điện Biên Phủ là thắng lợi rất lớn của quân dân ta về tiêu diệt sinh lực địch và tập đoàn cứ điểm mạnh, góp phần giải phóng vùng chiến lược Tây Bắc, hoàn thành một bước quan trọng của cuộc kháng chiến và mở đường cho những thắng lợi quyết định tiếp theo.",
+          "statements": [
+            "Trong chiến dịch Điện Biên Phủ, quân ta chủ động bao vây, đánh lấn và làm sụp đổ tập đoàn cứ điểm Điện Biên Phủ, tập đoàn cứ điểm mạnh nhất Đông Dương.",
+            "Nội dung trên phản ánh trực tiếp ý nghĩa lịch sử của chiến dịch Điện Biên Phủ năm 1954.",
+            "Chiến dịch Điện Biên Phủ mới chỉ bước đầu làm phá sản kế hoạch Na-va của thực dân Pháp.",
+            "Điện Biên Phủ là mốc bắt đầu chuyển cuộc kháng chiến từ chiến tranh du kích sang chiến tranh chính quy."
+          ],
+          "answer": [true, true, false, false],
+          "explain": "Đúng: a, b (Điện Biên Phủ là một tập đoàn cứ điểm gồm nhiều cứ điểm). Sai: c, d. (c) Cuộc tiến công Đông – Xuân 1953–1954 mới là “bước đầu” làm phá sản kế hoạch Na-va, còn Điện Biên Phủ làm phá sản hoàn toàn kế hoạch này; (d) Chiến tranh chính quy đã phát triển trước 1954 (tiêu biểu từ Biên giới 1950)."
+        },
+        {
+          "prompt": "Đọc thông tin tóm tắt về cuộc chiến đấu ở các đô thị phía Bắc vĩ tuyến 16 (cuối 1946 – đầu 1947) và xác định mỗi nhận định là Đúng hay Sai.",
+          "source": "Tóm tắt nội dung: Gần ba tháng chiến đấu tại các đô thị phía Bắc vĩ tuyến 16 đã chủ động mở đầu kháng chiến toàn quốc đúng thời điểm, tiêu hao một bộ phận sinh lực địch, bảo vệ an toàn cơ quan đầu não và bảo toàn lực lượng để cả nước chuyển sang chiến tranh lâu dài, bước đầu đẩy lùi âm mưu “đánh nhanh, thắng nhanh”.",
+          "statements": [
+            "Cuộc chiến đấu ở các đô thị phía Bắc vĩ tuyến 16 là thắng lợi quân sự mở đầu của toàn quốc kháng chiến chống Pháp.",
+            "Cuộc chiến đấu đã bảo vệ giữ vững lâu dài toàn bộ các đô thị trọng yếu và cơ quan đầu não.",
+            "Đây là một chiến dịch quân sự thống nhất do ta chủ động mở và hoàn thành trọn vẹn mục tiêu ban đầu.",
+            "Cuộc chiến đấu này đã làm phá sản hoàn toàn kế hoạch “đánh nhanh, thắng nhanh” của thực dân Pháp."
+          ],
+          "answer": [true, false, false, false],
+          "explain": "Đúng: a. Sai: b, c, d. (b) Ta giam chân địch rồi chủ động rút khỏi đô thị chứ không giữ vững các đô thị lâu dài; (c) Trong cách phân loại SGK đây không được gọi là một “chiến dịch” thống nhất như Việt Bắc 1947 hay Biên giới 1950; (d) Đô thị chỉ “bước đầu” đẩy lùi âm mưu đánh nhanh thắng nhanh, còn Việt Bắc thu – đông 1947 mới phá sản hoàn toàn."
+        }
+      ]
+    }
+  ];
+
   global.SU_QUEST_DATA = {
-    version: "3.0.3",
+    version: "3.1",
     units,
     lessons,
-    questionBank
+    questionBank,
+    mockExams
   };
 })(typeof window !== "undefined" ? window : globalThis);
