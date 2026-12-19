@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="Sử Quest — hành trình học Lịch sử 12 Kết nối tri thức qua những bài học ngắn, câu hỏi tương tác và thử thách.">
-<title>Sử Quest 3.1 — Mùa Tuyết Kẹo Ngọt</title>
+<title>Sử Quest 3.3.0 — Mùa Tuyết Kẹo Ngọt</title>
 <style>
 /* ==========================================================================
    1. DESIGN TOKENS & BASE RESET
@@ -1939,6 +1939,1153 @@ body.winter-theme-active .exam-progress-pill {
   .exam-tf-row { flex-direction: column; align-items: stretch; }
   .exam-tf-actions { justify-content: flex-end; }
 }
+/* ==========================================================================
+   GAMIFICATION v3.2: LEVEL, DAILY QUESTS, CHEST & MULTI-TIER ACHIEVEMENTS
+   ========================================================================== */
+.nav-claim-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: #d97706;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.mobile-nav button .nav-claim-mobile {
+  font-size: 10px;
+  font-weight: 800;
+  color: #b45309;
+  font-variant-numeric: tabular-nums;
+}
+/* Rank color palettes (6 Historian ranks) */
+.rank-tier-1 {
+  --rank-accent: #15803d;
+  --rank-accent-2: #22c55e;
+  --rank-bg: linear-gradient(135deg, #f3fbf5 0%, #e7f7ec 100%);
+  --rank-border: #bce5c8;
+  --rank-soft-text: #166534;
+  --rank-chip-bg: #dcfce7;
+  --rank-bar: linear-gradient(90deg, #16a34a, #4ade80);
+  --rank-glow: rgba(22, 163, 74, 0.24);
+}
+.rank-tier-2 {
+  --rank-accent: #1d4ed8;
+  --rank-accent-2: #3b82f6;
+  --rank-bg: linear-gradient(135deg, #f5f9ff 0%, #eaf2ff 100%);
+  --rank-border: #c6dafb;
+  --rank-soft-text: #1e40af;
+  --rank-chip-bg: #dbeafe;
+  --rank-bar: linear-gradient(90deg, #2563eb, #60a5fa);
+  --rank-glow: rgba(37, 99, 235, 0.24);
+}
+.rank-tier-3 {
+  --rank-accent: #0f766e;
+  --rank-accent-2: #14b8a6;
+  --rank-bg: linear-gradient(135deg, #f2fbfa 0%, #e2f6f4 100%);
+  --rank-border: #b3e5df;
+  --rank-soft-text: #115e59;
+  --rank-chip-bg: #ccfbf1;
+  --rank-bar: linear-gradient(90deg, #0d9488, #2dd4bf);
+  --rank-glow: rgba(13, 148, 136, 0.24);
+}
+.rank-tier-4 {
+  --rank-accent: #6d28d9;
+  --rank-accent-2: #8b5cf6;
+  --rank-bg: linear-gradient(135deg, #f7f4ff 0%, #efe9ff 100%);
+  --rank-border: #d4c4fb;
+  --rank-soft-text: #5b21b6;
+  --rank-chip-bg: #ede9fe;
+  --rank-bar: linear-gradient(90deg, #7c3aed, #a78bfa);
+  --rank-glow: rgba(124, 58, 237, 0.25);
+}
+.rank-tier-5 {
+  --rank-accent: #b45309;
+  --rank-accent-2: #f59e0b;
+  --rank-bg: linear-gradient(135deg, #fffaf0 0%, #fef0d3 100%);
+  --rank-border: #f3d293;
+  --rank-soft-text: #92400e;
+  --rank-chip-bg: #fef3c7;
+  --rank-bar: linear-gradient(90deg, #d97706, #fbbf24);
+  --rank-glow: rgba(217, 119, 6, 0.26);
+}
+.rank-tier-6 {
+  --rank-accent: #be123c;
+  --rank-accent-2: #f59e0b;
+  --rank-bg: linear-gradient(135deg, #fff5f6 0%, #fde9d7 100%);
+  --rank-border: #f5b8c2;
+  --rank-soft-text: #9f1239;
+  --rank-chip-bg: #ffe4e6;
+  --rank-bar: linear-gradient(90deg, #be123c, #f59e0b);
+  --rank-glow: rgba(190, 18, 60, 0.28);
+}
+
+.level-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border-radius: 20px;
+  background: var(--rank-bg, linear-gradient(135deg, #f8fbff 0%, #eef4ff 100%));
+  border: 1px solid var(--rank-border, #d9e4fb);
+}
+.level-emblem {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  background: linear-gradient(145deg, var(--rank-accent-2, #4b7cf3), var(--rank-accent, #2f5bd1));
+  color: #fff;
+  box-shadow: 0 8px 20px var(--rank-glow, rgba(47, 91, 209, 0.22));
+  flex-shrink: 0;
+}
+.level-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.level-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--rank-soft-text, #416ac7);
+  font-variant-numeric: tabular-nums;
+}
+.level-rank-title {
+  margin: 2px 0 8px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--rank-accent, var(--ink));
+  line-height: 1.2;
+}
+.level-xp-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.level-bar {
+  height: 11px;
+  border-radius: 99px;
+  background: rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
+.level-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--rank-bar, linear-gradient(90deg, #4b7cf3, #22b89a));
+  transition: width 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.level-roadmap {
+  margin-top: 9px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+}
+.level-roadmap .rank-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.level-roadmap .rank-step-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--rank-accent, #94a3b8);
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+.level-roadmap .rank-step.current {
+  color: var(--rank-soft-text, var(--ink));
+  font-weight: 800;
+}
+.level-roadmap .rank-step.current .rank-step-dot {
+  opacity: 1;
+}
+.profile-rank-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin: 0 0 14px;
+  border-radius: 16px;
+  background: var(--rank-bg, #f8fbff);
+  border: 1px solid var(--rank-border, #d9e4fb);
+}
+.profile-rank-emblem {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  background: linear-gradient(145deg, var(--rank-accent-2, #4b7cf3), var(--rank-accent, #2f5bd1));
+  color: #fff;
+  box-shadow: 0 6px 14px var(--rank-glow, rgba(47, 91, 209, 0.2));
+  flex-shrink: 0;
+}
+.profile-rank-body {
+  min-width: 0;
+  flex: 1;
+}
+.profile-rank-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.profile-rank-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--rank-accent, var(--ink));
+}
+.profile-rank-lvl {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--rank-chip-bg, #e2e8f0);
+  color: var(--rank-soft-text, #334155);
+  font-variant-numeric: tabular-nums;
+}
+.profile-rank-meta {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 3px 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+.profile-rank-bar {
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
+.profile-rank-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--rank-bar, #3b82f6);
+}
+.reward-emblem.level {
+  background: linear-gradient(145deg, var(--rank-accent-2, #4b7cf3), var(--rank-accent, #2f5bd1));
+  box-shadow: 0 10px 24px var(--rank-glow, rgba(47, 91, 209, 0.26));
+}
+.quest-reset-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 2px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-quests-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.9fr);
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+.quest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+.quest-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 15px;
+  background: #f7f9fd;
+  border: 1px solid #e6ecf6;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.quest-row.done {
+  background: #f0fbf6;
+  border-color: #c2ebd9;
+}
+.quest-row.claimed {
+  opacity: 0.72;
+}
+.quest-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  background: #fff;
+  border: 1px solid #e6ecf6;
+  flex-shrink: 0;
+}
+.quest-body {
+  flex: 1;
+  min-width: 0;
+}
+.quest-title-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.quest-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.quest-tier-text {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.quest-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.quest-bar {
+  height: 7px;
+  border-radius: 99px;
+  background: #e1e8f4;
+  overflow: hidden;
+  margin-top: 5px;
+}
+.quest-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #4b7cf3, #37b58b);
+  transition: width 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.quest-action {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.quest-status-done {
+  font-size: 12px;
+  font-weight: 700;
+  color: #167a56;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.quest-status-pending {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.chest-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px 18px;
+  gap: 8px;
+  background: linear-gradient(155deg, #fffdf6 0%, #fff4db 100%);
+  border: 1px solid #f2dcb0;
+  border-radius: 20px;
+}
+.chest-card.ready {
+  background: linear-gradient(155deg, #fff9e6 0%, #ffeaad 100%);
+  border-color: #e4b653;
+}
+.chest-icon {
+  font-size: 52px;
+  line-height: 1;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes chestShake {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  15% { transform: rotate(-10deg) scale(1.08); }
+  30% { transform: rotate(10deg) scale(1.1); }
+  45% { transform: rotate(-8deg) scale(1.12); }
+  60% { transform: rotate(8deg) scale(1.12); }
+  75% { transform: rotate(-4deg) scale(1.06); }
+}
+.chest-icon.shaking {
+  animation: chestShake 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.chest-title {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #5b3b00;
+}
+.chest-desc {
+  margin: 0;
+  font-size: 12px;
+  color: #7c560d;
+  line-height: 1.45;
+}
+.chest-progress {
+  font-size: 12px;
+  font-weight: 800;
+  color: #8a5a04;
+  font-variant-numeric: tabular-nums;
+}
+.chest-btn {
+  margin-top: 6px;
+  min-height: 44px;
+  padding: 10px 18px;
+  width: 100%;
+  border-radius: 13px;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.ach-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ach-summary {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.ach-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.ach-filter-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #f5f7fb;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.ach-filter-btn.active {
+  background: #2f5bd1;
+  border-color: #2f5bd1;
+  color: #fff;
+}
+.ach-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ach-card {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid #e6ecf6;
+  background: #fff;
+  transition: transform 160ms ease;
+}
+.ach-card.tier-1 { border-color: #d9b28a; background: #fffbf7; }
+.ach-card.tier-2 { border-color: #b7c4d6; background: #f8fafd; }
+.ach-card.tier-3 { border-color: #e2be5a; background: #fffbf0; }
+.ach-medal {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  background: #f2f5fa;
+  flex-shrink: 0;
+}
+.ach-card.tier-1 .ach-medal { background: #f6e2ce; }
+.ach-card.tier-2 .ach-medal { background: #e3ebf5; }
+.ach-card.tier-3 .ach-medal { background: #fdedb8; }
+.ach-card.locked .ach-medal { filter: grayscale(0.75); opacity: 0.65; }
+.ach-info { flex: 1; min-width: 0; }
+.ach-title-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.ach-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.ach-tier-label {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.ach-card.tier-1 .ach-tier-label { color: #8c521b; }
+.ach-card.tier-2 .ach-tier-label { color: #425670; }
+.ach-card.tier-3 .ach-tier-label { color: #8a5a04; }
+.ach-desc {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 2px 0 8px;
+  line-height: 1.4;
+}
+.ach-bar {
+  height: 7px;
+  border-radius: 99px;
+  background: #e7edf7;
+  overflow: hidden;
+}
+.ach-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: #4b7cf3;
+}
+.ach-card.tier-1 .ach-bar > span { background: #c07a39; }
+.ach-card.tier-2 .ach-bar > span { background: #647f9e; }
+.ach-card.tier-3 .ach-bar > span { background: #d49b17; }
+.ach-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.reward-popup-wrap {
+  text-align: center;
+  padding: 6px 4px 2px;
+}
+.reward-emblem {
+  width: 78px;
+  height: 78px;
+  margin: 4px auto 12px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  background: linear-gradient(145deg, #fff5d6, #ffe399);
+  border: 1px solid #ecc662;
+}
+.reward-emblem.level {
+  background: linear-gradient(145deg, #e7f0ff, #c9deff);
+  border-color: #93b7f7;
+}
+.reward-emblem.bronze {
+  background: linear-gradient(145deg, #f9ece0, #edd0b4);
+  border-color: #d6a678;
+}
+.reward-emblem.silver {
+  background: linear-gradient(145deg, #f0f4fa, #d6e1f0);
+  border-color: #a9bbd1;
+}
+.reward-kicker {
+  font-size: 12px;
+  font-weight: 800;
+  color: #8a5a04;
+  margin-bottom: 4px;
+}
+.reward-kicker.level { color: #2f5bd1; }
+.reward-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+.reward-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.reward-summary-line {
+  font-size: 14px;
+  font-weight: 800;
+  color: #166f51;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Winter / Dark theme contrast pairs */
+body.winter-theme-active .rank-tier-1 {
+  --rank-accent: #4ade80; --rank-accent-2: #22c55e;
+  --rank-bg: linear-gradient(135deg, #0d2f27 0%, #123e33 100%);
+  --rank-border: #256e52; --rank-soft-text: #86efac; --rank-chip-bg: rgba(34,197,94,0.2);
+}
+body.winter-theme-active .rank-tier-2 {
+  --rank-accent: #60a5fa; --rank-accent-2: #3b82f6;
+  --rank-bg: linear-gradient(135deg, #102a46 0%, #15375b 100%);
+  --rank-border: #27517f; --rank-soft-text: #93c5fd; --rank-chip-bg: rgba(59,130,246,0.22);
+}
+body.winter-theme-active .rank-tier-3 {
+  --rank-accent: #2dd4bf; --rank-accent-2: #14b8a6;
+  --rank-bg: linear-gradient(135deg, #0d2f3a 0%, #11404f 100%);
+  --rank-border: #227182; --rank-soft-text: #5eead4; --rank-chip-bg: rgba(20,184,166,0.22);
+}
+body.winter-theme-active .rank-tier-4 {
+  --rank-accent: #c4b5fd; --rank-accent-2: #8b5cf6;
+  --rank-bg: linear-gradient(135deg, #211a44 0%, #2d225a 100%);
+  --rank-border: #55419e; --rank-soft-text: #ddd6fe; --rank-chip-bg: rgba(139,92,246,0.24);
+}
+body.winter-theme-active .rank-tier-5 {
+  --rank-accent: #fbbf24; --rank-accent-2: #f59e0b;
+  --rank-bg: linear-gradient(135deg, #2f2310 0%, #423015 100%);
+  --rank-border: #8b6625; --rank-soft-text: #fde68a; --rank-chip-bg: rgba(245,158,11,0.22);
+}
+body.winter-theme-active .rank-tier-6 {
+  --rank-accent: #fda4af; --rank-accent-2: #f59e0b;
+  --rank-bg: linear-gradient(135deg, #351423 0%, #4a231c 100%);
+  --rank-border: #9f3e52; --rank-soft-text: #fecdd3; --rank-chip-bg: rgba(244,63,94,0.24);
+}
+body.winter-theme-active .level-card {
+  background: var(--rank-bg);
+  border-color: var(--rank-border);
+}
+body.winter-theme-active .level-kicker { color: var(--rank-soft-text); }
+body.winter-theme-active .level-rank-title { color: var(--rank-accent); }
+body.winter-theme-active .level-xp-text,
+body.winter-theme-active .level-roadmap,
+body.winter-theme-active .quest-reset-note { color: #b7d2ef; }
+body.winter-theme-active .level-roadmap .rank-step { color: #b7d2ef; }
+body.winter-theme-active .level-roadmap .rank-step.current { color: var(--rank-soft-text); }
+body.winter-theme-active .level-bar,
+body.winter-theme-active .profile-rank-bar { background: rgba(155, 200, 255, 0.2); }
+body.winter-theme-active .profile-rank-meta { color: #b7d2ef; }
+body.winter-theme-active .quest-row {
+  background: #0f2740;
+  border-color: #23476d;
+}
+body.winter-theme-active .quest-row.done {
+  background: #0e332c;
+  border-color: #23745f;
+}
+body.winter-theme-active .quest-ico {
+  background: #173556;
+  border-color: #28517d;
+}
+body.winter-theme-active .quest-title { color: #f1f7ff; }
+body.winter-theme-active .quest-tier-text,
+body.winter-theme-active .quest-meta,
+body.winter-theme-active .quest-status-pending { color: #b7d2ef; }
+body.winter-theme-active .quest-status-done { color: #6ee7b7; }
+body.winter-theme-active .quest-bar { background: #1c3f63; }
+body.winter-theme-active .chest-card {
+  background: linear-gradient(155deg, #2b2416 0%, #3c2f17 100%);
+  border-color: #7d6229;
+}
+body.winter-theme-active .chest-card.ready {
+  background: linear-gradient(155deg, #3c3016 0%, #523e16 100%);
+  border-color: #c89c3b;
+}
+body.winter-theme-active .chest-title { color: #ffe7a8; }
+body.winter-theme-active .chest-desc,
+body.winter-theme-active .chest-progress { color: #f1d38c; }
+body.winter-theme-active .ach-filter-btn {
+  background: #102a46;
+  border-color: #27517f;
+  color: #cfe3fb;
+}
+body.winter-theme-active .ach-filter-btn.active {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #fff;
+}
+body.winter-theme-active .ach-card {
+  background: #0f2740;
+  border-color: #23476d;
+}
+body.winter-theme-active .ach-card.tier-1 { border-color: #8f6236; background: #261f1a; }
+body.winter-theme-active .ach-card.tier-2 { border-color: #6b86a3; background: #152b42; }
+body.winter-theme-active .ach-card.tier-3 { border-color: #b78d2d; background: #2c2614; }
+body.winter-theme-active .ach-medal { background: #183758; }
+body.winter-theme-active .ach-card.tier-1 .ach-medal { background: #4a331d; }
+body.winter-theme-active .ach-card.tier-2 .ach-medal { background: #24405c; }
+body.winter-theme-active .ach-card.tier-3 .ach-medal { background: #4a3b14; }
+body.winter-theme-active .ach-name { color: #f1f7ff; }
+body.winter-theme-active .ach-desc,
+body.winter-theme-active .ach-foot { color: #b7d2ef; }
+body.winter-theme-active .ach-card.tier-1 .ach-tier-label { color: #f0bc88; }
+body.winter-theme-active .ach-card.tier-2 .ach-tier-label { color: #bfd6f0; }
+body.winter-theme-active .ach-card.tier-3 .ach-tier-label { color: #f7d674; }
+body.winter-theme-active .ach-bar { background: #1c3f63; }
+body.winter-theme-active .reward-title { color: #f1f7ff; }
+body.winter-theme-active .reward-desc { color: #b7d2ef; }
+body.winter-theme-active .reward-summary-line { color: #6ee7b7; }
+body.winter-theme-active .reward-kicker.level { color: var(--rank-soft-text, #9bc8ff); }
+
+/* Slim update notice banner (v3.3.0) */
+.update-notice {
+  margin-bottom: 14px;
+  padding: 9px 13px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f3f7ff 0%, #ebf2ff 100%);
+  border: 1px solid #d5e2fb;
+  color: var(--ink);
+}
+.update-notice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.update-notice-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 800;
+  color: #2c52b3;
+  font-variant-numeric: tabular-nums;
+}
+.update-notice-ver {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: #dbe7ff;
+  color: #1e40af;
+}
+.update-notice-toggle {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: #355ec9;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: 8px;
+}
+.update-notice-toggle:hover {
+  background: rgba(59, 130, 246, 0.1);
+}
+.update-notice-body {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #334155;
+}
+.update-notice-body p {
+  margin: 0;
+}
+.update-notice-body p + p {
+  margin-top: 2px;
+  color: #475569;
+  font-size: 11.5px;
+}
+.update-notice.collapsed .update-notice-body {
+  display: none;
+}
+body.winter-theme-active .update-notice {
+  background: linear-gradient(135deg, #0f2c4a 0%, #15395f 100%);
+  border-color: #2b598a;
+  color: #eef6ff;
+}
+body.winter-theme-active .update-notice-title { color: #9bc8ff; }
+body.winter-theme-active .update-notice-ver { background: rgba(96, 165, 250, 0.24); color: #dbeafe; }
+body.winter-theme-active .update-notice-toggle { color: #9bc8ff; }
+body.winter-theme-active .update-notice-toggle:hover { background: rgba(155, 200, 255, 0.14); }
+body.winter-theme-active .update-notice-body { color: #d8e9fa; }
+body.winter-theme-active .update-notice-body p + p { color: #b7d2ef; }
+
+/* Collapsible Learning Path by Book (Bài 8, 9, 10, 11) */
+.path-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 18px 0 10px;
+}
+.path-toolbar-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.2px;
+}
+.path-toolbar-btn {
+  border: 1px solid #d5e0f4;
+  background: #fff;
+  color: #355ec9;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 10px;
+  cursor: pointer;
+  min-height: 34px;
+}
+.path-toolbar-btn:hover { background: #f3f7ff; }
+
+.book-accordion {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  margin: 0 0 12px;
+  box-shadow: 0 4px 14px rgba(50, 70, 115, 0.04);
+  overflow: hidden;
+  transition: border-color 180ms ease;
+}
+.book-accordion.open {
+  border-color: #c5d7fb;
+}
+.book-acc-head {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+}
+.book-acc-head:hover {
+  background: #f8fbff;
+}
+.book-acc-ico {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex: 0 0 46px;
+}
+.book-acc-copy {
+  flex: 1;
+  min-width: 0;
+}
+.book-acc-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.book-acc-title-row h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--ink);
+}
+.book-acc-meta {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin: 2px 0 0;
+  line-height: 1.35;
+}
+.book-acc-prog-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+}
+.book-acc-bar {
+  flex: 1;
+  max-width: 190px;
+  height: 7px;
+  border-radius: 99px;
+  background: #e9effa;
+  overflow: hidden;
+}
+.book-acc-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #4b7cf3, #22b89a);
+}
+.book-acc-count {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #355ec9;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.book-acc-chevron {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: #f1f5fc;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 800;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.book-accordion.open .book-acc-chevron {
+  transform: rotate(180deg);
+  background: #e6efff;
+  color: #2c52b3;
+}
+.book-acc-body {
+  display: none;
+  padding: 4px 16px 16px;
+  border-top: 1px solid #eef2f9;
+  background: #fbfcff;
+}
+.book-accordion.open .book-acc-body {
+  display: block;
+}
+.book-unit-block {
+  margin-top: 12px;
+}
+.book-unit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 2px 7px;
+}
+.book-unit-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.book-unit-stat {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.lesson-row-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 16px;
+}
+.lesson-row-list::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  border-radius: 99px;
+  background: #dde6f6;
+}
+.lesson-row-btn {
+  position: relative;
+  width: 100%;
+  border: 1px solid #e6ecf6;
+  background: #fff;
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  min-height: 54px;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+.lesson-row-btn::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: #cbd5e1;
+  border: 2px solid #fbfcff;
+}
+.lesson-row-btn.done::before {
+  background: #16a34a;
+}
+.lesson-row-btn:hover {
+  border-color: #bfd3fb;
+  background: #f5f9ff;
+}
+.lesson-row-btn.done {
+  background: #f2fbf6;
+  border-color: #c6ebd7;
+}
+.lesson-row-btn.challenge {
+  background: #fffaf0;
+  border-color: #f3dcab;
+}
+.lesson-row-btn.challenge.done {
+  background: #f2fbf6;
+  border-color: #c6ebd7;
+}
+.lesson-row-btn.locked {
+  opacity: 0.72;
+  background: #f5f7fb;
+}
+.lesson-row-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  color: #fff;
+  flex: 0 0 38px;
+}
+.lesson-row-btn.challenge .lesson-row-ico {
+  background: linear-gradient(145deg, #f59e0b, #d97706);
+}
+.lesson-row-btn.challenge.done .lesson-row-ico {
+  background: linear-gradient(145deg, #22c55e, #15803d);
+}
+.lesson-row-btn.locked .lesson-row-ico {
+  background: #94a3b8;
+}
+.lesson-row-copy {
+  flex: 1;
+  min-width: 0;
+}
+.lesson-row-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.lesson-row-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.lesson-row-status {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 800;
+  color: #64748b;
+  white-space: nowrap;
+}
+.lesson-row-btn.done .lesson-row-status { color: #15803d; }
+.lesson-row-btn.challenge:not(.locked):not(.done) .lesson-row-status { color: #b45309; }
+
+body.winter-theme-active .path-toolbar-label { color: #f1f7ff; }
+body.winter-theme-active .path-toolbar-btn {
+  background: #102a46;
+  border-color: #29527e;
+  color: #9bc8ff;
+}
+body.winter-theme-active .path-toolbar-btn:hover { background: #16385c; }
+body.winter-theme-active .book-accordion {
+  background: #0f2740;
+  border-color: #23476d;
+}
+body.winter-theme-active .book-accordion.open { border-color: #3a75b3; }
+body.winter-theme-active .book-acc-head { color: #f1f7ff; }
+body.winter-theme-active .book-acc-head:hover { background: #143354; }
+body.winter-theme-active .book-acc-title-row h3 { color: #f1f7ff; }
+body.winter-theme-active .book-acc-meta { color: #b7d2ef; }
+body.winter-theme-active .book-acc-bar { background: #1d4066; }
+body.winter-theme-active .book-acc-count { color: #93c5fd; }
+body.winter-theme-active .book-acc-chevron { background: #173657; color: #cfe3fb; }
+body.winter-theme-active .book-accordion.open .book-acc-chevron { background: #214e7d; color: #fff; }
+body.winter-theme-active .book-acc-body {
+  background: #0b1f35;
+  border-top-color: #1f3f63;
+}
+body.winter-theme-active .book-unit-title { color: #dcebf9; }
+body.winter-theme-active .book-unit-stat { color: #9fc0e3; }
+body.winter-theme-active .lesson-row-list::before { background: #23476d; }
+body.winter-theme-active .lesson-row-btn {
+  background: #112d4b;
+  border-color: #23476d;
+  color: #f1f7ff;
+}
+body.winter-theme-active .lesson-row-btn::before {
+  border-color: #0b1f35;
+  background: #486b91;
+}
+body.winter-theme-active .lesson-row-btn:hover {
+  background: #163a60;
+  border-color: #3b76b5;
+}
+body.winter-theme-active .lesson-row-btn.done {
+  background: #0f332c;
+  border-color: #247861;
+}
+body.winter-theme-active .lesson-row-btn.done::before { background: #34d399; }
+body.winter-theme-active .lesson-row-btn.challenge {
+  background: #2b2416;
+  border-color: #7d6229;
+}
+body.winter-theme-active .lesson-row-btn.challenge.done {
+  background: #0f332c;
+  border-color: #247861;
+}
+body.winter-theme-active .lesson-row-btn.locked {
+  background: #0d233a;
+  border-color: #1d3a59;
+}
+body.winter-theme-active .lesson-row-title { color: #f1f7ff; }
+body.winter-theme-active .lesson-row-sub { color: #b7d2ef; }
+body.winter-theme-active .lesson-row-status { color: #9fc0e3; }
+body.winter-theme-active .lesson-row-btn.done .lesson-row-status { color: #6ee7b7; }
+body.winter-theme-active .lesson-row-btn.challenge:not(.locked):not(.done) .lesson-row-status { color: #fcd34d; }
+
+@media (max-width: 780px) {
+  .daily-quests-layout { grid-template-columns: 1fr; }
+  .ach-grid { grid-template-columns: 1fr; }
+  .level-card { padding: 16px; gap: 14px; }
+  .level-emblem { width: 56px; height: 56px; font-size: 26px; border-radius: 16px; }
+  .quest-row { flex-wrap: wrap; }
+  .quest-action { width: 100%; margin-top: 4px; min-height: 44px; }
+  .book-acc-head { padding: 13px 14px; gap: 11px; }
+  .book-acc-body { padding: 4px 12px 14px; }
+  .lesson-row-status { font-size: 10.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chest-icon.shaking { animation: none; }
+  .book-acc-chevron { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -1962,7 +3109,7 @@ body.winter-theme-active .exam-progress-pill {
       <nav class="nav-list" aria-label="Điều hướng chính">
         <button class="nav-btn active" data-nav="home"><span class="nav-ico">🗺️</span>Lộ trình học</button>
         <button class="nav-btn" data-nav="library"><span class="nav-ico">📚</span>Thư viện kiến thức</button>
-        <button class="nav-btn" data-nav="challenges"><span class="nav-ico">🏆</span>Thử thách</button>
+        <button class="nav-btn" data-nav="challenges"><span class="nav-ico">🏆</span>Thử thách<span class="nav-claim-count hide" id="navClaimBadge">0</span></button>
         <button class="nav-btn" data-nav="tutor"><span class="nav-ico">💡</span>Trợ giảng</button>
         <button class="nav-btn" data-nav="mistakes"><span class="nav-ico">🔁</span>Ôn lỗi sai</button>
         <button class="nav-btn" data-nav="stats"><span class="nav-ico">📊</span>Thành tích</button>
@@ -1972,6 +3119,20 @@ body.winter-theme-active .exam-progress-pill {
 
     <main class="main">
       <section class="view active" id="view-home">
+        <div class="update-notice" id="updateNoticeBanner" role="region" aria-label="Thông báo cập nhật phiên bản 3.3.0">
+          <div class="update-notice-head">
+            <div class="update-notice-title">
+              <span>📣 Thông báo · 19/12/2026</span>
+              <span class="update-notice-ver">Phiên bản cập nhật 3.3.0</span>
+            </div>
+            <button type="button" class="update-notice-toggle" id="updateNoticeToggle" aria-expanded="true">Thu gọn</button>
+          </div>
+          <div class="update-notice-body">
+            <p><b>Nội dung cập nhật:</b> bổ sung bài học số 8; khởi tạo chế độ "nhiệm vụ hàng ngày", "cấp độ"; nâng cấp hệ thống thành tích.</p>
+            <p>Sử Quest vẫn đang phát triển, chúc bạn học có những giờ học sử vui vẻ và hiệu quả!</p>
+          </div>
+        </div>
+
         <div class="page-head">
           <div>
             <div class="eyebrow">YOUR LEARNING JOURNEY</div>
@@ -1999,21 +3160,6 @@ body.winter-theme-active .exam-progress-pill {
           </div>
         </div>
 
-        <div class="hero">
-          <div class="hero-row">
-            <div class="hero-content">
-              <div class="eyebrow" style="color:#dce7ff">CHÀO MỪNG NHÀ SỬ HỌC!</div>
-              <h2>Kiến thức hôm nay,<br>tự hào ngày mai ✨</h2>
-              <p>Chinh phục Bài 8, 9, 10 và 11 bằng những bài học ngắn, câu hỏi thông hiểu và thử thách tổng hợp.</p>
-              <div class="hero-meter">
-                <div class="meter-label"><span>TIẾN ĐỘ TOÀN HÀNH TRÌNH</span><span id="progressText">0%</span></div>
-                <div class="meter"><span id="progressBar" style="width:0%"></span></div>
-              </div>
-            </div>
-            <div class="hero-stamp">🏛️</div>
-          </div>
-        </div>
-
         <div class="quick-grid">
           <div class="quick-card"><div class="big">📖</div><b id="doneCount">0/35</b><span>Bài nhỏ hoàn thành</span></div>
           <div class="quick-card"><div class="big">🧠</div><b id="questionCount">0</b><span>Lượt câu đã trả lời</span></div>
@@ -2024,7 +3170,7 @@ body.winter-theme-active .exam-progress-pill {
         <div id="pathRoot"></div>
 
         <div class="tip-inline"><span style="font-size:21px">💬</span><span><b>Gợi ý:</b> Mỗi bài nhỏ đều có thể học tự do, gồm phần ghi nhớ, thẻ lật và tối đa 6 câu hỏi luyện tập mỗi lượt. Hoàn thành hết các bài nhỏ trong phần để mở khóa Thử thách cuối phần.</span></div>
-        <div class="footer-note" id="appFooterNote">Sử Quest 3.1 · Phiên bản học tập ngoại tuyến · Tiến độ được lưu trên thiết bị này</div>
+        <div class="footer-note" id="appFooterNote">Sử Quest 3.3.0 · Phiên bản học tập ngoại tuyến · Tiến độ được lưu trên thiết bị này</div>
       </section>
 
       <section class="view" id="view-event"><div id="winterRoot"></div></section>
@@ -2049,8 +3195,21 @@ body.winter-theme-active .exam-progress-pill {
           <div>
             <div class="eyebrow">QUESTS & MOCK EXAMS</div>
             <h1>Đấu trường thử thách 🏆</h1>
-            <p>Chọn thư mục <b>Thử thách cuối phần</b> hoặc <b>Đề thi thử</b> để luyện tập.</p>
+            <p>Hoàn thành <b>Nhiệm vụ hằng ngày</b> để mở rương thưởng, hoặc chọn <b>Thử thách cuối phần</b> &amp; <b>Đề thi thử</b>.</p>
           </div>
+        </div>
+        <div class="daily-quests-layout" id="dailyQuestsSection">
+          <div class="panel" style="margin:0">
+            <div class="ach-panel-head" style="margin-bottom:4px">
+              <div>
+                <h3 style="margin:0">Nhiệm vụ hằng ngày</h3>
+                <p class="quest-reset-note" id="dailyQuestResetNote">Tự động làm mới mỗi ngày</p>
+              </div>
+              <span class="ach-summary" id="dailyQuestSummary">0/3 hoàn thành</span>
+            </div>
+            <div class="quest-list" id="dailyQuestList"></div>
+          </div>
+          <div class="chest-card" id="dailyChestCard"></div>
         </div>
         <div id="challengeFolderRoot"></div>
       </section>
@@ -2103,10 +3262,19 @@ body.winter-theme-active .exam-progress-pill {
             <p>Theo dõi nỗ lực và những cột mốc bạn đã đạt được.</p>
           </div>
         </div>
+        <div id="levelCardRoot"></div>
         <div class="stats-grid" id="statsGrid"></div>
-        <div class="two-col" style="margin-top:18px">
-          <div class="panel"><h3>Tiến độ từng bài</h3><div class="progress-list" id="bookProgress"></div></div>
-          <div class="panel"><h3>Huy hiệu của bạn</h3><div class="badge-list" id="badgeList"></div></div>
+        <div class="panel" style="margin-top:18px">
+          <h3>Tiến độ từng bài</h3>
+          <div class="progress-list" id="bookProgress"></div>
+        </div>
+        <div class="panel" style="margin-top:18px">
+          <div class="ach-panel-head">
+            <h3 style="margin:0">Thành tựu &amp; Huy hiệu</h3>
+            <span class="ach-summary" id="achSummary">0/30 mốc đã mở</span>
+          </div>
+          <div class="ach-filters" id="achFilters" role="tablist" aria-label="Lọc thành tựu"></div>
+          <div class="ach-grid" id="badgeList"></div>
         </div>
         <div class="panel" style="margin-top:18px" id="statsAudioPanel">
           <h3>🔊 Âm thanh &amp; Hiệu ứng</h3>
@@ -2130,7 +3298,7 @@ body.winter-theme-active .exam-progress-pill {
   <nav class="mobile-nav" aria-label="Điều hướng trên điện thoại">
     <button class="active" data-nav="home"><span>🗺️</span>Lộ trình</button>
     <button data-nav="library"><span>📚</span>Kiến thức</button>
-    <button data-nav="challenges"><span>🏆</span>Thử thách</button>
+    <button data-nav="challenges"><span>🏆</span>Thử thách <span class="nav-claim-mobile hide" id="mobileClaimBadge"></span></button>
     <button data-nav="tutor"><span>💡</span>Trợ giảng</button>
     <button data-nav="stats"><span>📊</span>Thành tích</button>
   </nav>
@@ -2148,7 +3316,7 @@ body.winter-theme-active .exam-progress-pill {
 /* ==========================================================================
    1. CẤU HÌNH & TIỆN ÍCH CƠ BẢN
    ========================================================================== */
-const APP_VERSION = "3.1";
+const APP_VERSION = "3.3.0";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
@@ -2282,7 +3450,14 @@ const defaultState = () => ({
   lessonScores: {},
   mockExamResults: {},
   sessions: 0,
-  avatar: "🧑‍🎓"
+  avatar: "🧑‍🎓",
+  dailyQuests: null,
+  chestsOpened: 0,
+  perfectRuns: 0,
+  mistakesCleared: 0,
+  flashFlippedCount: 0,
+  unlockedTiers: {},
+  lastLevelSeen: null
 });
 
 const winterDefault = () => ({
@@ -2365,18 +3540,41 @@ let audioSettings = defaultAudioSettings();
 let lastCompletedResult = null;
 let lastResultBannerDismissed = false;
 
+function normalizeProgressState(raw) {
+  const next = { ...defaultState(), ...(raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {}) };
+  ["completed", "studied", "challengeDone", "mistakes"].forEach(k => {
+    if (!Array.isArray(next[k])) next[k] = [];
+  });
+  if (!next.lessonScores || typeof next.lessonScores !== "object" || Array.isArray(next.lessonScores)) next.lessonScores = {};
+  if (!next.mockExamResults || typeof next.mockExamResults !== "object" || Array.isArray(next.mockExamResults)) next.mockExamResults = {};
+  if (!next.unlockedTiers || typeof next.unlockedTiers !== "object" || Array.isArray(next.unlockedTiers)) next.unlockedTiers = {};
+  next.xp = Number.isFinite(Number(next.xp)) ? Math.max(0, Math.floor(Number(next.xp))) : 0;
+  next.attempted = Number.isFinite(Number(next.attempted)) ? Math.max(0, Math.floor(Number(next.attempted))) : 0;
+  next.correct = Number.isFinite(Number(next.correct)) ? Math.max(0, Math.floor(Number(next.correct))) : 0;
+  next.streak = Number.isFinite(Number(next.streak)) ? Math.max(0, Math.floor(Number(next.streak))) : 0;
+  next.chestsOpened = Number.isFinite(Number(next.chestsOpened)) ? Math.max(0, Math.floor(Number(next.chestsOpened))) : 0;
+  next.perfectRuns = Number.isFinite(Number(next.perfectRuns)) ? Math.max(0, Math.floor(Number(next.perfectRuns))) : 0;
+  next.mistakesCleared = Number.isFinite(Number(next.mistakesCleared)) ? Math.max(0, Math.floor(Number(next.mistakesCleared))) : 0;
+  next.flashFlippedCount = Number.isFinite(Number(next.flashFlippedCount)) ? Math.max(0, Math.floor(Number(next.flashFlippedCount))) : 0;
+  if (!next.dailyQuests || typeof next.dailyQuests !== "object" || !Array.isArray(next.dailyQuests.items)) next.dailyQuests = null;
+  if (next.lastLevelSeen !== null && (!Number.isFinite(Number(next.lastLevelSeen)) || Number(next.lastLevelSeen) < 1)) {
+    next.lastLevelSeen = null;
+  }
+  return next;
+}
+
 try {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
     const parsed = JSON.parse(saved);
-    if (isValidProgress(parsed)) state = { ...defaultState(), ...parsed };
-    else if (previousAutoBackup && isValidProgress(previousAutoBackup.state)) state = { ...defaultState(), ...previousAutoBackup.state };
+    if (isValidProgress(parsed)) state = normalizeProgressState(parsed);
+    else if (previousAutoBackup && isValidProgress(previousAutoBackup.state)) state = normalizeProgressState(previousAutoBackup.state);
   } else if (previousAutoBackup && isValidProgress(previousAutoBackup.state)) {
-    state = { ...defaultState(), ...previousAutoBackup.state };
+    state = normalizeProgressState(previousAutoBackup.state);
   }
 } catch (e) {
   console.warn("Không đọc được tiến độ cũ; sẽ thử bản sao lưu tự động", e);
-  if (previousAutoBackup && isValidProgress(previousAutoBackup.state)) state = { ...defaultState(), ...previousAutoBackup.state };
+  if (previousAutoBackup && isValidProgress(previousAutoBackup.state)) state = normalizeProgressState(previousAutoBackup.state);
 }
 
 try {
@@ -3214,8 +4412,11 @@ function updateTop() {
   $("#accuracyCount").textContent = state.attempted ? Math.round(state.correct / state.attempted * 100) + "%" : "—";
 
   const pct = lessons.length ? Math.round(done / lessons.length * 100) : 0;
-  $("#progressText").textContent = pct + "%";
-  $("#progressBar").style.width = pct + "%";
+  const pt = $("#progressText");
+  if (pt) pt.textContent = pct + "%";
+  const pb = $("#progressBar");
+  if (pb) pb.style.width = pct + "%";
+  if (typeof updateNavClaimBadge === "function") updateNavClaimBadge();
 }
 
 function isUnlocked(lesson) { return lessons.some(x => x.id === lesson.id); }
@@ -3274,61 +4475,108 @@ function renderLastResultBanner() {
     </div>`;
 }
 
+const BOOK_META = {
+  8: { icon: "🚩", color: "#d65d5d", title: "Cuộc kháng chiến chống Mỹ, cứu nước (1954–1975)" },
+  9: { icon: "🛡️", color: "#e09f2d", title: "Cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4-1975 đến nay" },
+  10: { icon: "🌱", color: "#2f9e84", title: "Khái quát về công cuộc Đổi mới từ năm 1986 đến nay" },
+  11: { icon: "🏅", color: "#6d5fd3", title: "Thành tựu cơ bản và bài học của công cuộc Đổi mới" }
+};
+const openBookGroups = new Set();
+
 function renderHome() {
   updateTop();
   renderLastResultBanner();
   const root = $("#pathRoot");
+  if (!root) return;
   root.innerHTML = "";
   if (DATA_LOAD_ERROR) {
     root.innerHTML = `<div class="panel empty-state"><div class="big">⚠️</div><h3>Không tải được tệp dữ liệu học tập</h3><p>Hãy đảm bảo tệp <strong>su-quest-data.js</strong> nằm <strong>cùng thư mục</strong> với <strong>su-quest-v3.0.3.html</strong> rồi tải lại trang.</p></div>`;
     return;
   }
-  units.forEach(u => {
-    const ls = unitLessons(u.id);
-    const card = document.createElement("div");
-    card.className = "section-card";
-    const done = ls.filter(l => state.completed.includes(l.id)).length;
-    card.innerHTML = `
-      <div class="unit-head">
-        <div class="unit-icon" style="background:${u.color}22;color:${u.color}">${u.icon}</div>
-        <div>
-          <h3>Bài ${u.book} · ${esc(u.title)}</h3>
-          <p>${esc(u.subtitle)}</p>
-        </div>
-        <div class="unit-progress"><b>${done}/${ls.length}</b><br>hoàn thành</div>
-      </div>
-      <div class="path-grid" id="path-${u.id}"></div>`;
-    root.appendChild(card);
 
-    const path = $(`#path-${u.id}`);
-    ls.forEach((l, li) => {
-      const unlocked = isUnlocked(l);
-      const completed = state.completed.includes(l.id);
-      const wrap = document.createElement("div");
-      wrap.className = "node-wrap";
-      const status = completed ? "<em>✓ Hoàn thành</em>" : "Có thể học tự do";
-      wrap.innerHTML = `
-        <button class="node-card ${completed ? "done" : ""} ${unlocked ? "" : "locked"}" data-lesson="${l.id}" aria-label="${esc(l.title)}">
-          <span class="node-circle" style="background:linear-gradient(145deg,${u.color},${u.color}cc)">${completed ? "✓" : l.icon}</span>
-          <span class="node-title">${esc(l.title)}</span>
-          <span class="node-sub">Bài nhỏ ${li + 1} · ${l.practiceOnly ? l.qs.length : Math.min(6, l.qs.length)} câu/lượt</span>
-        </button>
-        <span class="node-status">${status}</span>`;
-      path.appendChild(wrap);
-    });
+  const bookNums = [...new Set(units.map(u => u.book))].sort((a, b) => a - b);
+  const allOpen = bookNums.length > 0 && bookNums.every(b => openBookGroups.has(String(b)));
 
-    const ch = document.createElement("div");
-    ch.className = "node-wrap";
-    const chUnlock = unitDone(u.id);
-    const chDone = unitChallengeDone(u.id);
-    ch.innerHTML = `
-      <button class="node-card challenge ${chDone ? "done" : ""} ${chUnlock ? "" : "locked"}" data-challenge="${u.id}" ${chUnlock ? "" : "aria-disabled=\"true\""}>
-        <span class="node-circle">${chDone ? "✓" : "🏆"}</span>
-        <span class="node-title">Thử thách cuối phần</span>
-        <span class="node-sub">8 câu tổng hợp</span>
+  const toolbar = document.createElement("div");
+  toolbar.className = "path-toolbar";
+  toolbar.innerHTML = `
+    <span class="path-toolbar-label">Lộ trình theo bài (${bookNums.length} bài)</span>
+    <button type="button" class="path-toolbar-btn" id="toggleAllBooksBtn">${allOpen ? "Thu gọn tất cả" : "Mở tất cả"}</button>`;
+  root.appendChild(toolbar);
+
+  bookNums.forEach(bookNum => {
+    const bookKey = String(bookNum);
+    const bookUnits = units.filter(u => u.book === bookNum);
+    const bookLessons = bookUnits.flatMap(u => unitLessons(u.id));
+    const bookDone = bookLessons.filter(l => state.completed.includes(l.id)).length;
+    const bookPct = bookLessons.length ? Math.round((bookDone / bookLessons.length) * 100) : 0;
+    const meta = BOOK_META[bookNum] || { icon: bookUnits[0]?.icon || "📘", color: bookUnits[0]?.color || "#3b82f6", title: bookUnits[0]?.title || `Bài ${bookNum}` };
+    const isOpen = openBookGroups.has(bookKey);
+
+    const acc = document.createElement("div");
+    acc.className = `book-accordion ${isOpen ? "open" : ""}`;
+    acc.dataset.bookAcc = bookKey;
+
+    const unitsHtml = bookUnits.map(u => {
+      const ls = unitLessons(u.id);
+      const uDone = ls.filter(l => state.completed.includes(l.id)).length;
+      const chUnlock = unitDone(u.id);
+      const chDone = unitChallengeDone(u.id);
+      const lessonRows = ls.map((l, li) => {
+        const unlocked = isUnlocked(l);
+        const completed = state.completed.includes(l.id);
+        const qCount = l.practiceOnly ? l.qs.length : Math.min(6, l.qs.length);
+        return `
+          <button type="button" class="lesson-row-btn ${completed ? "done" : ""} ${unlocked ? "" : "locked"}" data-lesson="${l.id}" aria-label="${esc(l.title)}">
+            <span class="lesson-row-ico" style="background:linear-gradient(145deg,${u.color},${u.color}cc)">${completed ? "✓" : l.icon}</span>
+            <span class="lesson-row-copy">
+              <div class="lesson-row-title">${esc(l.title)}</div>
+              <div class="lesson-row-sub">Bài nhỏ ${li + 1} · ${qCount} câu/lượt</div>
+            </span>
+            <span class="lesson-row-status">${completed ? "✓ Xong" : "Học →"}</span>
+          </button>`;
+      }).join("");
+
+      const challengeRow = `
+        <button type="button" class="lesson-row-btn challenge ${chDone ? "done" : ""} ${chUnlock ? "" : "locked"}" data-challenge="${u.id}" ${chUnlock ? "" : "aria-disabled=\"true\""}>
+          <span class="lesson-row-ico">${chDone ? "✓" : "🏆"}</span>
+          <span class="lesson-row-copy">
+            <div class="lesson-row-title">Thử thách cuối phần</div>
+            <div class="lesson-row-sub">8 câu tổng hợp · ${chUnlock ? "Đã mở khóa" : `Học xong ${ls.length} bài nhỏ để mở`}</div>
+          </span>
+          <span class="lesson-row-status">${chDone ? "✓ Đạt" : chUnlock ? "Thử sức →" : "🔒 Khóa"}</span>
+        </button>`;
+
+      return `
+        <div class="book-unit-block">
+          <div class="book-unit-head">
+            <span class="book-unit-title"><span>${u.icon}</span><span>${esc(u.title)}</span></span>
+            <span class="book-unit-stat">${uDone}/${ls.length} bài</span>
+          </div>
+          <div class="lesson-row-list">
+            ${lessonRows}
+            ${challengeRow}
+          </div>
+        </div>`;
+    }).join("");
+
+    acc.innerHTML = `
+      <button type="button" class="book-acc-head" data-toggle-book="${bookKey}" aria-expanded="${isOpen}" aria-controls="book-body-${bookKey}">
+        <span class="book-acc-ico" style="background:${meta.color}20;color:${meta.color}">${meta.icon}</span>
+        <span class="book-acc-copy">
+          <span class="book-acc-title-row"><h3>Bài ${bookNum}</h3></span>
+          <p class="book-acc-meta">${esc(meta.title)} · ${bookUnits.length} phần · ${bookLessons.length} bài nhỏ</p>
+          <span class="book-acc-prog-row">
+            <span class="book-acc-bar"><span style="width:${bookPct}%"></span></span>
+            <span class="book-acc-count">${bookDone}/${bookLessons.length} hoàn thành</span>
+          </span>
+        </span>
+        <span class="book-acc-chevron" aria-hidden="true">▾</span>
       </button>
-      <span class="node-status">${chDone ? "<em>Đã chinh phục</em>" : chUnlock ? "Sẵn sàng thử sức" : `🔒 Học xong ${ls.length} bài để mở`}</span>`;
-    path.appendChild(ch);
+      <div class="book-acc-body" id="book-body-${bookKey}">
+        ${unitsHtml}
+      </div>`;
+    root.appendChild(acc);
   });
 }
 
@@ -3639,17 +4887,27 @@ function submitAnswer() {
   state.attempted++;
   if (status.correct) {
     state.correct++;
-    state.xp += 10;
+    addStudyXp(10);
     if (s.mode === "mistakes" || s.mode === "review") {
+      const hadMistake = state.mistakes.includes(q.uid);
       state.mistakes = state.mistakes.filter(x => x !== q.uid);
+      if (hadMistake) {
+        state.mistakesCleared = (state.mistakesCleared || 0) + 1;
+        recordQuestEvent("mistakeCleared", 1);
+      }
     }
+    recordQuestEvent("correct", 1);
   } else {
     state.hearts = Math.max(0, state.hearts - 1);
     if (!state.mistakes.includes(q.uid)) state.mistakes.push(q.uid);
   }
+  const justFinishedQuests = recordQuestEvent("answer", 1);
   recordStudy();
   updateTop();
   save();
+  if (justFinishedQuests.length) {
+    toast(`Xong nhiệm vụ ngày: ${justFinishedQuests[0]}! Vào Thử thách để nhận thưởng.`);
+  }
   renderQuestion();
 }
 
@@ -3670,18 +4928,596 @@ function nextQuestion() {
   finishQuiz();
 }
 
-function getBadgeCatalog() {
-  const done = state.completed.length;
+/* ==========================================================================
+   HỆ THỐNG CẤP ĐỘ, NHIỆM VỤ HẰNG NGÀY, RƯƠNG THƯỞNG & THÀNH TỰU 3 TẦNG
+   ========================================================================== */
+const HISTORIAN_RANKS = [
+  { tier: 1, min: 1, max: 1, title: "Tân binh Lịch sử", icon: "🌱", colorName: "Xanh lá" },
+  { tier: 2, min: 2, max: 2, title: "Người chép sử", icon: "📜", colorName: "Xanh dương" },
+  { tier: 3, min: 3, max: 3, title: "Học giả trẻ", icon: "📚", colorName: "Ngọc lam" },
+  { tier: 4, min: 4, max: 4, title: "Sử gia tập sự", icon: "🧭", colorName: "Tím chàm" },
+  { tier: 5, min: 5, max: 5, title: "Sử gia tinh thông", icon: "🏛️", colorName: "Hổ phách" },
+  { tier: 6, min: 6, max: Infinity, title: "Đại sử gia", icon: "👑", colorName: "Đỏ son vàng" }
+];
+
+const LEVEL_XP_STEPS = [200, 500, 1000, 2500, 5000, 10000];
+
+function xpRequiredForLevelStep(level) {
+  const idx = Math.max(0, Math.floor(Number(level) || 1) - 1);
+  return idx < LEVEL_XP_STEPS.length ? LEVEL_XP_STEPS[idx] : 10000;
+}
+
+function getLevelInfo(totalXp = state.xp) {
+  let xpLeft = Math.max(0, Math.floor(Number(totalXp) || 0));
+  let level = 1;
+  while (xpLeft >= xpRequiredForLevelStep(level)) {
+    xpLeft -= xpRequiredForLevelStep(level);
+    level++;
+  }
+  const neededXp = xpRequiredForLevelStep(level);
+  const rank = HISTORIAN_RANKS.find(r => level >= r.min && level <= r.max) || HISTORIAN_RANKS[HISTORIAN_RANKS.length - 1];
+  const nextRank = HISTORIAN_RANKS.find(r => r.min > level) || null;
+  return {
+    level,
+    currentXp: xpLeft,
+    neededXp,
+    remainingXp: neededXp - xpLeft,
+    pct: Math.min(100, Math.round((xpLeft / neededXp) * 100)),
+    rank,
+    nextRank,
+    tierClass: `rank-tier-${rank.tier}`
+  };
+}
+
+const DAILY_QUEST_POOL_VERSION = 3;
+const DAILY_QUEST_POOL = {
+  easy: [
+    { id: "les2", kind: "lessonDone", icon: "📖", title: "Hoàn thành 2 bài học hoặc luyện tập", target: 2, rewardXp: 25, tier: "Dễ" },
+    { id: "study5", kind: "studyMinutes", icon: "⏱️", title: "Học tập đủ 5 phút", target: 5, rewardXp: 25, tier: "Dễ" },
+    { id: "xp100", kind: "xpEarned", icon: "⚡", title: "Thu thập 100 XP từ việc học", target: 100, rewardXp: 25, tier: "Dễ" },
+    { id: "cor15", kind: "correct", icon: "🎯", title: "Trả lời đúng 15 câu hỏi", target: 15, rewardXp: 25, tier: "Dễ" }
+  ],
+  medium: [
+    { id: "les3", kind: "lessonDone", icon: "📚", title: "Hoàn thành 3 bài học hoặc luyện tập", target: 3, rewardXp: 40, tier: "Vừa" },
+    { id: "high2", kind: "highScore", icon: "🌟", title: "Hoàn thành 2 bài đạt ≥ 80%", target: 2, rewardXp: 40, tier: "Vừa" },
+    { id: "study10", kind: "studyMinutes", icon: "🕒", title: "Học tập đủ 10 phút", target: 10, rewardXp: 40, tier: "Vừa" },
+    { id: "xp150", kind: "xpEarned", icon: "🔥", title: "Thu thập 150 XP trong ngày", target: 150, rewardXp: 40, tier: "Vừa" }
+  ],
+  challenge: [
+    { id: "high3", kind: "highScore", icon: "💎", title: "Hoàn thành 3 bài đạt ≥ 80%", target: 3, rewardXp: 50, tier: "Thử thách" },
+    { id: "study15", kind: "studyMinutes", icon: "⏳", title: "Học tập đủ 15 phút", target: 15, rewardXp: 50, tier: "Thử thách" },
+    { id: "xp200", kind: "xpEarned", icon: "🚀", title: "Thu thập 200 XP trong ngày", target: 200, rewardXp: 50, tier: "Thử thách" },
+    { id: "bigRun", kind: "challengeOrMock", icon: "🏆", title: "Vượt qua 1 Thử thách hoặc nộp 1 Đề thi", target: 1, rewardXp: 50, tier: "Thử thách" }
+  ]
+};
+
+function dayHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
+
+function createDailyQuests(day = todayKey()) {
+  const seed = dayHash(day);
+  const pickEasy = DAILY_QUEST_POOL.easy[seed % DAILY_QUEST_POOL.easy.length];
+  const medPool = DAILY_QUEST_POOL.medium.filter(q => q.kind !== pickEasy.kind);
+  const pickMed = medPool[Math.floor(seed / 7) % medPool.length];
+  const chalPool = DAILY_QUEST_POOL.challenge.filter(q => q.kind !== pickEasy.kind && q.kind !== pickMed.kind);
+  const pickChal = chalPool[Math.floor(seed / 31) % chalPool.length];
+  return {
+    dayKey: day,
+    poolVersion: DAILY_QUEST_POOL_VERSION,
+    studySeconds: 0,
+    xpToday: 0,
+    items: [pickEasy, pickMed, pickChal].map(q => ({
+      id: q.id,
+      kind: q.kind,
+      icon: q.icon,
+      title: q.title,
+      tier: q.tier,
+      target: q.target,
+      rewardXp: q.rewardXp,
+      progress: 0,
+      claimed: false
+    })),
+    chestClaimed: false,
+    chestReward: null
+  };
+}
+
+function ensureDailyQuests() {
+  const today = todayKey();
+  const dq = state.dailyQuests;
+  const invalid = !dq
+    || dq.dayKey !== today
+    || dq.poolVersion !== DAILY_QUEST_POOL_VERSION
+    || !Array.isArray(dq.items)
+    || dq.items.length !== 3;
+  if (invalid) {
+    state.dailyQuests = createDailyQuests(today);
+    return state.dailyQuests;
+  }
+  if (!Number.isFinite(Number(dq.studySeconds))) dq.studySeconds = 0;
+  if (!Number.isFinite(Number(dq.xpToday))) dq.xpToday = 0;
+  return dq;
+}
+
+function getTimeUntilMidnightText() {
+  const now = new Date();
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+  const diffMin = Math.max(1, Math.ceil((next.getTime() - now.getTime()) / 60000));
+  const h = Math.floor(diffMin / 60);
+  const m = diffMin % 60;
+  if (h > 0) return `Tự động làm mới sau ${h} giờ ${m} phút`;
+  return `Tự động làm mới sau ${m} phút`;
+}
+
+function formatStudySeconds(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${String(r).padStart(2, "0")}`;
+}
+
+function getClaimableCount() {
+  const dq = ensureDailyQuests();
+  const readyQuests = dq.items.filter(q => q.progress >= q.target && !q.claimed).length;
+  const allClaimed = dq.items.every(q => q.claimed);
+  const chestReady = allClaimed && !dq.chestClaimed ? 1 : 0;
+  return readyQuests + chestReady;
+}
+
+function updateNavClaimBadge() {
+  const count = getClaimableCount();
+  const desk = $("#navClaimBadge");
+  if (desk) {
+    desk.textContent = String(count);
+    desk.classList.toggle("hide", count <= 0);
+  }
+  const mob = $("#mobileClaimBadge");
+  if (mob) {
+    mob.textContent = count > 0 ? `(${count})` : "";
+    mob.classList.toggle("hide", count <= 0);
+  }
+}
+
+function setQuestAbsolute(kind, value) {
+  const dq = ensureDailyQuests();
+  const newlyCompleted = [];
+  dq.items.forEach(item => {
+    if (item.claimed || item.kind !== kind) return;
+    const before = item.progress;
+    item.progress = Math.min(item.target, Math.max(item.progress, Math.floor(value)));
+    if (before < item.target && item.progress >= item.target) {
+      newlyCompleted.push(item.title);
+    }
+  });
+  return newlyCompleted;
+}
+
+function recordQuestEvent(kind, amount = 1) {
+  const dq = ensureDailyQuests();
+  const newlyCompleted = [];
+  if (kind === "xpEarned") {
+    dq.xpToday = (dq.xpToday || 0) + Math.max(0, Math.floor(amount));
+    return setQuestAbsolute("xpEarned", dq.xpToday);
+  }
+  if (kind === "studyMinutes") {
+    return setQuestAbsolute("studyMinutes", amount);
+  }
+  dq.items.forEach(item => {
+    if (item.claimed || item.kind !== kind) return;
+    const before = item.progress;
+    item.progress = Math.min(item.target, item.progress + amount);
+    if (before < item.target && item.progress >= item.target) {
+      newlyCompleted.push(item.title);
+    }
+  });
+  return newlyCompleted;
+}
+
+function addStudyXp(amount) {
+  const pts = Math.max(0, Math.floor(Number(amount) || 0));
+  if (!pts) return [];
+  state.xp += pts;
+  return recordQuestEvent("xpEarned", pts);
+}
+
+let lastStudyInteractionAt = Date.now();
+let studyTicksSinceSave = 0;
+
+function markStudyActivity() {
+  lastStudyInteractionAt = Date.now();
+}
+
+function isActivelyStudying() {
+  if (typeof document === "undefined" || document.hidden) return false;
+  // Chỉ tính giờ khi đang ở trong bài học, luyện tập/thử thách, đề thi thử, hoặc sự kiện Noel
+  return ["view-lesson", "view-quiz", "view-mock-exam", "view-event"].some(
+    id => $("#" + id)?.classList?.contains("active")
+  );
+}
+
+function tickDailyStudyTracker() {
+  const beforeDay = state.dailyQuests?.dayKey;
+  const dq = ensureDailyQuests();
+  const dayChanged = beforeDay && beforeDay !== dq.dayKey;
+
+  let finishedQuests = [];
+  if (isActivelyStudying()) {
+    dq.studySeconds = (dq.studySeconds || 0) + 1;
+    studyTicksSinceSave++;
+    finishedQuests = setQuestAbsolute("studyMinutes", Math.floor(dq.studySeconds / 60));
+    if (finishedQuests.length) {
+      save();
+      updateNavClaimBadge();
+      toast(`Xong nhiệm vụ ngày: ${finishedQuests[0]}! Vào Thử thách để nhận thưởng.`);
+      studyTicksSinceSave = 0;
+    } else if (studyTicksSinceSave >= 15) {
+      save();
+      studyTicksSinceSave = 0;
+    }
+  }
+
+  if (dayChanged) {
+    save();
+    updateNavClaimBadge();
+    if ($("#view-challenges")?.classList?.contains("active")) renderDailyQuests();
+  } else if (finishedQuests.length || ($("#view-challenges")?.classList?.contains("active") && dq.items.some(q => q.kind === "studyMinutes" && !q.claimed))) {
+    renderDailyQuests();
+  }
+}
+
+let achFilter = "all";
+let dailyChestOpening = false;
+let rewardPopupQueue = [];
+let rewardPopupOpen = false;
+
+function getBestMockExamScore() {
+  const vals = Object.values(state.mockExamResults || {});
+  if (!vals.length) return 0;
+  return vals.reduce((m, v) => Math.max(m, Number(v?.bestScore || 0)), 0);
+}
+
+function getMockExamAttemptCount() {
+  const vals = Object.values(state.mockExamResults || {});
+  return vals.reduce((s, v) => s + (Number(v?.attempts || 0)), 0);
+}
+
+function getAchievementGroups() {
+  const totalLessons = Math.max(1, lessons.length || 35);
+  const totalUnits = Math.max(8, units.length || 13);
+  const mockAttempts = getMockExamAttemptCount();
+  const bestMock = getBestMockExamScore();
+  const mockTierScore = mockAttempts < 1 ? 0 : bestMock >= 9 ? 3 : bestMock >= 8 ? 2 : 1;
+
   return [
-    { id: "first", icon: "🌱", name: "Bước đầu", desc: "Hoàn thành bài đầu tiên", unlocked: done >= 1 },
-    { id: "five", icon: "📚", name: "Chăm học", desc: "Hoàn thành 5 bài nhỏ", unlocked: done >= 5 },
-    { id: "challenge", icon: "🏅", name: "Chinh phục phần", desc: "Hoàn thành thử thách đầu tiên", unlocked: state.challengeDone.length >= 1 },
-    { id: "streak3", icon: "🔥", name: "Bền bỉ", desc: "Học 3 ngày liên tiếp", unlocked: state.streak >= 3 },
-    { id: "xp100", icon: "⚡", name: "Tích lũy XP", desc: "Đạt 100 XP", unlocked: state.xp >= 100 },
-    { id: "q100", icon: "🧠", name: "Luyện tập sâu", desc: "Trả lời 100 câu", unlocked: state.attempted >= 100 },
-    { id: "all24", icon: "👑", name: "Nhà sử học", desc: `Hoàn thành cả ${lessons.length || 24} bài`, unlocked: lessons.length > 0 && done === lessons.length }
+    {
+      id: "lessons",
+      category: "study",
+      icon: "📚",
+      name: "Hành trình học",
+      value: state.completed.length,
+      tiers: [
+        { level: 1, label: "Đồng", target: 1, desc: "Hoàn thành 1 bài nhỏ" },
+        { level: 2, label: "Bạc", target: Math.min(10, totalLessons), desc: `Hoàn thành ${Math.min(10, totalLessons)} bài nhỏ` },
+        { level: 3, label: "Vàng", target: totalLessons, desc: `Hoàn thành trọn ${totalLessons} bài nhỏ` }
+      ]
+    },
+    {
+      id: "attempted",
+      category: "study",
+      icon: "🧠",
+      name: "Tri thức sâu",
+      value: state.attempted,
+      tiers: [
+        { level: 1, label: "Đồng", target: 50, desc: "Trả lời 50 lượt câu hỏi" },
+        { level: 2, label: "Bạc", target: 200, desc: "Trả lời 200 lượt câu hỏi" },
+        { level: 3, label: "Vàng", target: 500, desc: "Trả lời 500 lượt câu hỏi" }
+      ]
+    },
+    {
+      id: "correct",
+      category: "study",
+      icon: "🎯",
+      name: "Chuẩn xác",
+      value: state.correct,
+      tiers: [
+        { level: 1, label: "Đồng", target: 30, desc: "Trả lời đúng 30 câu" },
+        { level: 2, label: "Bạc", target: 150, desc: "Trả lời đúng 150 câu" },
+        { level: 3, label: "Vàng", target: 400, desc: "Trả lời đúng 400 câu" }
+      ]
+    },
+    {
+      id: "mistakes",
+      category: "study",
+      icon: "🔁",
+      name: "Sửa lỗi tới cùng",
+      value: state.mistakesCleared || 0,
+      tiers: [
+        { level: 1, label: "Đồng", target: 5, desc: "Ôn đúng lại 5 câu từng sai" },
+        { level: 2, label: "Bạc", target: 20, desc: "Ôn đúng lại 20 câu từng sai" },
+        { level: 3, label: "Vàng", target: 50, desc: "Ôn đúng lại 50 câu từng sai" }
+      ]
+    },
+    {
+      id: "streak",
+      category: "habit",
+      icon: "🔥",
+      name: "Kỷ luật thép",
+      value: state.streak,
+      tiers: [
+        { level: 1, label: "Đồng", target: 3, desc: "Học 3 ngày liên tiếp" },
+        { level: 2, label: "Bạc", target: 7, desc: "Học 7 ngày liên tiếp" },
+        { level: 3, label: "Vàng", target: 21, desc: "Học 21 ngày liên tiếp" }
+      ]
+    },
+    {
+      id: "xp",
+      category: "habit",
+      icon: "⚡",
+      name: "Tích lũy XP",
+      value: state.xp,
+      tiers: [
+        { level: 1, label: "Đồng", target: 150, desc: "Đạt 150 XP" },
+        { level: 2, label: "Bạc", target: 600, desc: "Đạt 600 XP" },
+        { level: 3, label: "Vàng", target: 1500, desc: "Đạt 1.500 XP" }
+      ]
+    },
+    {
+      id: "chests",
+      category: "habit",
+      icon: "🎁",
+      name: "Săn rương ngày",
+      value: state.chestsOpened || 0,
+      tiers: [
+        { level: 1, label: "Đồng", target: 1, desc: "Mở 1 rương thưởng ngày" },
+        { level: 2, label: "Bạc", target: 5, desc: "Mở 5 rương thưởng ngày" },
+        { level: 3, label: "Vàng", target: 15, desc: "Mở 15 rương thưởng ngày" }
+      ]
+    },
+    {
+      id: "challenges",
+      category: "exam",
+      icon: "🏅",
+      name: "Chinh phục phần",
+      value: state.challengeDone.length,
+      tiers: [
+        { level: 1, label: "Đồng", target: 1, desc: "Hoàn thành 1 thử thách phần" },
+        { level: 2, label: "Bạc", target: 5, desc: "Hoàn thành 5 thử thách phần" },
+        { level: 3, label: "Vàng", target: totalUnits, desc: `Hoàn thành trọn ${totalUnits} phần` }
+      ]
+    },
+    {
+      id: "perfect",
+      category: "exam",
+      icon: "👑",
+      name: "Điểm tuyệt đối",
+      value: state.perfectRuns || 0,
+      tiers: [
+        { level: 1, label: "Đồng", target: 1, desc: "Đạt 100% ở 1 lượt luyện tập" },
+        { level: 2, label: "Bạc", target: 5, desc: "Đạt 100% ở 5 lượt luyện tập" },
+        { level: 3, label: "Vàng", target: 15, desc: "Đạt 100% ở 15 lượt luyện tập" }
+      ]
+    },
+    {
+      id: "mock",
+      category: "exam",
+      icon: "📝",
+      name: "Chiến thần đề thi",
+      value: mockTierScore,
+      displayValue: mockAttempts ? `${mockAttempts} lượt · Cao nhất ${String(bestMock).replace(".", ",")}đ` : "Chưa nộp đề",
+      tiers: [
+        { level: 1, label: "Đồng", target: 1, desc: "Hoàn thành 1 đề thi thử" },
+        { level: 2, label: "Bạc", target: 2, desc: "Đạt từ 8,0đ ở 1 đề thi thử" },
+        { level: 3, label: "Vàng", target: 3, desc: "Đạt từ 9,0đ ở 1 đề thi thử" }
+      ]
+    }
   ];
 }
+
+function getBadgeCatalog() {
+  const flat = [];
+  getAchievementGroups().forEach(g => {
+    const unlockedMap = state.unlockedTiers?.[g.id] || {};
+    g.tiers.forEach(t => {
+      const unlocked = g.value >= t.target || Boolean(unlockedMap[t.level]);
+      flat.push({
+        id: `${g.id}-t${t.level}`,
+        groupId: g.id,
+        tier: t.level,
+        tierLabel: t.label,
+        icon: g.icon,
+        name: `${g.name} (${t.label})`,
+        desc: t.desc,
+        unlocked
+      });
+    });
+  });
+  return flat;
+}
+
+function enqueueRewardPopup(item) {
+  rewardPopupQueue.push(item);
+  if (!rewardPopupOpen && !$("#modalBackdrop")?.classList.contains("show")) {
+    flushRewardPopupQueue();
+  }
+}
+
+function flushRewardPopupQueue() {
+  if (!rewardPopupQueue.length) {
+    rewardPopupOpen = false;
+    return;
+  }
+  const next = rewardPopupQueue.shift();
+  rewardPopupOpen = true;
+  const emblemCls = next.variant === "level" ? `level ${next.rankClass || ""}` : next.variant === "bronze" ? "bronze" : next.variant === "silver" ? "silver" : "";
+  const kickerCls = next.variant === "level" ? "level" : "";
+  const body = `
+    <div class="reward-popup-wrap ${next.rankClass || ""}">
+      <div class="reward-emblem ${emblemCls}">${next.icon}</div>
+      <div class="reward-kicker ${kickerCls}">${esc(next.kicker)}</div>
+      <h4 class="reward-title">${esc(next.title)}</h4>
+      <p class="reward-desc">${esc(next.desc)}</p>
+      ${next.bonusText ? `<div class="reward-summary-line">${esc(next.bonusText)}</div>` : ""}
+    </div>`;
+  const hasMore = rewardPopupQueue.length > 0;
+  const targetNav = next.ctaTarget || "stats";
+  const isTargetView = $(targetNav === "challenges" ? "#view-challenges" : "#view-stats")?.classList.contains("active");
+  const ctaLabel = targetNav === "challenges" ? "Xem Thử thách" : "Xem Thành tích";
+  const actions = [
+    !hasMore && !isTargetView && next.showStatsBtn !== false ? `<button type="button" class="soft-btn" id="rewardGoStats" data-reward-nav="${targetNav}">${ctaLabel}</button>` : "",
+    `<button type="button" class="primary" id="closeModal">${hasMore ? "Tiếp theo →" : "Tuyệt vời"}</button>`
+  ].filter(Boolean).join("");
+  modal(next.modalTitle || "Chúc mừng!", body, actions);
+  if (next.sfx) AudioManager.playSfx(next.sfx);
+  if (next.burst && !prefersReducedEffects()) CelebrationFX.burst(next.burst);
+}
+
+function checkProgressionUnlocks(opts = {}) {
+  const silent = Boolean(opts.silent);
+  const nowDay = todayKey();
+  const newlyUnlocked = [];
+  if (!state.unlockedTiers || typeof state.unlockedTiers !== "object" || Array.isArray(state.unlockedTiers)) {
+    state.unlockedTiers = {};
+  }
+
+  // 1. Achievement tiers
+  getAchievementGroups().forEach(g => {
+    if (!state.unlockedTiers[g.id] || typeof state.unlockedTiers[g.id] !== "object") {
+      state.unlockedTiers[g.id] = {};
+    }
+    g.tiers.forEach(t => {
+      if (g.value >= t.target && !state.unlockedTiers[g.id][t.level]) {
+        state.unlockedTiers[g.id][t.level] = nowDay;
+        const record = { id: `${g.id}-t${t.level}`, groupId: g.id, tier: t.level, tierLabel: t.label, icon: g.icon, name: `${g.name} (${t.label})`, desc: t.desc };
+        newlyUnlocked.push(record);
+        if (!silent) {
+          const variant = t.level === 1 ? "bronze" : t.level === 2 ? "silver" : "gold";
+          enqueueRewardPopup({
+            modalTitle: "Mở khóa thành tựu mới",
+            icon: g.icon,
+            kicker: `MỐC ${t.level === 1 ? "I · ĐỒNG" : t.level === 2 ? "II · BẠC" : "III · VÀNG"}`,
+            title: g.name,
+            desc: t.desc,
+            variant,
+            sfx: "achievement",
+            burst: t.level === 3 ? "great" : "standard"
+          });
+        }
+      }
+    });
+  });
+
+  // 2. Level-up check (silently resync if curve became steeper)
+  const lv = getLevelInfo(state.xp);
+  if (state.lastLevelSeen === null || !Number.isFinite(Number(state.lastLevelSeen)) || lv.level < Number(state.lastLevelSeen)) {
+    state.lastLevelSeen = lv.level;
+  } else if (lv.level > state.lastLevelSeen) {
+    const oldLevel = state.lastLevelSeen;
+    state.lastLevelSeen = lv.level;
+    if (!silent) {
+      enqueueRewardPopup({
+        modalTitle: "Lên cấp mới!",
+        icon: lv.rank.icon,
+        kicker: `CẤP ${oldLevel} → CẤP ${lv.level}`,
+        title: lv.rank.title,
+        desc: `Bạn đã đạt Cấp ${lv.level} nhờ tích lũy ${state.xp} XP. Tiếp tục giữ vững nhịp học nhé!`,
+        variant: "level",
+        rankClass: lv.tierClass,
+        sfx: "achievement",
+        burst: "great"
+      });
+    }
+  }
+
+  return newlyUnlocked;
+}
+
+function claimDailyQuest(questId) {
+  const dq = ensureDailyQuests();
+  const item = dq.items.find(q => q.id === questId);
+  if (!item || item.claimed || item.progress < item.target) return;
+  item.claimed = true;
+  state.xp += item.rewardXp;
+  AudioManager.playSfx("completeActivity");
+  toast(`+${item.rewardXp} XP từ nhiệm vụ “${item.title}”!`);
+  checkProgressionUnlocks();
+  save();
+  updateTop();
+  renderDailyQuests();
+  if ($("#view-stats")?.classList.contains("active")) renderStats();
+}
+
+function rollDailyChestReward() {
+  const r = Math.random();
+  let xp = 40;
+  let rarity = "Thường";
+  if (r >= 0.92) { xp = 160; rarity = "Hiếm"; }
+  else if (r >= 0.70) { xp = 110; rarity = "Đặc biệt"; }
+  else if (r >= 0.35) { xp = 70; rarity = "Khá"; }
+  const candies = winterIsOpen() ? (xp >= 110 ? 25 : 12) : 0;
+  return { xp, rarity, candies };
+}
+
+function openDailyChest() {
+  if (dailyChestOpening) return;
+  const dq = ensureDailyQuests();
+  if (!dq.items.every(q => q.claimed) || dq.chestClaimed) return;
+  dailyChestOpening = true;
+
+  const btn = $("#openDailyChestBtn");
+  const iconEl = $("#dailyChestIcon");
+  if (btn) btn.disabled = true;
+
+  const finalize = () => {
+    const reward = rollDailyChestReward();
+    dq.chestClaimed = true;
+    dq.chestReward = reward;
+    state.xp += reward.xp;
+    state.chestsOpened = (state.chestsOpened || 0) + 1;
+    if (reward.candies > 0) {
+      winterData.candies = (winterData.candies || 0) + reward.candies;
+      saveWinter();
+    }
+    dailyChestOpening = false;
+    checkProgressionUnlocks();
+    save();
+    updateTop();
+    renderDailyQuests();
+    if ($("#view-stats")?.classList.contains("active")) renderStats();
+    const bonusParts = [`+${reward.xp} XP`];
+    if (reward.candies > 0) bonusParts.push(`+${reward.candies} Kẹo Noel`);
+    enqueueRewardPopup({
+      modalTitle: "Mở Rương Thưởng Ngày",
+      icon: reward.rarity === "Hiếm" ? "👑" : "🎁",
+      kicker: `PHẦN THƯỞNG ${reward.rarity.toUpperCase()}`,
+      title: `Rương ngày #${state.chestsOpened}`,
+      desc: "Chúc mừng bạn đã hoàn thành trọn vẹn 3/3 nhiệm vụ hôm nay. Hẹn gặp bạn ở rương ngày mai!",
+      bonusText: bonusParts.join(" · "),
+      variant: "gold",
+      ctaTarget: "challenges",
+      sfx: reward.candies > 0 ? "candy" : "itemUnlock",
+      burst: reward.rarity === "Hiếm" ? "perfect" : "great",
+      showStatsBtn: false
+    });
+    if (!rewardPopupOpen && !$("#modalBackdrop")?.classList.contains("show")) flushRewardPopupQueue();
+  };
+
+  if (iconEl && !prefersReducedEffects()) {
+    iconEl.classList.add("shaking");
+    setTimeout(finalize, 520);
+  } else {
+    finalize();
+  }
+}
+
+// Khởi tạo im lặng cho người dùng cũ để không bị dội popup của các mốc đã đạt từ trước
+ensureDailyQuests();
+checkProgressionUnlocks({ silent: true });
 
 function animateNumber(el, target, prefix = "", suffix = "", duration = 700) {
   if (!el) return;
@@ -3770,15 +5606,14 @@ function finishQuiz() {
   let bonus = 0;
   let unitChallengeUnlockedNow = false;
 
-  const beforeUnlockedIds = new Set(getBadgeCatalog().filter(b => b.unlocked).map(b => b.id));
-
+  const questHints = [];
   if (s.mode === "lesson" && s.lessonId && passed) {
     const lessonObj = lessons.find(l => l.id === s.lessonId);
     const wasUnitDone = lessonObj ? unitDone(lessonObj.unit) : false;
     if (!state.completed.includes(s.lessonId)) {
       state.completed.push(s.lessonId);
       bonus = 20;
-      state.xp += bonus;
+      questHints.push(...addStudyXp(bonus));
     }
     if (lessonObj && !wasUnitDone && unitDone(lessonObj.unit)) {
       unitChallengeUnlockedNow = true;
@@ -3788,18 +5623,30 @@ function finishQuiz() {
     if (!state.challengeDone.includes(s.unitId)) {
       state.challengeDone.push(s.unitId);
       bonus = 30;
-      state.xp += bonus;
+      questHints.push(...addStudyXp(bonus));
     }
   }
-  if (s.mode === "daily" && passed) { bonus = 25; state.xp += bonus; }
-  if (s.mode === "mistakes" && score === total) { bonus = 10; state.xp += bonus; }
+  if (s.mode === "daily" && passed) { bonus = 25; questHints.push(...addStudyXp(bonus)); }
+  if (s.mode === "mistakes" && score === total) { bonus = 10; questHints.push(...addStudyXp(bonus)); }
+  if (passed && (s.mode === "lesson" || s.mode === "daily" || s.mode === "review")) {
+    questHints.push(...recordQuestEvent("lessonDone", 1));
+  }
+  if (passed && pct >= 80) {
+    questHints.push(...recordQuestEvent("highScore", 1));
+  }
+  if (s.mode === "challenge" && passed) {
+    questHints.push(...recordQuestEvent("challengeOrMock", 1));
+  }
+  if (pct === 100) {
+    state.perfectRuns = (state.perfectRuns || 0) + 1;
+  }
 
+  const newlyUnlocked = checkProgressionUnlocks();
   save();
   updateTop();
-
-  const newlyUnlocked = getBadgeCatalog()
-    .filter(b => b.unlocked && !beforeUnlockedIds.has(b.id))
-    .map(b => ({ id: b.id, icon: b.icon, name: b.name }));
+  if (questHints.length) {
+    toast(`Xong nhiệm vụ ngày: ${questHints[0]}! Vào Thử thách để nhận thưởng.`);
+  }
 
   const tier = pct === 100 ? "perfect" : pct >= 80 ? "great" : passed ? "standard" : "support";
   const tierMeta = {
@@ -3891,7 +5738,7 @@ function finishQuiz() {
   showView("result", { celebrating: true });
   CelebrationFX.burst(tier);
   AudioManager.playVictory(tier);
-  if (newlyUnlocked.length || unitChallengeUnlockedNow) {
+  if (unitChallengeUnlockedNow && !newlyUnlocked.length) {
     AudioManager.scheduleDelayedSfx("achievement", 480);
   }
 }
@@ -3931,6 +5778,7 @@ function clearMockExamTimer() {
 }
 
 function renderChallenges() {
+  renderDailyQuests();
   const root = $("#challengeFolderRoot");
   if (!root) return;
 
@@ -4282,9 +6130,16 @@ function submitMockExam(autoSubmitted = false) {
     attempts: (prev?.attempts || 0) + 1
   };
   const xpBonus = Math.max(10, Math.round(totalPoints * 4));
-  state.xp += xpBonus;
+  const questHints = [
+    ...addStudyXp(xpBonus),
+    ...recordQuestEvent("challengeOrMock", 1)
+  ];
+  checkProgressionUnlocks();
   save();
   updateTop();
+  if (questHints.length) {
+    toast(`Xong nhiệm vụ ngày: ${questHints[0]}! Vào Thử thách để nhận thưởng.`);
+  }
 
   lastMockExamReport = {
     exam: st.exam,
@@ -4501,6 +6356,20 @@ function openAudioModal() {
 }
 
 function openProfile() {
+  const lv = getLevelInfo(state.xp);
+  const rankCard = `
+    <div class="profile-rank-card ${lv.tierClass}">
+      <div class="profile-rank-emblem" aria-hidden="true">${lv.rank.icon}</div>
+      <div class="profile-rank-body">
+        <div class="profile-rank-top">
+          <span class="profile-rank-name">${esc(lv.rank.title)}</span>
+          <span class="profile-rank-lvl">Cấp ${lv.level}</span>
+        </div>
+        <div class="profile-rank-meta">${lv.currentXp}/${lv.neededXp} XP · Còn ${lv.remainingXp} XP lên cấp ${lv.level + 1}</div>
+        <div class="profile-rank-bar"><span style="width:${lv.pct}%"></span></div>
+      </div>
+    </div>`;
+
   const avatars = [...new Set(["🍀", "🐱", "🐰", "🐻", "👩‍🎓", "🧑‍🎓", ...(winterData?.ownedAvatars || [])])];
   const choices = avatars.map(a => `
     <button type="button" class="avatar-option ${a === (state.avatar || "🧑‍🎓") ? "selected" : ""}" data-avatar="${a}" aria-label="Chọn avatar ${a}">${a}</button>`).join("");
@@ -4522,7 +6391,8 @@ function openProfile() {
 
   modal(
     "Thông tin cá nhân",
-    `<p>Chọn avatar bạn đã sở hữu để thay đổi biểu tượng đại diện.</p>
+    `${rankCard}
+     <p>Chọn avatar bạn đã sở hữu để thay đổi biểu tượng đại diện.</p>
      <div class="avatar-picker">${choices}</div>
      <div class="divider"></div>
      <h4 style="margin:0 0 7px;font-size:14px">🎨 Giao diện của bạn</h4>
@@ -4572,8 +6442,105 @@ function startMistakeQuiz() {
   if (qs.length) launchQuiz(qs, { mode: "mistakes", title: "Ôn lại lỗi sai" });
 }
 
+function renderDailyQuests() {
+  const dq = ensureDailyQuests();
+  updateNavClaimBadge();
+
+  const noteEl = $("#dailyQuestResetNote");
+  if (noteEl) noteEl.textContent = `${getTimeUntilMidnightText()} · Đã học hôm nay: ${formatStudySeconds(dq.studySeconds || 0)}`;
+
+  const completedCount = dq.items.filter(q => q.progress >= q.target).length;
+  const claimedCount = dq.items.filter(q => q.claimed).length;
+  const qSum = $("#dailyQuestSummary");
+  if (qSum) qSum.textContent = `${completedCount}/3 hoàn thành`;
+
+  const qList = $("#dailyQuestList");
+  if (qList) {
+    qList.innerHTML = dq.items.map(q => {
+      const done = q.progress >= q.target;
+      const pct = q.kind === "studyMinutes"
+        ? Math.min(100, Math.round(((dq.studySeconds || 0) / (q.target * 60)) * 100))
+        : Math.min(100, Math.round((q.progress / q.target) * 100));
+      const progressText = q.kind === "studyMinutes"
+        ? `${formatStudySeconds(Math.min(dq.studySeconds || 0, q.target * 60))}/${q.target}:00`
+        : `${q.progress}/${q.target}`;
+      const rightEl = q.claimed
+        ? `<span class="quest-status-done">✓ Đã nhận</span>`
+        : done
+          ? `<button type="button" class="primary quest-action" data-claim-quest="${q.id}">Nhận +${q.rewardXp} XP</button>`
+          : `<span class="quest-status-pending">${progressText}</span>`;
+      return `
+        <div class="quest-row ${done ? "done" : ""} ${q.claimed ? "claimed" : ""}">
+          <div class="quest-ico" aria-hidden="true">${q.icon}</div>
+          <div class="quest-body">
+            <div class="quest-title-line">
+              <span class="quest-title">${esc(q.title)}</span>
+              <span class="quest-tier-text">${esc(q.tier)} · +${q.rewardXp} XP</span>
+            </div>
+            <div class="quest-bar"><span style="width:${pct}%"></span></div>
+          </div>
+          ${rightEl}
+        </div>`;
+    }).join("");
+  }
+
+  const chestCard = $("#dailyChestCard");
+  if (chestCard) {
+    const chestReady = claimedCount === 3 && !dq.chestClaimed;
+    chestCard.className = `chest-card ${chestReady ? "ready" : ""}`;
+    if (dq.chestClaimed) {
+      const rw = dq.chestReward;
+      chestCard.innerHTML = `
+        <div class="chest-icon" id="dailyChestIcon" aria-hidden="true">🎉</div>
+        <h3 class="chest-title">Đã mở rương hôm nay</h3>
+        <p class="chest-desc">${rw ? `Bạn đã nhận +${rw.xp} XP${rw.candies ? ` và +${rw.candies} Kẹo Noel` : ""} (${rw.rarity}).` : "Bạn đã nhận đủ phần thưởng ngày hôm nay."}</p>
+        <div class="chest-progress">Tổng đã mở: ${state.chestsOpened || 0} rương</div>`;
+    } else if (chestReady) {
+      chestCard.innerHTML = `
+        <div class="chest-icon" id="dailyChestIcon" aria-hidden="true">🎁</div>
+        <h3 class="chest-title">Rương thưởng sẵn sàng!</h3>
+        <p class="chest-desc">Nhận thưởng ngẫu nhiên 40–160 XP${winterIsOpen() ? " kèm Kẹo Noel" : ""}.</p>
+        <div class="chest-progress">3/3 nhiệm vụ đã nhận</div>
+        <button type="button" class="primary chest-btn" id="openDailyChestBtn">Mở rương ngày</button>`;
+    } else {
+      chestCard.innerHTML = `
+        <div class="chest-icon" id="dailyChestIcon" aria-hidden="true">🧰</div>
+        <h3 class="chest-title">Rương thưởng ngày</h3>
+        <p class="chest-desc">Hoàn thành và nhận thưởng cả 3 nhiệm vụ hôm nay để mở rương.</p>
+        <div class="chest-progress">Tiến độ: ${claimedCount}/3 đã nhận</div>
+        <button type="button" class="soft-btn chest-btn" disabled>🔒 Còn ${3 - claimedCount} nhiệm vụ</button>`;
+    }
+  }
+}
+
 function renderStats() {
+  ensureDailyQuests();
   updateTop();
+
+  // 1. Level & Historian Rank card (distinct rank color theme)
+  const lv = getLevelInfo(state.xp);
+  const lvRoot = $("#levelCardRoot");
+  if (lvRoot) {
+    const rankRoad = HISTORIAN_RANKS.map(r => {
+      const isCur = r.title === lv.rank.title;
+      return `<span class="rank-step rank-tier-${r.tier} ${isCur ? "current" : ""}"><span class="rank-step-dot" aria-hidden="true"></span>${esc(r.title)}</span>`;
+    }).join("");
+    lvRoot.innerHTML = `
+      <div class="level-card ${lv.tierClass}">
+        <div class="level-emblem" aria-hidden="true">${lv.rank.icon}</div>
+        <div>
+          <div class="level-head-row">
+            <span class="level-kicker">Cấp ${lv.level}${lv.nextRank ? ` · Còn ${lv.remainingXp} XP lên cấp ${lv.level + 1}` : " · Bậc cao nhất"}</span>
+            <span class="level-xp-text">${lv.currentXp}/${lv.neededXp} XP</span>
+          </div>
+          <h2 class="level-rank-title">${esc(lv.rank.title)}</h2>
+          <div class="level-bar"><span style="width:${lv.pct}%"></span></div>
+          <div class="level-roadmap">${rankRoad}</div>
+        </div>
+      </div>`;
+  }
+
+  // 3. Stats grid & book progress
   const done = state.completed.length;
   const acc = state.attempted ? Math.round(state.correct / state.attempted * 100) : 0;
   $("#statsGrid").innerHTML = [
@@ -4590,8 +6557,80 @@ function renderStats() {
     return `<div class="progress-row"><span>Bài ${b}</span><b>${n}/${ls.length} · ${p}%</b><div class="bar"><span style="width:${p}%"></span></div></div>`;
   }).join("");
 
-  const badges = getBadgeCatalog();
-  $("#badgeList").innerHTML = badges.map(b => `<div class="achievement" style="opacity:${b.unlocked ? 1 : .38}"><div class="medal">${b.icon}</div><b>${b.name}</b><small>${b.desc}</small></div>`).join("");
+  // 4. Multi-tier achievement wall
+  const groups = getAchievementGroups();
+  let totalMilestones = 0;
+  let openedMilestones = 0;
+  groups.forEach(g => {
+    const uMap = state.unlockedTiers?.[g.id] || {};
+    g.tiers.forEach(t => {
+      totalMilestones++;
+      if (g.value >= t.target || uMap[t.level]) openedMilestones++;
+    });
+  });
+  const achSum = $("#achSummary");
+  if (achSum) achSum.textContent = `${openedMilestones}/${totalMilestones} mốc đã mở`;
+
+  const filterDefs = [
+    { id: "all", label: "Tất cả" },
+    { id: "study", label: "Học tập" },
+    { id: "habit", label: "Kỷ luật" },
+    { id: "exam", label: "Đề thi" },
+    { id: "unlocked", label: "Đã mở" }
+  ];
+  const achFiltersEl = $("#achFilters");
+  if (achFiltersEl) {
+    achFiltersEl.innerHTML = filterDefs.map(f =>
+      `<button type="button" class="ach-filter-btn ${achFilter === f.id ? "active" : ""}" data-ach-filter="${f.id}" role="tab" aria-selected="${achFilter === f.id}">${f.label}</button>`
+    ).join("");
+  }
+
+  const visibleGroups = groups.filter(g => {
+    if (achFilter === "all") return true;
+    if (achFilter === "unlocked") {
+      const uMap = state.unlockedTiers?.[g.id] || {};
+      return g.tiers.some(t => g.value >= t.target || uMap[t.level]);
+    }
+    return g.category === achFilter;
+  });
+
+  $("#badgeList").innerHTML = visibleGroups.length
+    ? visibleGroups.map(g => {
+        const uMap = state.unlockedTiers?.[g.id] || {};
+        let curTier = 0;
+        let lastDate = "";
+        g.tiers.forEach(t => {
+          if (g.value >= t.target || uMap[t.level]) {
+            curTier = t.level;
+            if (uMap[t.level]) lastDate = uMap[t.level];
+          }
+        });
+        const nextTier = g.tiers.find(t => t.level === curTier + 1) || g.tiers[g.tiers.length - 1];
+        const pct = curTier === 3 ? 100 : Math.min(100, Math.round((g.value / nextTier.target) * 100));
+        const tierText = curTier === 0 ? "Chưa mở" : curTier === 1 ? "I · Đồng" : curTier === 2 ? "II · Bạc" : "III · Vàng";
+        const footRight = g.displayValue
+          ? esc(g.displayValue)
+          : curTier === 3
+            ? "Hoàn thành tối đa"
+            : `${Math.min(g.value, nextTier.target)}/${nextTier.target}`;
+        return `
+          <div class="ach-card ${curTier > 0 ? `tier-${curTier}` : "locked"}">
+            <div class="ach-medal" aria-hidden="true">${g.icon}</div>
+            <div class="ach-info">
+              <div class="ach-title-line">
+                <span class="ach-name">${esc(g.name)}</span>
+                <span class="ach-tier-label">${tierText}</span>
+              </div>
+              <p class="ach-desc">${esc(curTier === 3 ? g.tiers[2].desc : nextTier.desc)}</p>
+              <div class="ach-bar"><span style="width:${pct}%"></span></div>
+              <div class="ach-foot">
+                <span>${lastDate ? `Đạt ngày ${esc(lastDate)}` : "Chưa đạt mốc"}</span>
+                <span>${footRight}</span>
+              </div>
+            </div>
+          </div>`;
+      }).join("")
+    : `<div class="empty-state" style="grid-column:1/-1;padding:24px"><div class="big">🏅</div><b>Chưa có thành tựu nào ở mục này</b><p>Hãy hoàn thành thêm bài học hoặc nhiệm vụ ngày để mở mốc đầu tiên nhé.</p></div>`;
 
   const statsAudio = $("#statsAudioControls");
   if (statsAudio) {
@@ -4697,6 +6736,12 @@ function closeModal(opts = {}) {
   const wasOpen = b.classList.contains("show");
   b.classList.remove("show");
   if (wasOpen && !opts.silent) AudioManager.playSfx("modalClose");
+  if (rewardPopupOpen && !opts.skipQueue) {
+    rewardPopupOpen = false;
+    if (rewardPopupQueue.length) {
+      setTimeout(() => flushRewardPopupQueue(), 120);
+    }
+  }
 }
 
 function exportProgress() {
@@ -4725,16 +6770,7 @@ function importProgress(file) {
       const importedState = isFullBackup ? data.state : data;
       if (!isValidProgress(importedState)) throw new Error("invalid-progress");
 
-      const nextState = { ...defaultState(), ...importedState };
-      ["completed", "studied", "challengeDone", "mistakes"].forEach(key => {
-        if (!Array.isArray(nextState[key])) nextState[key] = [];
-      });
-      if (!nextState.lessonScores || typeof nextState.lessonScores !== "object" || Array.isArray(nextState.lessonScores)) {
-        nextState.lessonScores = {};
-      }
-      if (!nextState.mockExamResults || typeof nextState.mockExamResults !== "object" || Array.isArray(nextState.mockExamResults)) {
-        nextState.mockExamResults = {};
-      }
+      const nextState = normalizeProgressState(importedState);
 
       let nextWinter = winterData;
       if (isFullBackup) {
@@ -4750,6 +6786,8 @@ function importProgress(file) {
       }
 
       state = nextState;
+      ensureDailyQuests();
+      checkProgressionUnlocks({ silent: true });
       winterData = nextWinter;
       save();
       saveWinter();
@@ -5323,7 +7361,21 @@ function getRetryTargetFromResult() {
 window.addEventListener("pointerdown", () => AudioManager.unlock(), { passive: true, capture: true });
 window.addEventListener("touchstart", () => AudioManager.unlock(), { passive: true, capture: true });
 window.addEventListener("keydown", () => AudioManager.unlock(), { passive: true, capture: true });
-document.addEventListener("visibilitychange", () => AudioManager.handleVisibilityChange());
+document.addEventListener("visibilitychange", () => {
+  AudioManager.handleVisibilityChange();
+  if (!document.hidden) {
+    markStudyActivity();
+    const beforeDay = state.dailyQuests?.dayKey;
+    ensureDailyQuests();
+    updateNavClaimBadge();
+    if (beforeDay !== state.dailyQuests?.dayKey || $("#view-challenges")?.classList.contains("active")) {
+      renderDailyQuests();
+    }
+  }
+});
+["pointerdown", "keydown", "scroll"].forEach(ev => {
+  window.addEventListener(ev, markStudyActivity, { passive: true });
+});
 
 window.addEventListener("pagehide", () => {
   CelebrationFX.stop();
@@ -5509,6 +7561,13 @@ document.addEventListener("click", e => {
   if (e.target.closest("#flashCard")) {
     AudioManager.playSfx("flashcard");
     flashFlipped = !flashFlipped;
+    if (flashFlipped) {
+      state.flashFlippedCount = (state.flashFlippedCount || 0) + 1;
+      const qHits = recordQuestEvent("flash", 1);
+      save();
+      updateNavClaimBadge();
+      if (qHits.length) toast(`Xong nhiệm vụ ngày: ${qHits[0]}! Vào Thử thách để nhận thưởng.`);
+    }
     updateFlash();
     return;
   }
@@ -5724,14 +7783,86 @@ document.addEventListener("click", e => {
   }
   if (e.target.closest("#confirmReset")) {
     state = defaultState();
+    state.lastLevelSeen = 1;
+    rewardPopupQueue = [];
+    rewardPopupOpen = false;
+    achFilter = "all";
+    ensureDailyQuests();
     lastCompletedResult = null;
     lastResultBannerDismissed = false;
     saveLastResult();
     save();
-    closeModal();
+    closeModal({ skipQueue: true });
+    updateTop();
     renderStats();
     renderHome();
     toast("Đã đặt lại tiến độ.");
+    return;
+  }
+
+  const claimQuestBtn = e.target.closest("[data-claim-quest]");
+  if (claimQuestBtn) {
+    claimDailyQuest(claimQuestBtn.dataset.claimQuest);
+    return;
+  }
+  if (e.target.closest("#openDailyChestBtn")) {
+    openDailyChest();
+    return;
+  }
+  const achFilterBtn = e.target.closest("[data-ach-filter]");
+  if (achFilterBtn) {
+    achFilter = achFilterBtn.dataset.achFilter || "all";
+    AudioManager.playSfx("select");
+    renderStats();
+    return;
+  }
+  const rewardGoBtn = e.target.closest("#rewardGoStats");
+  if (rewardGoBtn) {
+    const targetNav = rewardGoBtn.dataset.rewardNav || "stats";
+    rewardPopupQueue = [];
+    rewardPopupOpen = false;
+    closeModal({ skipQueue: true });
+    nav(targetNav);
+    return;
+  }
+
+  const noticeToggle = e.target.closest("#updateNoticeToggle");
+  if (noticeToggle) {
+    const banner = $("#updateNoticeBanner");
+    if (banner) {
+      const collapsed = banner.classList.toggle("collapsed");
+      noticeToggle.textContent = collapsed ? "Xem chi tiết" : "Thu gọn";
+      noticeToggle.setAttribute("aria-expanded", String(!collapsed));
+    }
+    return;
+  }
+
+  const toggleBookBtn = e.target.closest("[data-toggle-book]");
+  if (toggleBookBtn) {
+    const bk = toggleBookBtn.dataset.toggleBook;
+    const acc = toggleBookBtn.closest(".book-accordion");
+    if (bk && acc) {
+      AudioManager.playSfx("select");
+      const nowOpen = !openBookGroups.has(bk);
+      if (nowOpen) openBookGroups.add(bk);
+      else openBookGroups.delete(bk);
+      acc.classList.toggle("open", nowOpen);
+      toggleBookBtn.setAttribute("aria-expanded", String(nowOpen));
+      const allBtn = $("#toggleAllBooksBtn");
+      if (allBtn) {
+        const bookNums = [...new Set(units.map(u => String(u.book)))];
+        allBtn.textContent = bookNums.every(b => openBookGroups.has(b)) ? "Thu gọn tất cả" : "Mở tất cả";
+      }
+    }
+    return;
+  }
+  if (e.target.closest("#toggleAllBooksBtn")) {
+    AudioManager.playSfx("select");
+    const bookNums = [...new Set(units.map(u => String(u.book)))];
+    const shouldOpenAll = !bookNums.every(b => openBookGroups.has(b));
+    if (shouldOpenAll) bookNums.forEach(b => openBookGroups.add(b));
+    else openBookGroups.clear();
+    renderHome();
     return;
   }
 
@@ -5793,6 +7924,13 @@ document.addEventListener("keydown", e => {
     e.preventDefault();
     AudioManager.playSfx("flashcard");
     flashFlipped = !flashFlipped;
+    if (flashFlipped) {
+      state.flashFlippedCount = (state.flashFlippedCount || 0) + 1;
+      const qHits = recordQuestEvent("flash", 1);
+      save();
+      updateNavClaimBadge();
+      if (qHits.length) toast(`Xong nhiệm vụ ngày: ${qHits[0]}! Vào Thử thách để nhận thưởng.`);
+    }
     updateFlash();
   }
 });
@@ -5823,6 +7961,7 @@ AudioManager.syncBgmForView("home");
 winterUpdateTimers();
 saveAutomaticBackup();
 setInterval(winterUpdateTimers, 15000);
+setInterval(tickDailyStudyTracker, 1000);
 </script>
 </body>
 </html>
