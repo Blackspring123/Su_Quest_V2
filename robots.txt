@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://blackspring123.github.io/Su_Quest_V2/sitemap.xml
