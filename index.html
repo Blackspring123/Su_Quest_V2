@@ -4522,30 +4522,31 @@ function renderHome() {
       const uDone = ls.filter(l => state.completed.includes(l.id)).length;
       const chUnlock = unitDone(u.id);
       const chDone = unitChallengeDone(u.id);
-      const lessonRows = ls.map((l, li) => {
+      const lessonNodes = ls.map((l, li) => {
         const unlocked = isUnlocked(l);
         const completed = state.completed.includes(l.id);
+        const status = completed ? "<em>✓ Hoàn thành</em>" : "Có thể học tự do";
         const qCount = l.practiceOnly ? l.qs.length : Math.min(6, l.qs.length);
         return `
-          <button type="button" class="lesson-row-btn ${completed ? "done" : ""} ${unlocked ? "" : "locked"}" data-lesson="${l.id}" aria-label="${esc(l.title)}">
-            <span class="lesson-row-ico" style="background:linear-gradient(145deg,${u.color},${u.color}cc)">${completed ? "✓" : l.icon}</span>
-            <span class="lesson-row-copy">
-              <div class="lesson-row-title">${esc(l.title)}</div>
-              <div class="lesson-row-sub">Bài nhỏ ${li + 1} · ${qCount} câu/lượt</div>
-            </span>
-            <span class="lesson-row-status">${completed ? "✓ Xong" : "Học →"}</span>
-          </button>`;
+          <div class="node-wrap">
+            <button type="button" class="node-card ${completed ? "done" : ""} ${unlocked ? "" : "locked"}" data-lesson="${l.id}" aria-label="${esc(l.title)}">
+              <span class="node-circle" style="background:linear-gradient(145deg,${u.color},${u.color}cc)">${completed ? "✓" : l.icon}</span>
+              <span class="node-title">${esc(l.title)}</span>
+              <span class="node-sub">Bài nhỏ ${li + 1} · ${qCount} câu/lượt</span>
+            </button>
+            <span class="node-status">${status}</span>
+          </div>`;
       }).join("");
 
-      const challengeRow = `
-        <button type="button" class="lesson-row-btn challenge ${chDone ? "done" : ""} ${chUnlock ? "" : "locked"}" data-challenge="${u.id}" ${chUnlock ? "" : "aria-disabled=\"true\""}>
-          <span class="lesson-row-ico">${chDone ? "✓" : "🏆"}</span>
-          <span class="lesson-row-copy">
-            <div class="lesson-row-title">Thử thách cuối phần</div>
-            <div class="lesson-row-sub">8 câu tổng hợp · ${chUnlock ? "Đã mở khóa" : `Học xong ${ls.length} bài nhỏ để mở`}</div>
-          </span>
-          <span class="lesson-row-status">${chDone ? "✓ Đạt" : chUnlock ? "Thử sức →" : "🔒 Khóa"}</span>
-        </button>`;
+      const challengeNode = `
+        <div class="node-wrap">
+          <button type="button" class="node-card challenge ${chDone ? "done" : ""} ${chUnlock ? "" : "locked"}" data-challenge="${u.id}" ${chUnlock ? "" : "aria-disabled=\"true\""}>
+            <span class="node-circle">${chDone ? "✓" : "🏆"}</span>
+            <span class="node-title">Thử thách cuối phần</span>
+            <span class="node-sub">8 câu tổng hợp</span>
+          </button>
+          <span class="node-status">${chDone ? "<em>Đã chinh phục</em>" : chUnlock ? "Sẵn sàng thử sức" : `🔒 Học xong ${ls.length} bài để mở`}</span>
+        </div>`;
 
       return `
         <div class="book-unit-block">
@@ -4553,9 +4554,9 @@ function renderHome() {
             <span class="book-unit-title"><span>${u.icon}</span><span>${esc(u.title)}</span></span>
             <span class="book-unit-stat">${uDone}/${ls.length} bài</span>
           </div>
-          <div class="lesson-row-list">
-            ${lessonRows}
-            ${challengeRow}
+          <div class="path-grid" id="path-${u.id}">
+            ${lessonNodes}
+            ${challengeNode}
           </div>
         </div>`;
     }).join("");
@@ -4940,29 +4941,29 @@ const HISTORIAN_RANKS = [
   { tier: 6, min: 6, max: Infinity, title: "Đại sử gia", icon: "👑", colorName: "Đỏ son vàng" }
 ];
 
-const LEVEL_XP_STEPS = [200, 500, 1000, 2500, 5000, 10000];
+const LEVEL_XP_THRESHOLDS = [200, 500, 1000, 2500, 5000, 10000];
 
-function xpRequiredForLevelStep(level) {
+function totalXpForNextLevel(level) {
   const idx = Math.max(0, Math.floor(Number(level) || 1) - 1);
-  return idx < LEVEL_XP_STEPS.length ? LEVEL_XP_STEPS[idx] : 10000;
+  if (idx < LEVEL_XP_THRESHOLDS.length) return LEVEL_XP_THRESHOLDS[idx];
+  return 10000 + (idx - LEVEL_XP_THRESHOLDS.length + 1) * 5000;
 }
 
 function getLevelInfo(totalXp = state.xp) {
-  let xpLeft = Math.max(0, Math.floor(Number(totalXp) || 0));
+  const xp = Math.max(0, Math.floor(Number(totalXp) || 0));
   let level = 1;
-  while (xpLeft >= xpRequiredForLevelStep(level)) {
-    xpLeft -= xpRequiredForLevelStep(level);
+  while (xp >= totalXpForNextLevel(level)) {
     level++;
   }
-  const neededXp = xpRequiredForLevelStep(level);
+  const neededXp = totalXpForNextLevel(level);
   const rank = HISTORIAN_RANKS.find(r => level >= r.min && level <= r.max) || HISTORIAN_RANKS[HISTORIAN_RANKS.length - 1];
   const nextRank = HISTORIAN_RANKS.find(r => r.min > level) || null;
   return {
     level,
-    currentXp: xpLeft,
+    currentXp: xp,
     neededXp,
-    remainingXp: neededXp - xpLeft,
-    pct: Math.min(100, Math.round((xpLeft / neededXp) * 100)),
+    remainingXp: neededXp - xp,
+    pct: Math.min(100, Math.round((xp / neededXp) * 100)),
     rank,
     nextRank,
     tierClass: `rank-tier-${rank.tier}`
