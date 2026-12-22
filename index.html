@@ -845,9 +845,45 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .empty-state .big { font-size: 40px; }
 .footer-note { font-size: 11px; color: #9aa5b6; text-align: center; margin: 28px 0 6px; }
 .mobile-nav { display: none; }
-.modal-backdrop { position: fixed; inset: 0; background: rgba(29,43,69,.48); z-index: 100; display: none; align-items: center; justify-content: center; padding: 15px; }
+body.modal-open { overflow: hidden; }
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(29,43,69,.48);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: max(15px, env(safe-area-inset-top, 0px)) 15px max(15px, var(--safe-bottom));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
 .modal-backdrop.show { display: flex; }
-.modal { background: #fff; border-radius: 22px; padding: 22px; max-width: 440px; width: 100%; box-shadow: 0 25px 70px rgba(15,28,55,.25); }
+.modal {
+  background: #fff;
+  border-radius: 22px;
+  padding: 22px;
+  max-width: 440px;
+  width: 100%;
+  box-shadow: 0 25px 70px rgba(15,28,55,.25);
+  max-height: calc(100vh - 30px);
+  max-height: calc(100dvh - 30px - env(safe-area-inset-top, 0px) - var(--safe-bottom));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  margin: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120,138,168,.45) transparent;
+}
+.modal::-webkit-scrollbar { width: 6px; }
+.modal::-webkit-scrollbar-track { background: transparent; }
+.modal::-webkit-scrollbar-thumb { background: rgba(120,138,168,.4); border-radius: 99px; }
+.modal::-webkit-scrollbar-thumb:hover { background: rgba(96,116,150,.65); }
+@media (max-width: 520px) {
+  .modal-backdrop { padding: max(12px, env(safe-area-inset-top, 0px)) 12px max(12px, var(--safe-bottom)); }
+  .modal { padding: 18px 16px; border-radius: 20px; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - var(--safe-bottom)); }
+}
 .modal h3 { margin: 0 0 8px; }
 .modal p { color: var(--muted); font-size: 13px; }
 .toast {
@@ -1271,6 +1307,9 @@ body.winter-theme-active .winter-preview-bar { background: rgba(4,21,46,.97); bo
 body.winter-theme-active .winter-preview-bar button { background: #164b75; color: #effaff; border-color: rgba(155,215,248,.35); }
 body.winter-theme-active .winter-preview-bar button:last-child { background: #d5efff; color: #103c61; }
 body.winter-theme-active .modal p { color: #b0cbe0; }
+body.winter-theme-active .modal { scrollbar-color: rgba(130,203,244,.42) transparent; }
+body.winter-theme-active .modal::-webkit-scrollbar-thumb { background: rgba(130,203,244,.38); }
+body.winter-theme-active .modal::-webkit-scrollbar-thumb:hover { background: rgba(130,203,244,.62); }
 body.winter-theme-active .toast { background: #fff; color: #173a58; border: 1px solid #c7dfef; box-shadow: 0 10px 28px rgba(0,20,45,.22); }
 
 /* ==========================================================================
@@ -2697,27 +2736,76 @@ body.winter-theme-active .reward-desc { color: #b7d2ef; }
 body.winter-theme-active .reward-summary-line { color: #6ee7b7; }
 body.winter-theme-active .reward-kicker.level { color: var(--rank-soft-text, #9bc8ff); }
 
-/* Slim update notice banner (v3.3.0) */
+/* Slim expandable update notice (v3.3.1) */
 .update-notice {
   margin-bottom: 14px;
-  padding: 9px 13px;
   border-radius: 14px;
   background: linear-gradient(135deg, #f3f7ff 0%, #ebf2ff 100%);
   border: 1px solid #d5e2fb;
   color: var(--ink);
+  overflow: hidden;
 }
-.update-notice-head {
+.update-notice-trigger {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 10px 13px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  color: #2c52b3;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+.update-notice-trigger:hover {
+  background: rgba(59, 130, 246, 0.08);
 }
 .update-notice-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.update-notice-count {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: #dbe7ff;
+  color: #1e40af;
+}
+.update-notice-chevron {
+  font-size: 12px;
+  transition: transform .18s ease;
+  color: #355ec9;
+}
+.update-notice:not(.collapsed) .update-notice-chevron {
+  transform: rotate(180deg);
+}
+.update-notice-body {
+  padding: 0 13px 12px;
+  display: grid;
+  gap: 9px;
+  font-size: 12px;
+  line-height: 1.48;
+  color: #334155;
+  border-top: 1px solid rgba(59, 130, 246, 0.14);
+}
+.update-notice-item {
+  padding-top: 9px;
+}
+.update-notice-item + .update-notice-item {
+  border-top: 1px dashed rgba(100, 116, 139, 0.28);
+}
+.update-notice-item-head {
   display: flex;
   align-items: center;
   gap: 7px;
   flex-wrap: wrap;
-  font-size: 12px;
+  margin-bottom: 4px;
+  font-size: 11.5px;
   font-weight: 800;
   color: #2c52b3;
   font-variant-numeric: tabular-nums;
@@ -2730,31 +2818,11 @@ body.winter-theme-active .reward-kicker.level { color: var(--rank-soft-text, #9b
   background: #dbe7ff;
   color: #1e40af;
 }
-.update-notice-toggle {
-  flex: 0 0 auto;
-  border: 0;
-  background: transparent;
-  color: #355ec9;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-  padding: 3px 6px;
-  border-radius: 8px;
-}
-.update-notice-toggle:hover {
-  background: rgba(59, 130, 246, 0.1);
-}
-.update-notice-body {
-  margin-top: 4px;
-  font-size: 12px;
-  line-height: 1.45;
-  color: #334155;
-}
-.update-notice-body p {
+.update-notice-item p {
   margin: 0;
 }
-.update-notice-body p + p {
-  margin-top: 2px;
+.update-notice-item p + p {
+  margin-top: 3px;
   color: #475569;
   font-size: 11.5px;
 }
@@ -2766,12 +2834,15 @@ body.winter-theme-active .update-notice {
   border-color: #2b598a;
   color: #eef6ff;
 }
-body.winter-theme-active .update-notice-title { color: #9bc8ff; }
+body.winter-theme-active .update-notice-trigger,
+body.winter-theme-active .update-notice-chevron,
+body.winter-theme-active .update-notice-item-head { color: #9bc8ff; }
+body.winter-theme-active .update-notice-trigger:hover { background: rgba(155, 200, 255, 0.1); }
+body.winter-theme-active .update-notice-count,
 body.winter-theme-active .update-notice-ver { background: rgba(96, 165, 250, 0.24); color: #dbeafe; }
-body.winter-theme-active .update-notice-toggle { color: #9bc8ff; }
-body.winter-theme-active .update-notice-toggle:hover { background: rgba(155, 200, 255, 0.14); }
-body.winter-theme-active .update-notice-body { color: #d8e9fa; }
-body.winter-theme-active .update-notice-body p + p { color: #b7d2ef; }
+body.winter-theme-active .update-notice-body { color: #d8e9fa; border-top-color: rgba(155, 200, 255, 0.18); }
+body.winter-theme-active .update-notice-item + .update-notice-item { border-top-color: rgba(155, 200, 255, 0.22); }
+body.winter-theme-active .update-notice-item p + p { color: #b7d2ef; }
 
 /* Collapsible Learning Path by Book (Bài 8, 9, 10, 11) */
 .path-toolbar {
@@ -3129,6 +3200,315 @@ body.winter-theme-active .lesson-row-btn.challenge:not(.locked):not(.done) .less
   .chest-icon.shaking { animation: none; }
   .book-acc-chevron { transition: none; }
 }
+
+/* ==========================================================================
+   ACCOUNT & CLOUD SYNC (FIREBASE)
+   ========================================================================== */
+.account-card {
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, #f8fbff, #eef4ff);
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 14px;
+  display: grid;
+  gap: 10px;
+}
+.account-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.account-card-info { display: grid; gap: 2px; min-width: 0; }
+.account-title { font-size: 13px; font-weight: 900; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.account-username { font-size: 14px; font-weight: 900; color: var(--blue2); word-break: break-word; }
+.account-sub { font-size: 11.5px; color: var(--muted); }
+.account-status-row { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; color: #365078; }
+.account-dot { width: 8px; height: 8px; border-radius: 999px; background: #94a3b8; flex: 0 0 auto; }
+.account-dot.synced { background: #22b573; box-shadow: 0 0 0 3px rgba(34,181,115,.16); }
+.account-dot.syncing { background: #4779ea; box-shadow: 0 0 0 3px rgba(71,121,234,.18); }
+.account-dot.pending { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,.18); }
+.account-dot.offline { background: #64748b; }
+.account-dot.error { background: #e11d48; box-shadow: 0 0 0 3px rgba(225,29,72,.15); }
+.account-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.account-actions button { min-height: 38px; padding: 8px 13px; font-size: 12px; }
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #edf2fa;
+  padding: 5px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+.auth-tab {
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 13px;
+  font-weight: 800;
+  background: transparent;
+  color: var(--muted);
+  transition: background .15s ease, color .15s ease;
+}
+.auth-tab.active {
+  background: #fff;
+  color: var(--blue2);
+  box-shadow: 0 2px 6px rgba(40,60,100,.08);
+}
+.auth-form { display: grid; gap: 11px; }
+.auth-field { display: grid; gap: 5px; }
+.auth-field label { font-size: 12px; font-weight: 800; color: var(--ink); }
+.auth-input-wrap { position: relative; display: flex; align-items: center; }
+.auth-input {
+  width: 100%;
+  border: 1px solid #d5dfef;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 13px;
+  padding: 11px 13px;
+  font-size: 14px;
+  min-height: 44px;
+}
+.auth-input-wrap .auth-input { padding-right: 44px; }
+.auth-eye-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.auth-eye-btn:hover { background: rgba(71,121,234,.08); color: var(--ink); }
+.auth-hint { font-size: 11px; color: var(--muted); line-height: 1.4; }
+.auth-note {
+  background: #fff8e6;
+  border: 1px solid #f4dea2;
+  color: #7c5812;
+  border-radius: 12px;
+  padding: 9px 11px;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.auth-error {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #9f1239;
+  border-radius: 12px;
+  padding: 9px 11px;
+  font-size: 12px;
+  line-height: 1.45;
+  display: none;
+}
+.auth-error.show { display: block; }
+.auth-submit-row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.auth-submit-row button { min-height: 42px; }
+
+.conflict-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+.conflict-card {
+  border: 1px solid var(--line);
+  background: #f8fbff;
+  border-radius: 16px;
+  padding: 13px;
+  display: grid;
+  gap: 8px;
+}
+.conflict-card-title { font-size: 13px; font-weight: 900; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.conflict-metrics { display: grid; gap: 4px; font-size: 12px; color: #3d4f6e; }
+.conflict-metrics b { color: var(--ink); }
+.conflict-time { font-size: 10.5px; color: var(--muted); }
+.conflict-card button { width: 100%; min-height: 40px; font-size: 12px; margin-top: 4px; }
+
+.auth-danger-text {
+  color: #dc2626;
+  font-weight: 900;
+}
+.profile-displayname-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+.profile-displayname-label {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.profile-displayname-val {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--ink);
+  word-break: break-word;
+}
+.profile-edit-btn {
+  border: 1px solid rgba(71,121,234,.25);
+  background: #fff;
+  color: var(--blue2);
+  border-radius: 9px;
+  width: 28px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 13px;
+  padding: 0;
+  flex: 0 0 auto;
+}
+.profile-edit-btn:hover { background: rgba(71,121,234,.08); }
+.profile-name-editor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.profile-name-editor input {
+  flex: 1 1 160px;
+  min-width: 120px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 13px;
+  background: #fff;
+  color: var(--ink);
+  min-height: 36px;
+}
+.profile-name-editor .char-count {
+  font-size: 10.5px;
+  color: var(--muted);
+  min-width: 34px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.profile-name-editor button {
+  min-height: 34px;
+  padding: 5px 11px;
+  font-size: 11.5px;
+}
+.title-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.title-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.title-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1.5px solid var(--rank-border, var(--line));
+  background: var(--rank-bg, #f4f7fc);
+  color: var(--rank-text, var(--ink));
+  border-radius: 99px;
+  padding: 5px 11px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.title-chip:hover { transform: translateY(-1px); }
+.title-chip.selected {
+  box-shadow: 0 0 0 2.5px var(--rank-bar, #4779ea);
+}
+.title-chip .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--rank-bar, #4779ea);
+}
+.title-picker-hint {
+  font-size: 10.5px;
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+
+body.winter-theme-active .auth-danger-text { color: #ff6b81; }
+body.winter-theme-active .profile-displayname-label,
+body.winter-theme-active .profile-name-editor .char-count,
+body.winter-theme-active .title-picker-hint { color: #b1d0e8; }
+body.winter-theme-active .profile-displayname-val,
+body.winter-theme-active .title-picker-head { color: #f3faff; }
+body.winter-theme-active .profile-edit-btn {
+  background: rgba(16,62,102,.92);
+  border-color: rgba(129,194,235,.4);
+  color: #bce6ff;
+}
+body.winter-theme-active .profile-edit-btn:hover { background: rgba(30,90,140,.95); }
+body.winter-theme-active .profile-name-editor input {
+  background: rgba(5,25,52,.92);
+  border-color: rgba(127,190,231,.42);
+  color: #f4fbff;
+}
+body.winter-theme-active .title-chip {
+  background: var(--rank-dark-bg, rgba(16,58,96,.85));
+  border-color: var(--rank-dark-border, rgba(129,194,235,.38));
+  color: var(--rank-dark-text, #eef6ff);
+}
+body.winter-theme-active .account-card {
+  background: linear-gradient(145deg, rgba(16,62,102,.96), rgba(9,39,72,.96));
+  border-color: rgba(129,194,235,.32);
+}
+body.winter-theme-active .account-title,
+body.winter-theme-active .auth-field label,
+body.winter-theme-active .conflict-card-title,
+body.winter-theme-active .conflict-metrics b { color: #f3faff; }
+body.winter-theme-active .account-username { color: #7ad3ff; }
+body.winter-theme-active .account-sub,
+body.winter-theme-active .auth-hint,
+body.winter-theme-active .conflict-time { color: #b1d0e8; }
+body.winter-theme-active .account-status-row,
+body.winter-theme-active .conflict-metrics { color: #d6ecfb; }
+body.winter-theme-active .auth-tabs { background: rgba(7,31,59,.88); border: 1px solid rgba(126,192,231,.24); }
+body.winter-theme-active .auth-tab { color: #9fc3de; }
+body.winter-theme-active .auth-tab.active { background: #164f7e; color: #f5fbff; box-shadow: none; }
+body.winter-theme-active .auth-input {
+  background: rgba(5,25,52,.92);
+  border-color: rgba(127,190,231,.4);
+  color: #f4fbff;
+}
+body.winter-theme-active .auth-input::placeholder { color: #84a8c5; }
+body.winter-theme-active .auth-eye-btn { color: #a7cce7; }
+body.winter-theme-active .auth-eye-btn:hover { background: rgba(122,190,230,.14); color: #fff; }
+body.winter-theme-active .auth-note {
+  background: rgba(87,68,28,.38);
+  border-color: rgba(244,204,111,.35);
+  color: #ffebc0;
+}
+body.winter-theme-active .auth-error {
+  background: rgba(94,30,48,.55);
+  border-color: rgba(244,114,142,.42);
+  color: #ffe3ea;
+}
+body.winter-theme-active .conflict-card {
+  background: rgba(12,48,84,.92);
+  border-color: rgba(126,192,231,.3);
+}
+
+@media (max-width: 640px) {
+  .conflict-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -3162,17 +3542,31 @@ body.winter-theme-active .lesson-row-btn.challenge:not(.locked):not(.done) .less
 
     <main class="main">
       <section class="view active" id="view-home">
-        <div class="update-notice" id="updateNoticeBanner" role="region" aria-label="Thông báo cập nhật phiên bản 3.3.0">
-          <div class="update-notice-head">
-            <div class="update-notice-title">
-              <span>📣 Thông báo · 19/12/2026</span>
-              <span class="update-notice-ver">Phiên bản cập nhật 3.3.0</span>
+        <div class="update-notice collapsed" id="updateNoticeBanner" role="region" aria-label="Thông báo cập nhật">
+          <button type="button" class="update-notice-trigger" id="updateNoticeToggle" aria-expanded="false" aria-controls="updateNoticeBody">
+            <span class="update-notice-title">
+              <span>📣 Thông báo</span>
+              <span class="update-notice-count">2</span>
+            </span>
+            <span class="update-notice-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="update-notice-body" id="updateNoticeBody">
+            <div class="update-notice-item">
+              <div class="update-notice-item-head">
+                <span>22/12/2026</span>
+                <span class="update-notice-ver">Phiên bản cập nhật 3.3.1</span>
+              </div>
+              <p><b>Nội dung cập nhật:</b> Bổ sung tính năng "Đăng nhập/ tạo tài khoản". Giờ đây, bạn có thể sao lưu dữ liệu học tập và học trên nhiều thiết bị. Chú ý phải ghi nhớ mật khẩu của mình nhé, vì không có nút Quên mật khẩu đâu!</p>
+              <p>Sử Quest vẫn đang phát triển, chúc bạn học có những giờ học sử vui vẻ và hiệu quả!</p>
             </div>
-            <button type="button" class="update-notice-toggle" id="updateNoticeToggle" aria-expanded="true">Thu gọn</button>
-          </div>
-          <div class="update-notice-body">
-            <p><b>Nội dung cập nhật:</b> bổ sung bài học số 8; khởi tạo chế độ "nhiệm vụ hàng ngày", "cấp độ"; nâng cấp hệ thống thành tích.</p>
-            <p>Sử Quest vẫn đang phát triển, chúc bạn học có những giờ học sử vui vẻ và hiệu quả!</p>
+            <div class="update-notice-item">
+              <div class="update-notice-item-head">
+                <span>19/12/2026</span>
+                <span class="update-notice-ver">Phiên bản cập nhật 3.3.0</span>
+              </div>
+              <p><b>Nội dung cập nhật:</b> bổ sung bài học số 8; khởi tạo chế độ "nhiệm vụ hàng ngày", "cấp độ"; nâng cấp hệ thống thành tích.</p>
+              <p>Sử Quest vẫn đang phát triển, chúc bạn học có những giờ học sử vui vẻ và hiệu quả!</p>
+            </div>
           </div>
         </div>
 
@@ -3213,7 +3607,7 @@ body.winter-theme-active .lesson-row-btn.challenge:not(.locked):not(.done) .less
         <div id="pathRoot"></div>
 
         <div class="tip-inline"><span style="font-size:21px">💬</span><span><b>Gợi ý:</b> Mỗi bài nhỏ đều có thể học tự do, gồm phần ghi nhớ, thẻ lật và tối đa 6 câu hỏi luyện tập mỗi lượt. Hoàn thành hết các bài nhỏ trong phần để mở khóa Thử thách cuối phần.</span></div>
-        <div class="footer-note" id="appFooterNote">Sử Quest 3.3.0 · Phiên bản học tập ngoại tuyến · Tiến độ được lưu trên thiết bị này</div>
+        <div class="footer-note" id="appFooterNote">Sử Quest 3.3.1 · Hỗ trợ lưu trên thiết bị và đồng bộ đám mây</div>
       </section>
 
       <section class="view" id="view-event"><div id="winterRoot"></div></section>
@@ -3359,7 +3753,7 @@ body.winter-theme-active .lesson-row-btn.challenge:not(.locked):not(.done) .less
 /* ==========================================================================
    1. CẤU HÌNH & TIỆN ÍCH CƠ BẢN
    ========================================================================== */
-const APP_VERSION = "3.3.0";
+const APP_VERSION = "3.3.1";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
@@ -3473,6 +3867,10 @@ const WINTER_AVATARS = [
   { icon: "🎅", name: "Ông già Noel" }
 ];
 
+// Danh hiệu sự kiện giới hạn (sẵn sàng bổ sung cho các event sắp tới)
+const EVENT_TITLE_CATALOG = [];
+const DISPLAY_NAME_MAX_LEN = 20;
+
 const todayKey = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -3494,6 +3892,9 @@ const defaultState = () => ({
   mockExamResults: {},
   sessions: 0,
   avatar: "🧑‍🎓",
+  displayName: "User",
+  equippedTitle: null,
+  ownedTitles: [],
   dailyQuests: null,
   chestsOpened: 0,
   perfectRuns: 0,
@@ -3599,6 +4000,9 @@ function normalizeProgressState(raw) {
   next.perfectRuns = Number.isFinite(Number(next.perfectRuns)) ? Math.max(0, Math.floor(Number(next.perfectRuns))) : 0;
   next.mistakesCleared = Number.isFinite(Number(next.mistakesCleared)) ? Math.max(0, Math.floor(Number(next.mistakesCleared))) : 0;
   next.flashFlippedCount = Number.isFinite(Number(next.flashFlippedCount)) ? Math.max(0, Math.floor(Number(next.flashFlippedCount))) : 0;
+  next.displayName = normalizeDisplayName(next.displayName);
+  next.ownedTitles = Array.isArray(next.ownedTitles) ? [...new Set(next.ownedTitles.filter(id => typeof id === "string" && id.trim()))] : [];
+  next.equippedTitle = typeof next.equippedTitle === "string" && next.equippedTitle.trim() ? next.equippedTitle.trim() : null;
   if (!next.dailyQuests || typeof next.dailyQuests !== "object" || !Array.isArray(next.dailyQuests.items)) next.dailyQuests = null;
   if (next.lastLevelSeen !== null && (!Number.isFinite(Number(next.lastLevelSeen)) || Number(next.lastLevelSeen) < 1)) {
     next.lastLevelSeen = null;
@@ -3675,38 +4079,50 @@ function saveAutomaticBackup() {
   }
 }
 
-function save() {
+function save(opts = {}) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     saveAutomaticBackup();
+    if (!opts.skipCloud && window.SuQuestCloud?.notifyLocalChange) {
+      window.SuQuestCloud.notifyLocalChange();
+    }
   } catch (e) {
     console.warn("Trình duyệt không cho lưu dữ liệu", e);
     toast("Không thể lưu tự động trong chế độ xem trước. Hãy mở bằng Safari hoặc Chrome.");
   }
 }
 
-function saveWinter() {
+function saveWinter(opts = {}) {
   try {
     localStorage.setItem(WINTER_STORAGE_KEY, JSON.stringify(winterData));
     saveAutomaticBackup();
+    if (!opts.skipCloud && window.SuQuestCloud?.notifyLocalChange) {
+      window.SuQuestCloud.notifyLocalChange();
+    }
   } catch (e) {
     console.warn("Không thể lưu dữ liệu sự kiện Noel", e);
   }
 }
 
-function saveAudioSettings() {
+function saveAudioSettings(opts = {}) {
   try {
     localStorage.setItem(AUDIO_SETTINGS_KEY, JSON.stringify(audioSettings));
     saveAutomaticBackup();
+    if (!opts.skipCloud && window.SuQuestCloud?.notifyLocalChange) {
+      window.SuQuestCloud.notifyLocalChange();
+    }
   } catch (e) {
     console.warn("Không thể lưu cài đặt âm thanh", e);
   }
 }
 
-function saveLastResult() {
+function saveLastResult(opts = {}) {
   try {
     if (lastCompletedResult) localStorage.setItem(LAST_RESULT_KEY, JSON.stringify(lastCompletedResult));
     else localStorage.removeItem(LAST_RESULT_KEY);
+    if (!opts.skipCloud && window.SuQuestCloud?.notifyLocalChange) {
+      window.SuQuestCloud.notifyLocalChange();
+    }
   } catch (e) {
     console.warn("Không thể lưu kết quả gần nhất", e);
   }
@@ -5013,6 +5429,43 @@ function getLevelInfo(totalXp = state.xp) {
   };
 }
 
+function normalizeDisplayName(raw) {
+  const cleaned = String(raw == null ? "" : raw).replace(/\r|\n/g, " ").trim().slice(0, DISPLAY_NAME_MAX_LEN);
+  return cleaned || "User";
+}
+
+function getOwnedTitlesList(totalXp = state.xp) {
+  const lv = getLevelInfo(totalXp);
+  const rankOwned = HISTORIAN_RANKS
+    .filter(r => lv.level >= r.min)
+    .map(r => ({
+      id: `rank_${r.tier}`,
+      title: r.title,
+      icon: r.icon,
+      tierClass: `rank-tier-${r.tier}`,
+      source: "rank"
+    }));
+  const ownedIds = new Set(Array.isArray(state.ownedTitles) ? state.ownedTitles : []);
+  const eventOwned = EVENT_TITLE_CATALOG
+    .filter(t => ownedIds.has(t.id))
+    .map(t => ({ ...t, source: "event" }));
+  return [...rankOwned, ...eventOwned];
+}
+
+function getEquippedTitleInfo(totalXp = state.xp) {
+  const list = getOwnedTitlesList(totalXp);
+  const found = state.equippedTitle ? list.find(t => t.id === state.equippedTitle) : null;
+  if (found) return found;
+  const lv = getLevelInfo(totalXp);
+  return {
+    id: `rank_${lv.rank.tier}`,
+    title: lv.rank.title,
+    icon: lv.rank.icon,
+    tierClass: lv.tierClass,
+    source: "rank"
+  };
+}
+
 const DAILY_QUEST_POOL_VERSION = 3;
 const DAILY_QUEST_POOL = {
   easy: [
@@ -5201,7 +5654,7 @@ function tickDailyStudyTracker() {
       toast(`Xong nhiệm vụ ngày: ${finishedQuests[0]}! Vào Thử thách để nhận thưởng.`);
       studyTicksSinceSave = 0;
     } else if (studyTicksSinceSave >= 15) {
-      save();
+      save({ skipCloud: true });
       studyTicksSinceSave = 0;
     }
   }
@@ -6399,20 +6852,80 @@ function openAudioModal() {
   syncAudioUI();
 }
 
-function openProfile() {
-  const lv = getLevelInfo(state.xp);
-  const rankCard = `
-    <div class="profile-rank-card ${lv.tierClass}">
-      <div class="profile-rank-emblem" aria-hidden="true">${lv.rank.icon}</div>
-      <div class="profile-rank-body">
-        <div class="profile-rank-top">
-          <span class="profile-rank-name">${esc(lv.rank.title)}</span>
-          <span class="profile-rank-lvl">Cấp ${lv.level}</span>
+let profileEditingName = false;
+
+function buildProfileAccountCard() {
+  const cloud = window.SuQuestCloud?.getSummary?.() || { signedIn: false, ready: false };
+  if (!cloud.signedIn) {
+    return `
+      <div class="account-card" id="profileAccountCard">
+        <div class="account-card-head">
+          <div class="account-card-info">
+            <div class="account-title">☁️ Tài khoản & Đồng bộ</div>
+            <div class="account-sub">Đăng nhập bằng tên đăng nhập + mật khẩu để tự đồng bộ giữa máy tính và điện thoại.</div>
+          </div>
+          <button type="button" class="primary" data-auth-open="login" style="min-height:40px;font-size:12px;padding:8px 14px">Đăng nhập / Tạo tài khoản</button>
         </div>
-        <div class="profile-rank-meta">${lv.currentXp}/${lv.neededXp} XP · Còn ${lv.remainingXp} XP lên cấp ${lv.level + 1}</div>
-        <div class="profile-rank-bar"><span style="width:${lv.pct}%"></span></div>
+      </div>`;
+  }
+  const dotClass = cloud.status || "synced";
+  const timeText = cloud.lastSyncedLabel ? ` · ${esc(cloud.lastSyncedLabel)}` : "";
+  const displayName = normalizeDisplayName(state.displayName);
+  const nameBlock = profileEditingName
+    ? `<div class="profile-name-editor">
+         <input type="text" id="profileDisplayNameInput" maxlength="${DISPLAY_NAME_MAX_LEN}" value="${esc(displayName)}" placeholder="Nhập tên (tối đa 20 ký tự)" aria-label="Tên người dùng">
+         <span class="char-count" id="profileNameCharCount">${displayName.length}/${DISPLAY_NAME_MAX_LEN}</span>
+         <button type="button" class="primary" data-save-displayname>Lưu</button>
+         <button type="button" class="soft-btn" data-cancel-displayname>Hủy</button>
+       </div>`
+    : `<div class="profile-displayname-row">
+         <span class="profile-displayname-label">Tên người dùng:</span>
+         <span class="profile-displayname-val">${esc(displayName)}</span>
+         <button type="button" class="profile-edit-btn" data-edit-displayname title="Đổi tên người dùng" aria-label="Đổi tên người dùng">✏️</button>
+       </div>`;
+  return `
+    <div class="account-card" id="profileAccountCard">
+      <div class="account-card-head">
+        <div class="account-card-info" style="width:100%">
+          <div class="account-title">☁️ Tài khoản đang đồng bộ</div>
+          <div class="account-username">@${esc(cloud.username || "hocvien")}</div>
+          ${nameBlock}
+          <div class="account-status-row" style="margin-top:4px"><span class="account-dot ${dotClass}"></span><span>${esc(cloud.statusText || "Đã đồng bộ")}${timeText}</span></div>
+        </div>
+      </div>
+      <div class="account-actions">
+        <button type="button" class="secondary" data-cloud-sync-now ${cloud.syncing ? "disabled" : ""}>${cloud.syncing ? "Đang đồng bộ..." : "🔄 Đồng bộ ngay"}</button>
+        <button type="button" class="soft-btn" data-auth-logout>Đăng xuất</button>
       </div>
     </div>`;
+}
+
+function openProfile(opts = {}) {
+  if (!opts.keepEditingName) profileEditingName = false;
+  const lv = getLevelInfo(state.xp);
+  const activeTitle = getEquippedTitleInfo(state.xp);
+  const ownedTitles = getOwnedTitlesList(state.xp);
+  const accountCard = buildProfileAccountCard();
+  const titleChips = ownedTitles.map(t => `
+    <button type="button" class="title-chip ${t.tierClass} ${t.id === activeTitle.id ? "selected" : ""}" data-select-title="${esc(t.id)}" aria-pressed="${t.id === activeTitle.id}">
+      <span class="dot"></span>
+      <span>${t.icon} ${esc(t.title)}</span>
+    </button>`).join("");
+  const rankCard = `
+    <div class="profile-rank-card ${activeTitle.tierClass}">
+      <div class="profile-rank-emblem" aria-hidden="true">${activeTitle.icon}</div>
+      <div class="profile-rank-body">
+        <div class="profile-rank-top">
+          <span class="profile-rank-name">${esc(activeTitle.title)}</span>
+          <span class="profile-rank-lvl">Cấp ${lv.level}</span>
+        </div>
+      </div>
+    </div>
+    <div class="title-picker-head">
+      <span>🏷️ Đổi danh hiệu đã sở hữu</span>
+    </div>
+    <div class="title-picker">${titleChips}</div>
+    <p class="title-picker-hint">Danh hiệu cấp độ tự mở khi lên cấp. Các danh hiệu giới hạn từ sự kiện sắp tới cũng sẽ hiển thị tại đây.</p>`;
 
   const avatars = [...new Set(["🍀", "🐱", "🐰", "🐻", "👩‍🎓", "🧑‍🎓", ...(winterData?.ownedAvatars || [])])];
   const choices = avatars.map(a => `
@@ -6433,16 +6946,25 @@ function openProfile() {
          <button type="button" class="secondary" data-profile-shop>Đến cửa hàng</button>
        </div>`;
 
+  const signedIn = !!window.SuQuestCloud?.getSummary?.().signedIn;
   modal(
     "Thông tin cá nhân",
-    `${rankCard}
-     <p>Chọn avatar bạn đã sở hữu để thay đổi biểu tượng đại diện.</p>
+    `${accountCard}
+     ${rankCard}
+     <div class="divider"></div>
+     <p style="margin:0 0 8px">Chọn avatar bạn đã sở hữu để thay đổi biểu tượng đại diện.</p>
      <div class="avatar-picker">${choices}</div>
      <div class="divider"></div>
      <h4 style="margin:0 0 7px;font-size:14px">🎨 Giao diện của bạn</h4>
      ${themePanel}
-     <p style="font-size:11px;margin:12px 0 0">Avatar và theme đều được lưu trên thiết bị này. Để chỉnh nhạc nền và âm thanh, hãy nhấn biểu tượng loa kế bên avatar.</p>`
+     <p style="font-size:11px;margin:12px 0 0">${signedIn ? "Toàn bộ tiến độ, tên người dùng, danh hiệu, avatar, theme, vật phẩm Noel và cài đặt đang tự động đồng bộ qua tài khoản." : "Avatar, danh hiệu và theme đang lưu trên thiết bị này. Đăng nhập phía trên để đồng bộ qua lại giữa máy tính và điện thoại."} Để chỉnh nhạc nền và âm thanh, hãy nhấn biểu tượng loa kế bên avatar.</p>`
   );
+  if (profileEditingName) {
+    setTimeout(() => {
+      const inp = document.getElementById("profileDisplayNameInput");
+      if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    }, 20);
+  }
 }
 
 function renderLibrary(filter = "") {
@@ -6770,15 +7292,21 @@ function answerTutor() {
 function modal(title, body, actions = "") {
   const b = $("#modalBackdrop");
   const c = $("#modalContent");
+  const wasOpen = b.classList.contains("show");
+  const prevScroll = wasOpen ? c.scrollTop : 0;
   c.innerHTML = `<h3>${title}</h3>${body}<div class="button-row" style="justify-content:flex-end;margin-top:17px">${actions || "<button class=\"primary\" id=\"closeModal\">Đóng</button>"}</div>`;
   b.classList.add("show");
+  document.body.classList.add("modal-open");
+  c.scrollTop = wasOpen ? prevScroll : 0;
   AudioManager.playSfx("modalOpen");
 }
 
 function closeModal(opts = {}) {
+  profileEditingName = false;
   const b = $("#modalBackdrop");
   const wasOpen = b.classList.contains("show");
   b.classList.remove("show");
+  document.body.classList.remove("modal-open");
   if (wasOpen && !opts.silent) AudioManager.playSfx("modalClose");
   if (rewardPopupOpen && !opts.skipQueue) {
     rewardPopupOpen = false;
@@ -6824,7 +7352,7 @@ function importProgress(file) {
 
       if (data.audioSettings && typeof data.audioSettings === "object") {
         audioSettings = normalizeAudioSettings(data.audioSettings);
-        saveAudioSettings();
+        saveAudioSettings({ skipCloud: true });
         AudioManager.applySettingsUpdate();
         syncAudioUI();
       }
@@ -6833,7 +7361,7 @@ function importProgress(file) {
       ensureDailyQuests();
       checkProgressionUnlocks({ silent: true });
       winterData = nextWinter;
-      save();
+      save({ skipCloud: true });
       saveWinter();
       winterRun = null;
       winterPreviewOpen = false;
@@ -7556,6 +8084,81 @@ document.addEventListener("click", e => {
   }
 
   if (e.target.closest("#profileBtn")) { openProfile(); return; }
+  if (e.target.closest("[data-edit-displayname]")) {
+    AudioManager.playSfx("click");
+    profileEditingName = true;
+    openProfile({ keepEditingName: true });
+    return;
+  }
+  if (e.target.closest("[data-cancel-displayname]")) {
+    profileEditingName = false;
+    openProfile();
+    return;
+  }
+  if (e.target.closest("[data-save-displayname]")) {
+    const inp = document.getElementById("profileDisplayNameInput");
+    state.displayName = normalizeDisplayName(inp ? inp.value : state.displayName);
+    profileEditingName = false;
+    save();
+    AudioManager.playSfx("select");
+    openProfile();
+    toast(`Đã đổi tên người dùng thành "${state.displayName}"!`);
+    return;
+  }
+  const titleChoice = e.target.closest("[data-select-title]");
+  if (titleChoice) {
+    const tid = titleChoice.dataset.selectTitle;
+    const owned = getOwnedTitlesList(state.xp);
+    const chosen = owned.find(t => t.id === tid);
+    if (chosen) {
+      state.equippedTitle = chosen.id;
+      save();
+      AudioManager.playSfx("select");
+      openProfile();
+      toast(`Đã trang bị danh hiệu "${chosen.title}"!`);
+    }
+    return;
+  }
+  const authOpenBtn = e.target.closest("[data-auth-open]");
+  if (authOpenBtn) {
+    AudioManager.playSfx("click");
+    window.SuQuestCloud?.openAuthModal?.(authOpenBtn.dataset.authOpen || "login");
+    return;
+  }
+  const authTabBtn = e.target.closest("[data-auth-tab]");
+  if (authTabBtn) {
+    AudioManager.playSfx("select");
+    window.SuQuestCloud?.openAuthModal?.(authTabBtn.dataset.authTab || "login");
+    return;
+  }
+  const authEyeBtn = e.target.closest("[data-toggle-pw]");
+  if (authEyeBtn) {
+    const inp = document.getElementById(authEyeBtn.dataset.togglePw);
+    if (inp) {
+      inp.type = inp.type === "password" ? "text" : "password";
+      authEyeBtn.textContent = inp.type === "password" ? "👁" : "🙈";
+    }
+    return;
+  }
+  if (e.target.closest("[data-cloud-sync-now]")) {
+    AudioManager.playSfx("click");
+    window.SuQuestCloud?.syncNow?.();
+    return;
+  }
+  if (e.target.closest("[data-auth-logout]")) {
+    AudioManager.playSfx("click");
+    window.SuQuestCloud?.confirmLogout?.();
+    return;
+  }
+  if (e.target.closest("#confirmCloudLogout")) {
+    window.SuQuestCloud?.logout?.();
+    return;
+  }
+  if (e.target.closest("[data-conflict-choice]")) {
+    const choice = e.target.closest("[data-conflict-choice]").dataset.conflictChoice;
+    window.SuQuestCloud?.resolveConflict?.(choice);
+    return;
+  }
   if (e.target.closest("[data-profile-theme]")) { winterToggleThemeFromProfile(); return; }
   if (e.target.closest("[data-profile-shop]")) {
     closeModal({ silent: true });
@@ -7822,7 +8425,14 @@ document.addEventListener("click", e => {
 
   if (e.target.closest("#exportData")) { exportProgress(); return; }
   if (e.target.closest("#resetData")) {
-    modal("Đặt lại toàn bộ tiến độ?", "Thao tác này sẽ xóa XP, bài đã hoàn thành, lỗi sai và thống kê trên thiết bị hiện tại. Bạn có thể xuất bản sao trước khi đặt lại.", "<button class=\"soft-btn\" id=\"closeModal\">Hủy</button><button class=\"danger-btn\" id=\"confirmReset\">Đặt lại</button>");
+    const signedIn = !!window.SuQuestCloud?.getSummary?.().signedIn;
+    modal(
+      "Đặt lại toàn bộ tiến độ?",
+      signedIn
+        ? "Thao tác này sẽ xóa XP, bài đã hoàn thành, lỗi sai và thống kê trên thiết bị này <b>và đồng bộ bản đặt lại lên tài khoản đám mây</b>. Bạn nên xuất bản sao JSON trước khi đặt lại."
+        : "Thao tác này sẽ xóa XP, bài đã hoàn thành, lỗi sai và thống kê trên thiết bị hiện tại. Bạn có thể xuất bản sao trước khi đặt lại.",
+      "<button class=\"soft-btn\" id=\"closeModal\">Hủy</button><button class=\"danger-btn\" id=\"confirmReset\">Đặt lại</button>"
+    );
     return;
   }
   if (e.target.closest("#confirmReset")) {
@@ -7834,7 +8444,7 @@ document.addEventListener("click", e => {
     ensureDailyQuests();
     lastCompletedResult = null;
     lastResultBannerDismissed = false;
-    saveLastResult();
+    saveLastResult({ skipCloud: true });
     save();
     closeModal({ skipQueue: true });
     updateTop();
@@ -7875,7 +8485,6 @@ document.addEventListener("click", e => {
     const banner = $("#updateNoticeBanner");
     if (banner) {
       const collapsed = banner.classList.toggle("collapsed");
-      noticeToggle.textContent = collapsed ? "Xem chi tiết" : "Thu gọn";
       noticeToggle.setAttribute("aria-expanded", String(!collapsed));
     }
     return;
@@ -7915,6 +8524,14 @@ document.addEventListener("click", e => {
 });
 
 document.addEventListener("input", e => {
+  if (e.target.id === "profileDisplayNameInput") {
+    const countEl = document.getElementById("profileNameCharCount");
+    if (countEl) {
+      const len = Math.min(DISPLAY_NAME_MAX_LEN, e.target.value.length);
+      countEl.textContent = `${len}/${DISPLAY_NAME_MAX_LEN}`;
+    }
+    return;
+  }
   const slider = e.target.closest("[data-audio-range]");
   if (!slider) return;
   const key = slider.dataset.audioRange;
@@ -7962,6 +8579,24 @@ document.addEventListener("keydown", e => {
     winterSubmitAnswer();
     return;
   }
+  if (e.target.id === "profileDisplayNameInput") {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      state.displayName = normalizeDisplayName(e.target.value);
+      profileEditingName = false;
+      save();
+      AudioManager.playSfx("select");
+      openProfile();
+      toast(`Đã đổi tên người dùng thành "${state.displayName}"!`);
+      return;
+    }
+    if (e.key === "Escape") {
+      e.preventDefault();
+      profileEditingName = false;
+      openProfile();
+      return;
+    }
+  }
   if (e.key === "Enter" && e.target.id === "tutorInput") { AudioManager.playSfx("click"); answerTutor(); return; }
   if (e.key === "Enter" && e.target.id === "fillAnswer" && quizState && !quizState.submitted) { submitAnswer(); return; }
   if ((e.key === "Enter" || e.key === " ") && e.target.id === "flashCard") {
@@ -8006,6 +8641,799 @@ winterUpdateTimers();
 saveAutomaticBackup();
 setInterval(winterUpdateTimers, 15000);
 setInterval(tickDailyStudyTracker, 1000);
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBp65H6u3xTfX7y_QjzjuJupGXcdbvb5YI",
+  authDomain: "suquestvn.firebaseapp.com",
+  projectId: "suquestvn",
+  storageBucket: "suquestvn.firebasestorage.app",
+  messagingSenderId: "674692691185",
+  appId: "1:674692691185:web:d5ba332c5580c5531fe550",
+  measurementId: "G-Y2TC2EWZVC"
+};
+
+const USERNAME_DOMAIN = "@suquest.app";
+const CLOUD_META_KEY = "su_quest_cloud_meta_v1";
+const PRE_CLOUD_BACKUP_KEY = "su_quest_pre_cloud_backup_v1";
+const SAVE_SCHEMA_VERSION = 1;
+const SYNC_DEBOUNCE_MS = 2500;
+
+const OperationType = {
+  CREATE: "create",
+  UPDATE: "update",
+  DELETE: "delete",
+  LIST: "list",
+  GET: "get",
+  WRITE: "write"
+};
+
+let app = null;
+let auth = null;
+let db = null;
+let initError = null;
+let currentUser = null;
+let applyingRemote = false;
+let syncTimer = null;
+let syncInFlight = false;
+let statusCode = navigator.onLine ? "synced" : "offline";
+let statusMessage = navigator.onLine ? "Đã đồng bộ" : "Đang ngoại tuyến";
+let pendingConflict = null;
+let authModeBusy = false;
+let authResolvedInitial = false;
+let lastPushError = null;
+
+function readMeta() {
+  try {
+    const raw = localStorage.getItem(CLOUD_META_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeMeta(patch) {
+  try {
+    const next = { ...readMeta(), ...patch };
+    localStorage.setItem(CLOUD_META_KEY, JSON.stringify(next));
+    return next;
+  } catch {
+    return readMeta();
+  }
+}
+
+function handleFirestoreError(error, operationType, path) {
+  const errInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    operationType,
+    path,
+    authInfo: {
+      userId: auth?.currentUser?.uid || null,
+      email: auth?.currentUser?.email || null,
+      emailVerified: auth?.currentUser?.emailVerified ?? null,
+      isAnonymous: auth?.currentUser?.isAnonymous ?? null
+    }
+  };
+  console.error("Firestore Error:", JSON.stringify(errInfo));
+  return errInfo;
+}
+
+function normalizeUsername(raw) {
+  return String(raw || "").trim().toLowerCase().replace(/^@+/, "");
+}
+
+function validateUsername(u) {
+  if (!u) return "Hãy nhập tên đăng nhập.";
+  if (u.length < 3 || u.length > 20) return "Tên đăng nhập phải từ 3 đến 20 ký tự.";
+  if (!/^[a-z0-9_.]+$/.test(u)) return "Chỉ dùng chữ thường không dấu (a–z), số (0–9), gạch dưới (_) hoặc dấu chấm (.).";
+  return "";
+}
+
+function usernameToEmail(u) {
+  return `${u}${USERNAME_DOMAIN}`;
+}
+
+function emailToUsername(email) {
+  const s = String(email || "").trim().toLowerCase();
+  return s.endsWith(USERNAME_DOMAIN) ? s.slice(0, -USERNAME_DOMAIN.length) : s.split("@")[0] || "hocvien";
+}
+
+function plainClone(val, fallback) {
+  try {
+    if (val === undefined) return fallback;
+    return JSON.parse(JSON.stringify(val));
+  } catch {
+    return fallback;
+  }
+}
+
+function getLocalPackage() {
+  return {
+    state: normalizeProgressState(plainClone(state, defaultState())),
+    winterData: normalizeWinterData(plainClone(winterData, winterDefault())),
+    audioSettings: normalizeAudioSettings(plainClone(audioSettings, defaultAudioSettings())),
+    lastCompletedResult: lastCompletedResult ? plainClone(lastCompletedResult, null) : null
+  };
+}
+
+function hasMeaningfulProgress(pkg) {
+  if (!pkg || typeof pkg !== "object") return false;
+  const s = pkg.state || {};
+  const w = pkg.winterData || {};
+  return (
+    (Number(s.xp) || 0) > 0 ||
+    (Array.isArray(s.completed) && s.completed.length > 0) ||
+    (Array.isArray(s.studied) && s.studied.length > 0) ||
+    (Array.isArray(s.challengeDone) && s.challengeDone.length > 0) ||
+    (Number(s.attempted) || 0) > 0 ||
+    (Number(s.streak) || 0) > 0 ||
+    (Number(s.chestsOpened) || 0) > 0 ||
+    (s.lessonScores && Object.keys(s.lessonScores).length > 0) ||
+    (s.mockExamResults && Object.keys(s.mockExamResults).length > 0) ||
+    (Number(w.candies) || 0) > 0 ||
+    (Array.isArray(w.ownedAvatars) && w.ownedAvatars.length > 0) ||
+    w.themeOwned === true
+  );
+}
+
+function formatSyncTime(ms) {
+  if (!ms || !Number.isFinite(ms)) return "";
+  try {
+    const d = new Date(ms);
+    return d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) + " " +
+      d.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" });
+  } catch {
+    return "";
+  }
+}
+
+function setStatus(code, message) {
+  statusCode = code;
+  statusMessage = message;
+  refreshProfileCardIfOpen();
+}
+
+function refreshProfileCardIfOpen() {
+  const card = document.getElementById("profileAccountCard");
+  if (card && typeof buildProfileAccountCard === "function") {
+    card.outerHTML = buildProfileAccountCard();
+  }
+}
+
+function backupLocalBeforeCloudOverwrite() {
+  try {
+    localStorage.setItem(PRE_CLOUD_BACKUP_KEY, JSON.stringify({
+      savedAt: new Date().toISOString(),
+      ...getLocalPackage()
+    }));
+  } catch (e) {
+    console.warn("Không thể tạo bản sao dự phòng trước khi ghi đè từ cloud", e);
+  }
+}
+
+function applyPackageToApp(pkg) {
+  applyingRemote = true;
+  try {
+    backupLocalBeforeCloudOverwrite();
+    state = normalizeProgressState(pkg.state || defaultState());
+    ensureDailyQuests();
+    checkProgressionUnlocks({ silent: true });
+    winterData = normalizeWinterData(pkg.winterData || winterDefault());
+    if (pkg.audioSettings && typeof pkg.audioSettings === "object") {
+      audioSettings = normalizeAudioSettings(pkg.audioSettings);
+    }
+    lastCompletedResult = pkg.lastCompletedResult && typeof pkg.lastCompletedResult === "object"
+      ? { ...pkg.lastCompletedResult, celebrated: true }
+      : null;
+    lastResultBannerDismissed = false;
+
+    save({ skipCloud: true });
+    saveWinter({ skipCloud: true });
+    saveAudioSettings({ skipCloud: true });
+    saveLastResult({ skipCloud: true });
+
+    winterRun = null;
+    winterPreviewOpen = false;
+    $("#winterPreviewBar")?.remove();
+    applyReducedEffectsClass();
+    AudioManager.applySettingsUpdate();
+    syncAudioUI();
+    winterApplyTheme();
+    updateTop();
+    renderHome();
+    renderLibrary($("#librarySearch")?.value || "");
+    renderChallenges();
+    renderMistakes();
+    renderStats();
+    if ($("#view-event")?.classList.contains("active")) renderWinterHome();
+  } finally {
+    applyingRemote = false;
+  }
+}
+
+function getSaveDocRef(uid) {
+  return doc(db, "users", uid, "saves", "main");
+}
+
+function mapFirebaseAuthError(err) {
+  const code = err?.code || "";
+  if (code === "auth/email-already-in-use") return "Tên đăng nhập này đã có người dùng. Hãy chọn tên khác hoặc chuyển sang tab Đăng nhập.";
+  if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") return "Tên đăng nhập hoặc mật khẩu chưa đúng.";
+  if (code === "auth/weak-password") return "Mật khẩu quá ngắn. Hãy dùng ít nhất 6 ký tự.";
+  if (code === "auth/invalid-email") return "Tên đăng nhập không hợp lệ.";
+  if (code === "auth/operation-not-allowed") return "Bạn chưa bật Email/Password trong Firebase Console (Authentication → Sign-in method).";
+  if (code === "auth/unauthorized-domain") {
+    const host = typeof window !== "undefined" && window.location?.hostname ? window.location.hostname : "";
+    return `Tên miền "${host || "hiện tại"}" chưa được thêm vào Authorized domains trong Firebase Console (Authentication → Settings).`;
+  }
+  if (code === "auth/too-many-requests") return "Bạn thử sai quá nhiều lần. Vui lòng đợi một lát rồi thử lại.";
+  if (code === "auth/network-request-failed") return "Không kết nối được máy chủ tài khoản (auth/network-request-failed). Nếu Wi-Fi vẫn mạnh, hãy thử tắt chặn quảng cáo/VPN/Private DNS, tắt 'Chặn theo dõi thông minh' hoặc mở trực tiếp bằng Chrome/bản GitHub Pages.";
+  if (code === "permission-denied" || String(err?.message || "").includes("Missing or insufficient permissions")) {
+    return "Chưa xuất bản Firestore Rules hoặc chưa đủ quyền. Hãy dán nội dung file firestore.rules vào tab Quy tắc trên Firebase Console rồi bấm Xuất bản.";
+  }
+  const detail = code || (err?.message ? String(err.message).slice(0, 80) : "");
+  return detail
+    ? `Không thể xử lý yêu cầu lúc này (${detail}). Vui lòng thử lại sau.`
+    : "Không thể xử lý yêu cầu lúc này. Vui lòng thử lại sau.";
+}
+
+async function pushLocalToCloud(uid, username, opts = {}) {
+  if (!db || !uid) return false;
+  if (syncInFlight) return false;
+  syncInFlight = true;
+  const path = `users/${uid}/saves/main`;
+  setStatus("syncing", "Đang lưu lên tài khoản...");
+  try {
+    const pkg = getLocalPackage();
+    const payload = {
+      ownerId: uid,
+      username,
+      schemaVersion: SAVE_SCHEMA_VERSION,
+      state: pkg.state,
+      winterData: pkg.winterData,
+      audioSettings: pkg.audioSettings,
+      lastCompletedResult: pkg.lastCompletedResult,
+      updatedAt: serverTimestamp()
+    };
+    await setDoc(getSaveDocRef(uid), payload);
+    lastPushError = null;
+    const nowMs = Date.now();
+    writeMeta({
+      uid,
+      username,
+      pendingSync: false,
+      lastSyncedAt: nowMs,
+      lastCloudUpdatedMs: nowMs
+    });
+    setStatus("synced", "Đã đồng bộ");
+    if (opts.showToast) toast("Đã đồng bộ dữ liệu lên tài khoản!");
+    return true;
+  } catch (err) {
+    lastPushError = err;
+    handleFirestoreError(err, OperationType.WRITE, path);
+    if (!navigator.onLine) {
+      setStatus("offline", "Ngoại tuyến · sẽ tự lưu khi có mạng");
+    } else if (err?.code === "permission-denied" || String(err?.message || "").includes("permission")) {
+      setStatus("error", "Thiếu quyền Firestore (hãy xuất bản Rules)");
+    } else {
+      setStatus("pending", "Chưa kịp đồng bộ · sẽ thử lại");
+    }
+    if (opts.showToast) toast(mapFirebaseAuthError(err));
+    return false;
+  } finally {
+    syncInFlight = false;
+  }
+}
+
+async function fetchCloudSave(uid) {
+  const path = `users/${uid}/saves/main`;
+  try {
+    const snap = await getDoc(getSaveDocRef(uid));
+    if (!snap.exists()) return null;
+    const data = snap.data();
+    const updatedMs = data?.updatedAt?.toMillis ? data.updatedAt.toMillis() : 0;
+    return {
+      exists: true,
+      updatedMs,
+      username: data.username || emailToUsername(currentUser?.email),
+      pkg: {
+        state: data.state,
+        winterData: data.winterData,
+        audioSettings: data.audioSettings,
+        lastCompletedResult: data.lastCompletedResult || null
+      }
+    };
+  } catch (err) {
+    handleFirestoreError(err, OperationType.GET, path);
+    throw err;
+  }
+}
+
+function scheduleCloudSync() {
+  if (!currentUser || applyingRemote || pendingConflict) return;
+  const username = emailToUsername(currentUser.email);
+  writeMeta({ uid: currentUser.uid, username, pendingSync: true });
+  setStatus(navigator.onLine ? "pending" : "offline", navigator.onLine ? "Đang chờ lưu..." : "Ngoại tuyến · chờ mạng");
+  if (syncTimer) clearTimeout(syncTimer);
+  if (!navigator.onLine) return;
+  syncTimer = setTimeout(() => {
+    syncTimer = null;
+    if (currentUser && !pendingConflict) {
+      pushLocalToCloud(currentUser.uid, emailToUsername(currentUser.email));
+    }
+  }, SYNC_DEBOUNCE_MS);
+}
+
+function formatConflictCard(title, icon, pkg, updatedMs) {
+  const s = normalizeProgressState(pkg?.state || defaultState());
+  const w = normalizeWinterData(pkg?.winterData || winterDefault());
+  const lv = getLevelInfo(s.xp);
+  const timeStr = updatedMs ? formatSyncTime(updatedMs) : "Ngay lúc này";
+  return `
+    <div class="conflict-card">
+      <div class="conflict-card-title">${icon} ${title}</div>
+      <div class="conflict-metrics">
+        <span>⚡ <b>${s.xp} XP</b> (Cấp ${lv.level})</span>
+        <span>📚 <b>${s.completed.length}</b> bài nhỏ hoàn thành</span>
+        <span>🔥 <b>${s.streak}</b> ngày liên tiếp</span>
+        <span>🍬 <b>${w.candies}</b> kẹo · Theme: <b>${w.themeOwned ? "Đã có" : "Chưa có"}</b></span>
+      </div>
+      <div class="conflict-time">Cập nhật: ${esc(timeStr)}</div>
+    </div>`;
+}
+
+function showConflictModal(localPkg, cloudRecord) {
+  pendingConflict = { localPkg, cloudRecord };
+  const body = `
+    <p style="font-size:13px;margin:0 0 6px">Cả trình duyệt này và tài khoản <b>@${esc(cloudRecord.username)}</b> đều đang có tiến độ. Bạn muốn giữ bản nào?</p>
+    <div class="conflict-grid">
+      ${formatConflictCard("Trên máy này", "📱", localPkg, Date.now())}
+      ${formatConflictCard("Trên tài khoản", "☁️", cloudRecord.pkg, cloudRecord.updatedMs)}
+    </div>
+    <div class="auth-note">Bản trên máy sẽ được lưu tạm dự phòng trước khi ghi đè (nếu bạn chọn tải từ tài khoản).</div>`;
+  modal(
+    "Chọn dữ liệu muốn giữ",
+    body,
+    `<button type="button" class="secondary" data-conflict-choice="local">Dùng dữ liệu máy này</button>
+     <button type="button" class="primary" data-conflict-choice="cloud">Dùng dữ liệu tài khoản</button>`
+  );
+}
+
+async function resolveConflict(choice) {
+  if (!pendingConflict || !currentUser) return;
+  const { cloudRecord } = pendingConflict;
+  const uid = currentUser.uid;
+  const username = emailToUsername(currentUser.email);
+  pendingConflict = null;
+  closeModal({ silent: true });
+
+  if (choice === "cloud") {
+    applyPackageToApp(cloudRecord.pkg);
+    const syncedMs = cloudRecord.updatedMs || Date.now();
+    writeMeta({
+      uid,
+      username,
+      pendingSync: false,
+      lastSyncedAt: Date.now(),
+      lastCloudUpdatedMs: syncedMs
+    });
+    setStatus("synced", "Đã đồng bộ");
+    AudioManager.playSfx("completeActivity");
+    toast("Đã tải tiến độ từ tài khoản!");
+  } else {
+    await pushLocalToCloud(uid, username, { showToast: true });
+    AudioManager.playSfx("completeActivity");
+  }
+  openProfile();
+}
+
+function openAuthModal(mode = "login", prefillUsername = "", errorText = "") {
+  const isRegister = mode === "register";
+  const body = `
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab ${!isRegister ? "active" : ""}" data-auth-tab="login">Đăng nhập</button>
+      <button type="button" class="auth-tab ${isRegister ? "active" : ""}" data-auth-tab="register">Tạo tài khoản</button>
+    </div>
+    <form class="auth-form" id="suQuestAuthForm" data-mode="${mode}" novalidate>
+      <div class="auth-field">
+        <label for="sqUsername">Tên đăng nhập</label>
+        <input class="auth-input" id="sqUsername" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="Ví dụ: minhkhang12" value="${esc(prefillUsername)}">
+        ${isRegister ? `<div class="auth-hint">3–20 ký tự: chữ thường không dấu (a–z), số (0–9), gạch dưới (_) hoặc dấu chấm (.).</div>` : ""}
+      </div>
+      <div class="auth-field">
+        <label for="sqPassword">Mật khẩu</label>
+        <div class="auth-input-wrap">
+          <input class="auth-input" id="sqPassword" type="password" autocomplete="${isRegister ? "new-password" : "current-password"}" placeholder="${isRegister ? "Ít nhất 6 ký tự" : "Nhập mật khẩu"}">
+          <button type="button" class="auth-eye-btn" data-toggle-pw="sqPassword" aria-label="Hiện hoặc ẩn mật khẩu">👁</button>
+        </div>
+      </div>
+      ${isRegister ? `
+      <div class="auth-field">
+        <label for="sqPasswordConfirm">Nhập lại mật khẩu</label>
+        <div class="auth-input-wrap">
+          <input class="auth-input" id="sqPasswordConfirm" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu">
+          <button type="button" class="auth-eye-btn" data-toggle-pw="sqPasswordConfirm" aria-label="Hiện hoặc ẩn mật khẩu">👁</button>
+        </div>
+      </div>
+      <div class="auth-note">Không cần Gmail! Hãy ghi nhớ tên đăng nhập và mật khẩu vì hệ thống <strong class="auth-danger-text">không có chức năng gửi email đặt lại mật khẩu</strong>.</div>` : ""}
+      <div class="auth-error ${errorText ? "show" : ""}" id="sqAuthError">${esc(errorText)}</div>
+      <div class="auth-submit-row">
+        <button type="button" class="soft-btn" id="closeModal">Đóng</button>
+        <button type="submit" class="primary" id="sqAuthSubmit">${isRegister ? "Tạo tài khoản & đồng bộ" : "Đăng nhập"}</button>
+      </div>
+    </form>`;
+  modal(isRegister ? "Tạo tài khoản Sử Quest" : "Đăng nhập Sử Quest", body, `<span style="display:none"></span>`);
+  const actionsRow = document.querySelector("#modalContent > .button-row:last-child");
+  if (actionsRow) actionsRow.remove();
+  const form = document.getElementById("suQuestAuthForm");
+  if (form) {
+    form.addEventListener("submit", handleAuthSubmit);
+  }
+  setTimeout(() => document.getElementById("sqUsername")?.focus(), 40);
+}
+
+function showAuthError(msg) {
+  const el = document.getElementById("sqAuthError");
+  if (el) {
+    el.textContent = msg;
+    el.classList.add("show");
+  }
+}
+
+async function handleAuthSubmit(e) {
+  e.preventDefault();
+  if (authModeBusy) return;
+  if (!auth || !db || initError) {
+    const initDetail = initError?.code || initError?.message || "";
+    showAuthError(initDetail
+      ? `Không tải được kết nối Firebase (${String(initDetail).slice(0, 80)}). Hãy kiểm tra kết nối mạng và tải lại trang.`
+      : "Không tải được kết nối Firebase. Hãy kiểm tra kết nối mạng và tải lại trang.");
+    return;
+  }
+  const form = e.currentTarget;
+  const mode = form.dataset.mode === "register" ? "register" : "login";
+  const username = normalizeUsername(document.getElementById("sqUsername")?.value);
+  const password = String(document.getElementById("sqPassword")?.value || "");
+  const confirmPw = String(document.getElementById("sqPasswordConfirm")?.value || "");
+
+  const uErr = validateUsername(username);
+  if (uErr) { showAuthError(uErr); return; }
+  if (password.length < 6) { showAuthError("Mật khẩu phải có ít nhất 6 ký tự."); return; }
+  if (mode === "register" && password !== confirmPw) { showAuthError("Mật khẩu nhập lại chưa khớp."); return; }
+
+  const btn = document.getElementById("sqAuthSubmit");
+  authModeBusy = true;
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = mode === "register" ? "Đang tạo tài khoản..." : "Đang đăng nhập...";
+  }
+  const errBox = document.getElementById("sqAuthError");
+  if (errBox) errBox.classList.remove("show");
+
+  try {
+    const email = usernameToEmail(username);
+    if (mode === "register") {
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      currentUser = cred.user;
+      const localPkg = getLocalPackage();
+      const pushed = await pushLocalToCloud(currentUser.uid, username, { showToast: false });
+      if (!pushed) {
+        const pushCode = lastPushError?.code || "";
+        showAuthError(pushCode
+          ? `Đã tạo tài khoản nhưng chưa lưu được dữ liệu lên Firestore (${pushCode}). ${mapFirebaseAuthError(lastPushError)}`
+          : "Đã tạo tài khoản nhưng chưa lưu được dữ liệu lên Firestore. Hãy chắc chắn bạn đã dán và Xuất bản firestore.rules trên Firebase Console.");
+        return;
+      }
+      closeModal({ silent: true });
+      AudioManager.playSfx("completeActivity");
+      toast(hasMeaningfulProgress(localPkg)
+        ? `Đã tạo @${username} và đồng bộ tiến độ hiện có!`
+        : `Chào mừng @${username}! Tiến độ sẽ tự động lưu lên tài khoản.`);
+      openProfile();
+    } else {
+      const cred = await signInWithEmailAndPassword(auth, email, password);
+      currentUser = cred.user;
+      const localPkg = getLocalPackage();
+      const localHasData = hasMeaningfulProgress(localPkg);
+      const cloudRecord = await fetchCloudSave(currentUser.uid);
+      const cloudHasData = !!cloudRecord && hasMeaningfulProgress(cloudRecord.pkg);
+
+      if (cloudHasData && localHasData) {
+        // Case 3: Both local and account have progress -> ask user!
+        showConflictModal(localPkg, cloudRecord);
+        return;
+      }
+      if (cloudHasData && !localHasData) {
+        // Case 2: Existing account + fresh local -> pull cloud automatically!
+        applyPackageToApp(cloudRecord.pkg);
+        writeMeta({
+          uid: currentUser.uid,
+          username,
+          pendingSync: false,
+          lastSyncedAt: Date.now(),
+          lastCloudUpdatedMs: cloudRecord.updatedMs || Date.now()
+        });
+        setStatus("synced", "Đã đồng bộ");
+        closeModal({ silent: true });
+        AudioManager.playSfx("completeActivity");
+        toast(`Đã tải toàn bộ tiến độ của @${username}!`);
+        openProfile();
+        return;
+      }
+      // Case 1 & Case 2c: Cloud empty -> push local directly (whether empty or populated), no prompt!
+      const pushed = await pushLocalToCloud(currentUser.uid, username, { showToast: false });
+      closeModal({ silent: true });
+      if (pushed) {
+        AudioManager.playSfx("completeActivity");
+        toast(`Đã đăng nhập @${username}!`);
+      }
+      openProfile();
+    }
+  } catch (err) {
+    showAuthError(mapFirebaseAuthError(err));
+  } finally {
+    authModeBusy = false;
+    if (btn && document.body.contains(btn)) {
+      btn.disabled = false;
+      btn.textContent = mode === "register" ? "Tạo tài khoản & đồng bộ" : "Đăng nhập";
+    }
+  }
+}
+
+async function syncNow() {
+  if (!currentUser || !db || syncInFlight) return;
+  if (!navigator.onLine) {
+    setStatus("offline", "Đang ngoại tuyến");
+    toast("Bạn đang mất mạng — dữ liệu vẫn an toàn trên máy.");
+    return;
+  }
+  const meta = readMeta();
+  const username = emailToUsername(currentUser.email);
+  if (meta.pendingSync && meta.uid === currentUser.uid) {
+    await pushLocalToCloud(currentUser.uid, username, { showToast: true });
+    return;
+  }
+  setStatus("syncing", "Đang kiểm tra dữ liệu mới...");
+  try {
+    const cloudRecord = await fetchCloudSave(currentUser.uid);
+    const localPkg = getLocalPackage();
+    if (!cloudRecord) {
+      await pushLocalToCloud(currentUser.uid, username, { showToast: true });
+      return;
+    }
+    if (cloudRecord.updatedMs > (meta.lastCloudUpdatedMs || 0)) {
+      applyPackageToApp(cloudRecord.pkg);
+      writeMeta({
+        uid: currentUser.uid,
+        username,
+        pendingSync: false,
+        lastSyncedAt: Date.now(),
+        lastCloudUpdatedMs: cloudRecord.updatedMs
+      });
+      setStatus("synced", "Đã đồng bộ");
+      toast("Đã cập nhật tiến độ mới nhất từ tài khoản!");
+    } else if (hasMeaningfulProgress(localPkg) && !hasMeaningfulProgress(cloudRecord.pkg)) {
+      await pushLocalToCloud(currentUser.uid, username, { showToast: true });
+    } else {
+      writeMeta({ lastSyncedAt: Date.now(), pendingSync: false });
+      setStatus("synced", "Đã đồng bộ");
+      toast("Dữ liệu của bạn đã là mới nhất!");
+    }
+  } catch (err) {
+    setStatus("error", "Không đồng bộ được");
+    toast(mapFirebaseAuthError(err));
+  }
+}
+
+function confirmLogout() {
+  const meta = readMeta();
+  const warning = meta.pendingSync
+    ? "Đang có thay đổi chưa kịp đẩy lên tài khoản — mình sẽ thử đồng bộ trước khi đăng xuất."
+    : "Tiến độ vẫn được lưu an toàn trên tài khoản để bạn đăng nhập lại ở bất kỳ thiết bị nào.";
+  modal(
+    "Đăng xuất tài khoản?",
+    `<p style="margin:0">${warning}</p>`,
+    `<button type="button" class="soft-btn" id="closeModal">Hủy</button>
+     <button type="button" class="danger-btn" id="confirmCloudLogout">Đăng xuất</button>`
+  );
+}
+
+async function logout() {
+  if (!auth) return;
+  if (syncTimer) {
+    clearTimeout(syncTimer);
+    syncTimer = null;
+  }
+  const meta = readMeta();
+  if (currentUser && meta.pendingSync && navigator.onLine) {
+    await pushLocalToCloud(currentUser.uid, emailToUsername(currentUser.email));
+  }
+  try {
+    await signOut(auth);
+  } catch (e) {
+    console.warn("Lỗi khi đăng xuất", e);
+  }
+  currentUser = null;
+  pendingConflict = null;
+  writeMeta({ uid: "", username: "", pendingSync: false, lastCloudUpdatedMs: 0 });
+  closeModal({ silent: true });
+  toast("Đã đăng xuất khỏi tài khoản.");
+  openProfile();
+}
+
+function getSummary() {
+  const meta = readMeta();
+  const signedIn = !!currentUser;
+  return {
+    ready: authResolvedInitial,
+    signedIn,
+    username: signedIn ? emailToUsername(currentUser.email) : "",
+    status: statusCode,
+    statusText: statusMessage,
+    syncing: syncInFlight,
+    pendingSync: !!meta.pendingSync,
+    lastSyncedLabel: meta.lastSyncedAt ? formatSyncTime(meta.lastSyncedAt) : ""
+  };
+}
+
+window.SuQuestCloud = {
+  getSummary,
+  openAuthModal,
+  notifyLocalChange: scheduleCloudSync,
+  syncNow,
+  confirmLogout,
+  logout,
+  resolveConflict
+};
+
+try {
+  app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+
+  onAuthStateChanged(auth, async (user) => {
+    authResolvedInitial = true;
+    currentUser = user || null;
+    if (!user) {
+      refreshProfileCardIfOpen();
+      return;
+    }
+    const username = emailToUsername(user.email);
+    const meta = readMeta();
+    writeMeta({ uid: user.uid, username });
+
+    // Avoid interfering with active login/register submission flow
+    if (authModeBusy || pendingConflict) {
+      refreshProfileCardIfOpen();
+      return;
+    }
+
+    if (!navigator.onLine) {
+      setStatus("offline", "Ngoại tuyến · chờ mạng");
+      return;
+    }
+
+    try {
+      if (meta.pendingSync && meta.uid === user.uid) {
+        await pushLocalToCloud(user.uid, username);
+        return;
+      }
+      const cloudRecord = await fetchCloudSave(user.uid);
+      if (cloudRecord && cloudRecord.updatedMs > (meta.lastCloudUpdatedMs || 0)) {
+        const localPkg = getLocalPackage();
+        // Auto-pull newer cloud save silently on returning device
+        if (meta.uid === user.uid || !hasMeaningfulProgress(localPkg)) {
+          applyPackageToApp(cloudRecord.pkg);
+          writeMeta({
+            uid: user.uid,
+            username,
+            pendingSync: false,
+            lastSyncedAt: Date.now(),
+            lastCloudUpdatedMs: cloudRecord.updatedMs
+          });
+          setStatus("synced", "Đã đồng bộ");
+          toast("Đã tự động cập nhật tiến độ mới nhất từ tài khoản!");
+        }
+      } else {
+        setStatus("synced", "Đã đồng bộ");
+      }
+    } catch (err) {
+      if (err?.code === "permission-denied" || String(err?.message || "").includes("permission")) {
+        setStatus("error", "Thiếu quyền Firestore (hãy xuất bản Rules)");
+      } else {
+        setStatus("offline", "Chưa kết nối được đám mây");
+      }
+    }
+  });
+
+  window.addEventListener("online", () => {
+    if (!currentUser) return;
+    const meta = readMeta();
+    if (meta.pendingSync && meta.uid === currentUser.uid) {
+      pushLocalToCloud(currentUser.uid, emailToUsername(currentUser.email));
+    } else {
+      syncNow();
+    }
+  });
+
+  window.addEventListener("offline", () => {
+    if (currentUser) setStatus("offline", "Ngoại tuyến · chờ mạng");
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!currentUser || pendingConflict) return;
+    const meta = readMeta();
+    if (document.hidden) {
+      if (syncTimer) {
+        clearTimeout(syncTimer);
+        syncTimer = null;
+      }
+      if (meta.pendingSync && meta.uid === currentUser.uid && navigator.onLine) {
+        pushLocalToCloud(currentUser.uid, emailToUsername(currentUser.email));
+      }
+    } else if (navigator.onLine) {
+      if (meta.pendingSync && meta.uid === currentUser.uid) {
+        pushLocalToCloud(currentUser.uid, emailToUsername(currentUser.email));
+      } else {
+        // Lightweight single-doc freshness check when returning to tab
+        fetchCloudSave(currentUser.uid).then((cloudRecord) => {
+          if (cloudRecord && cloudRecord.updatedMs > (readMeta().lastCloudUpdatedMs || 0) && !pendingConflict) {
+            applyPackageToApp(cloudRecord.pkg);
+            writeMeta({
+              uid: currentUser.uid,
+              username: emailToUsername(currentUser.email),
+              pendingSync: false,
+              lastSyncedAt: Date.now(),
+              lastCloudUpdatedMs: cloudRecord.updatedMs
+            });
+            setStatus("synced", "Đã đồng bộ");
+            toast("Đã cập nhật tiến độ mới từ thiết bị khác!");
+          }
+        }).catch(() => {});
+      }
+    }
+  });
+
+  window.addEventListener("pagehide", () => {
+    const meta = readMeta();
+    if (currentUser && meta.pendingSync && meta.uid === currentUser.uid && navigator.onLine) {
+      if (syncTimer) {
+        clearTimeout(syncTimer);
+        syncTimer = null;
+      }
+      pushLocalToCloud(currentUser.uid, emailToUsername(currentUser.email));
+    }
+  });
+
+  window.addEventListener("beforeunload", (e) => {
+    const meta = readMeta();
+    if (currentUser && meta.pendingSync && meta.uid === currentUser.uid) {
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
+} catch (err) {
+  initError = err;
+  console.error("Không thể khởi tạo Firebase:", err);
+}
 </script>
 </body>
 </html>
