@@ -989,6 +989,10 @@ body.home-view #winterSnow { display: block; }
 .winter-candy-pill { border-radius: 13px; padding: 8px 11px; background: #fff2d6; color: #946717; font-size: 12px; font-weight: 1000; }
 .winter-question { background: #fff; border: 1px solid #dfebf7; border-radius: 23px; padding: clamp(17px, 4vw, 28px); box-shadow: 0 10px 28px rgba(35,75,125,.08); }
 .winter-question h2 { font-size: clamp(19px, 2.7vw, 25px); line-height: 1.4; margin: 3px 0 17px; color: #263c5e; }
+.winter-q-count { color: #345b8b; }
+.winter-quiz-top .winter-kicker { color: #7992b3; }
+.winter-candy-tag { background: #eaf6ff; color: #3777a7; }
+.winter-note-line { font-size: 11px; color: #7b8ba2; }
 .winter-question .answer-option { min-height: 52px; }
 .winter-feedback { margin-top: 14px; padding: 13px 14px; border-radius: 14px; font-size: 13px; line-height: 1.5; }
 .winter-feedback.good { background: #edf9f3; border: 1px solid #c9ebd8; color: #257454; }
@@ -1110,13 +1114,21 @@ body.winter-theme-active .page-head h1,
 body.winter-theme-active .unit-head h3,
 body.winter-theme-active .panel h3,
 body.winter-theme-active .lesson-top h1,
-body.winter-theme-active .winter-panel h3 { color: #f0f8ff; }
+body.winter-theme-active .winter-panel h3,
+body.winter-theme-active .winter-panel h4,
+body.winter-theme-active .winter-question h2,
+body.winter-theme-active .question-card h2,
+body.winter-theme-active .winter-q-count,
+body.winter-theme-active .winter-quiz-top b { color: #f5fbff; }
+body.winter-theme-active .winter-quiz-top .winter-kicker { color: #9ed2f5; }
+body.winter-theme-active .winter-candy-tag { background: rgba(76,185,237,.18); color: #cdeeff; border: 1px solid rgba(137,205,244,.32); }
+body.winter-theme-active .winter-note-line { color: #b8d6ee; }
 body.winter-theme-active .eyebrow,
 body.winter-theme-active .section-label { color: #91c5e7; }
 body.winter-theme-active .page-head p,
 body.winter-theme-active .unit-head p,
 body.winter-theme-active .lesson-top p,
-body.winter-theme-active .muted { color: #a9c5df; }
+body.winter-theme-active .muted { color: #b8d3eb; }
 body.winter-theme-active .section-card,
 body.winter-theme-active .panel,
 body.winter-theme-active .quick-card,
@@ -6977,7 +6989,7 @@ function renderWinterHome() {
           <div class="winter-rule"><b>🍬 +3</b>kẹo cho mỗi câu đúng</div>
           <div class="winter-rule"><b>⚡ 15′</b>hồi 1 năng lượng sau khi mất lượt</div>
         </div>
-        <div style="font-size:11px;color:#7b8ba2">Năng lượng tối đa: ${WINTER_MAX_ENERGY}. Hiện có <b>${pool.length}</b> câu hỏi từ <b>${new Set([...(state.completed || []), ...(state.studied || [])]).size}</b> bài nhỏ đã học.</div>
+        <div class="winter-note-line">Năng lượng tối đa: ${WINTER_MAX_ENERGY}. Hiện có <b>${pool.length}</b> câu hỏi từ <b>${new Set([...(state.completed || []), ...(state.studied || [])]).size}</b> bài nhỏ đã học.</div>
         <div class="winter-energybar"><span data-winter-energybar style="width:${winterData.energy / WINTER_MAX_ENERGY * 100}%"></span></div>
         <div class="muted" data-winter-recharge style="font-size:11px;margin-top:7px">${winterRechargeText()}</div>
         <div class="winter-actions">
@@ -7159,11 +7171,11 @@ function winterRenderQuestion() {
       </div>
       <div class="winter-quiz-top">
         <div>
-          <div class="winter-kicker" style="color:#7992b3">MÙA TUYẾT KẸO NGỌT</div>
+          <div class="winter-kicker">MÙA TUYẾT KẸO NGỌT</div>
           <div class="winter-heartline" aria-label="Còn ${r.hearts} mạng">${hearts}</div>
         </div>
         <div style="text-align:right">
-          <b style="color:#345b8b">Câu ${r.answered + 1}</b>
+          <b class="winter-q-count">Câu ${r.answered + 1}</b>
           <div class="muted" style="font-size:10px">Trả lời đúng: ${r.correct} · Sai: ${r.wrong}</div>
         </div>
       </div>
@@ -7171,7 +7183,7 @@ function winterRenderQuestion() {
         <div class="q-meta">
           <span class="tag">${TYPE_LABELS[q.type] || "Câu hỏi"}</span>
           <span class="tag level">${esc(q.level || "Thông hiểu")}</span>
-          <span class="tag" style="background:#eaf6ff;color:#3777a7">+3 🍬 / câu đúng</span>
+          <span class="tag winter-candy-tag">+3 🍬 / câu đúng</span>
         </div>
         ${q.source ? `<div class="source-box">${esc(q.source)}</div>` : ""}
         <h2>${esc(q.prompt)}</h2>
