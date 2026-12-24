@@ -2,6 +2,62 @@ window.SU_QUEST_DATA = {
   "version": "3.1",
   "units": [
     {
+      "id": "u61",
+      "book": 6,
+      "title": "Bối cảnh lịch sử và sự chuẩn bị Tổng khởi nghĩa",
+      "subtitle": "Thời cơ Cách mạng tháng Tám, chủ trương của Đảng và các hội nghị ở Tân Trào",
+      "icon": "⏳",
+      "color": "#d97706"
+    },
+    {
+      "id": "u62",
+      "book": 6,
+      "title": "Diễn biến chính của Cách mạng tháng Tám năm 1945",
+      "subtitle": "Các mốc Tổng khởi nghĩa giành chính quyền và sự ra đời nước Việt Nam Dân chủ Cộng hòa",
+      "icon": "🚩",
+      "color": "#d64545"
+    },
+    {
+      "id": "u63",
+      "book": 6,
+      "title": "Nguyên nhân thắng lợi, ý nghĩa và bài học kinh nghiệm",
+      "subtitle": "Phân loại nguyên nhân, ý nghĩa dân tộc – quốc tế và ba bài học lớn",
+      "icon": "🌟",
+      "color": "#2f9e84"
+    },
+    {
+      "id": "u71",
+      "book": 7,
+      "title": "Bối cảnh lịch sử và Kháng chiến ở Nam Bộ (1945–1946)",
+      "subtitle": "Tình thế sau Cách mạng tháng Tám, kháng chiến Nam Bộ và sách lược hòa hoãn",
+      "icon": "⚖️",
+      "color": "#2b7a78"
+    },
+    {
+      "id": "u72",
+      "book": 7,
+      "title": "Thắng lợi quân sự tiêu biểu (1946–1950)",
+      "subtitle": "Đô thị phía Bắc, chiến dịch Việt Bắc 1947 và chiến dịch Biên giới 1950",
+      "icon": "🛡️",
+      "color": "#3b6ea5"
+    },
+    {
+      "id": "u73",
+      "book": 7,
+      "title": "Bước phát triển mới và thắng lợi quyết định (1951–1954)",
+      "subtitle": "Hậu phương lớn mạnh, Đông – Xuân 1953–1954 và chiến dịch Điện Biên Phủ",
+      "icon": "🔥",
+      "color": "#c95f42"
+    },
+    {
+      "id": "u74",
+      "book": 7,
+      "title": "Nguyên nhân thắng lợi và ý nghĩa lịch sử",
+      "subtitle": "Tổng kết nguyên nhân chủ quan, khách quan và tầm vóc thời đại",
+      "icon": "🏆",
+      "color": "#b78328"
+    },
+    {
       "id": "u81",
       "book": 8,
       "title": "Từ sau Hiệp định Giơ-ne-vơ đến Đồng khởi (1954–1960)",
@@ -107,6 +163,756 @@ window.SU_QUEST_DATA = {
     }
   ],
   "lessons": [
+    {
+      "id": "l61",
+      "book": 6,
+      "unit": "u61",
+      "title": "6.1 · Bối cảnh lịch sử và thời cơ của Cách mạng tháng Tám",
+      "subtitle": "Bối cảnh thế giới, trong nước và thời cơ Tổng khởi nghĩa",
+      "icon": "⏳",
+      "notes": [
+        "Thế giới: Đầu [[date|tháng 8-1945]], Chiến tranh thế giới thứ hai sắp kết thúc. [[event|Hội nghị Pốt-xđam]] ([[date|17-7 → 2-8-1945]]) giao quân Trung Hoa Dân quốc giải giáp Nhật phía Bắc vĩ tuyến 16, quân Anh phía Nam vĩ tuyến 16.",
+        "Thời cơ trực tiếp: Ngày [[date|15-8-1945]], Nhật Bản [[event|đầu hàng Đồng minh không điều kiện]].",
+        "Trong nước: Ngày [[date|9-3-1945]], Nhật [[event|đảo chính Pháp]], độc chiếm Đông Dương; ngày [[date|12-3-1945]], Đảng ra [[event|Chỉ thị “Nhật – Pháp bắn nhau và hành động của chúng ta”]], phát động cao trào kháng Nhật, cứu nước.",
+        "Cấp bách: Cao trào kháng Nhật, cứu nước ([[date|tháng 3 – 8-1945]]) đã tập dượt quần chúng. Phải tranh thủ [[event|Tổng khởi nghĩa]] trước khi quân Đồng minh vào Đông Dương giải giáp quân Nhật, để tránh phải đối mặt với nhiều thế lực cùng một lúc."
+      ],
+      "keys": [
+        "Mốc quyết định thời cơ: [[date|15-8-1945]] — Nhật [[event|đầu hàng Đồng minh không điều kiện]]. Cần tranh thủ giành chính quyền trước khi quân Đồng minh vào Đông Dương.",
+        "Tránh nhầm: [[event|Hội nghị Pốt-xđam]] chỉ phân công giải giáp quân Nhật, không phải mốc tạo thời cơ trực tiếp.",
+        "[[date|12-3-1945]]: Chỉ thị “Nhật – Pháp bắn nhau và hành động của chúng ta” xác định kẻ thù chính trước mắt là phát xít Nhật."
+      ],
+      "cards": [
+        [
+          "Hội nghị Pốt-xđam (17-7 → 2-8-1945)",
+          "Bắc vĩ tuyến 16: quân Trung Hoa Dân quốc giải giáp Nhật. Nam vĩ tuyến 16: quân Anh."
+        ],
+        [
+          "Ngày 9-3-1945",
+          "Nhật đảo chính Pháp, độc chiếm Đông Dương; trở thành kẻ thù chính trước mắt."
+        ],
+        [
+          "Chỉ thị ngày 12-3-1945",
+          "“Nhật – Pháp bắn nhau và hành động của chúng ta” — xác định phát xít Nhật là kẻ thù chính, phát động cao trào kháng Nhật, cứu nước."
+        ],
+        [
+          "Ngày 15-8-1945",
+          "Nhật đầu hàng Đồng minh không điều kiện — điều kiện khách quan trực tiếp tạo thời cơ."
+        ],
+        [
+          "Vì sao thời cơ cấp bách?",
+          "Phải tranh thủ Tổng khởi nghĩa giành chính quyền trước khi quân Đồng minh vào Đông Dương giải giáp quân Nhật, tránh đối mặt với nhiều phe cùng một lúc."
+        ]
+      ],
+      "timeline": [
+        [
+          "9-3-1945",
+          "Nhật đảo chính Pháp, độc chiếm Đông Dương."
+        ],
+        [
+          "12-3-1945",
+          "Đảng ra Chỉ thị “Nhật – Pháp bắn nhau và hành động của chúng ta”."
+        ],
+        [
+          "17-7 → 2-8-1945",
+          "Hội nghị Pốt-xđam phân công giải giáp quân Nhật ở Đông Dương."
+        ],
+        [
+          "15-8-1945",
+          "Nhật Bản đầu hàng Đồng minh không điều kiện."
+        ]
+      ]
+    },
+    {
+      "id": "l62",
+      "book": 6,
+      "unit": "u61",
+      "title": "6.2 · Chủ trương của Đảng và sự chuẩn bị Tổng khởi nghĩa",
+      "subtitle": "Quyết định phát động Tổng khởi nghĩa và các hội nghị ở Tân Trào",
+      "icon": "📜",
+      "notes": [
+        "Tiền đề căn cứ địa: Ngày [[date|4-6-1945]], [[name|Khu giải phóng Việt Bắc]] được thành lập, trở thành căn cứ địa chính của cách mạng cả nước.",
+        "Ngày [[date|13-8-1945]]: Trung ương Đảng và Tổng bộ Việt Minh lập [[name|Ủy ban Khởi nghĩa toàn quốc]], ban bố [[event|Quân lệnh số 1]] phát động Tổng khởi nghĩa.",
+        "Ngày [[date|14–15-8-1945]]: [[event|Hội nghị toàn quốc của Đảng]] tại Tân Trào thông qua kế hoạch Tổng khởi nghĩa và chính sách đối nội, đối ngoại.",
+        "Ngày [[date|16–17-8-1945]]: [[event|Đại hội Quốc dân]] tại Tân Trào tán thành Tổng khởi nghĩa, thông qua 10 chính sách của Việt Minh, cử [[name|Ủy ban Dân tộc giải phóng Việt Nam]] (tức Chính phủ lâm thời) do Hồ Chí Minh làm Chủ tịch.",
+        "Từ [[date|14-8-1945]], nhiều địa phương chủ động khởi nghĩa theo tình hình cụ thể tại nơi mình."
+      ],
+      "keys": [
+        "[[date|13-8]]: Ủy ban Khởi nghĩa toàn quốc & Quân lệnh số 1 → [[date|14–15-8]]: Hội nghị toàn quốc của Đảng → [[date|16–17-8]]: Đại hội Quốc dân.",
+        "Tránh nhầm: Ủy ban Khởi nghĩa toàn quốc ([[date|13-8]]) khác Ủy ban Dân tộc giải phóng Việt Nam ([[date|16–17-8]], Chủ tịch Hồ Chí Minh)."
+      ],
+      "cards": [
+        [
+          "4-6-1945",
+          "Thành lập Khu giải phóng Việt Bắc, trở thành căn cứ địa chính của cách mạng cả nước."
+        ],
+        [
+          "13-8-1945",
+          "Lập Ủy ban Khởi nghĩa toàn quốc và ban bố Quân lệnh số 1."
+        ],
+        [
+          "14–15-8-1945",
+          "Hội nghị toàn quốc của Đảng ở Tân Trào: kế hoạch Tổng khởi nghĩa và chính sách sau khi giành chính quyền."
+        ],
+        [
+          "16–17-8-1945",
+          "Đại hội Quốc dân ở Tân Trào: tán thành Tổng khởi nghĩa, thông qua 10 chính sách Việt Minh."
+        ],
+        [
+          "Ủy ban Dân tộc giải phóng Việt Nam",
+          "Do Đại hội Quốc dân cử ra, Hồ Chí Minh làm Chủ tịch."
+        ]
+      ],
+      "timeline": [
+        [
+          "4-6-1945",
+          "Thành lập Khu giải phóng Việt Bắc — căn cứ địa chính của cả nước."
+        ],
+        [
+          "13-8-1945",
+          "Lập Ủy ban Khởi nghĩa toàn quốc, ra Quân lệnh số 1."
+        ],
+        [
+          "14–15-8-1945",
+          "Hội nghị toàn quốc của Đảng họp tại Tân Trào."
+        ],
+        [
+          "16–17-8-1945",
+          "Đại hội Quốc dân tại Tân Trào, cử Ủy ban Dân tộc giải phóng Việt Nam."
+        ]
+      ]
+    },
+    {
+      "id": "l63",
+      "book": 6,
+      "unit": "u62",
+      "title": "6.3 · Diễn biến Tổng khởi nghĩa và sự thành lập nước Việt Nam Dân chủ Cộng hòa",
+      "subtitle": "Các mốc giành chính quyền và lễ Tuyên ngôn Độc lập 2-9-1945",
+      "icon": "🚩",
+      "notes": [
+        "Chiều [[date|16-8-1945]]: Giải phóng quân do Võ Nguyên Giáp chỉ huy tiến từ Tân Trào về giải phóng Thái Nguyên.",
+        "Ngày [[date|18-8-1945]]: 4 tỉnh giành chính quyền sớm nhất là [[name|Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam]].",
+        "Ba đô thị lớn & nơi cuối: [[date|19-8]] (Hà Nội) → [[date|23-8]] (Huế) → [[date|25-8]] (Sài Gòn) → [[date|28-8]] (Đồng Nai Thượng, Hà Tiên).",
+        "Ngày [[date|30-8-1945]]: Vua [[name|Bảo Đại]] thoái vị tại Huế, chấm dứt chế độ quân chủ.",
+        "Ngày [[date|2-9-1945]]: Chủ tịch Hồ Chí Minh đọc [[event|Tuyên ngôn Độc lập]] tại Quảng trường Ba Đình, khai sinh nước Việt Nam Dân chủ Cộng hòa.",
+        "Đặc điểm & tính chất: Tổng khởi nghĩa thắng lợi nhanh trong khoảng [[date|15 ngày]] ([[date|14–28-8-1945]]), ít đổ máu vì quân Nhật nhiều nơi án binh bất động. Đây là cuộc [[event|cách mạng giải phóng dân tộc]] điển hình."
+      ],
+      "keys": [
+        "Chuỗi mốc: [[date|18-8]] (4 tỉnh) → [[date|19-8]] (Hà Nội) → [[date|23-8]] (Huế) → [[date|25-8]] (Sài Gòn) → [[date|28-8]] (Đồng Nai Thượng, Hà Tiên) → [[date|30-8]] (Bảo Đại thoái vị) → [[date|2-9]] (Tuyên ngôn Độc lập)."
+      ],
+      "cards": [
+        [
+          "16-8-1945",
+          "Giải phóng quân (Võ Nguyên Giáp chỉ huy) từ Tân Trào tiến về Thái Nguyên."
+        ],
+        [
+          "18-8-1945",
+          "4 tỉnh sớm nhất: Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam."
+        ],
+        [
+          "19-8 · 23-8 · 25-8",
+          "Hà Nội (19-8) → Huế (23-8) → Sài Gòn (25-8)."
+        ],
+        [
+          "28-8-1945",
+          "Hai nơi cuối cùng giành chính quyền: Đồng Nai Thượng, Hà Tiên."
+        ],
+        [
+          "30-8-1945",
+          "Bảo Đại thoái vị tại Huế; chế độ quân chủ chấm dứt."
+        ],
+        [
+          "2-9-1945",
+          "Đọc Tuyên ngôn Độc lập tại Ba Đình, khai sinh Việt Nam Dân chủ Cộng hòa."
+        ]
+      ],
+      "timeline": [
+        [
+          "16-8-1945",
+          "Giải phóng quân tiến về giải phóng Thái Nguyên."
+        ],
+        [
+          "18-8-1945",
+          "4 tỉnh sớm nhất: Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam."
+        ],
+        [
+          "19-8-1945",
+          "Hà Nội giành chính quyền."
+        ],
+        [
+          "23-8-1945",
+          "Huế giành chính quyền."
+        ],
+        [
+          "25-8-1945",
+          "Sài Gòn giành chính quyền."
+        ],
+        [
+          "28-8-1945",
+          "Đồng Nai Thượng và Hà Tiên giành chính quyền."
+        ],
+        [
+          "30-8-1945",
+          "Vua Bảo Đại thoái vị tại Huế."
+        ],
+        [
+          "2-9-1945",
+          "Tuyên ngôn Độc lập tại Quảng trường Ba Đình."
+        ]
+      ]
+    },
+    {
+      "id": "l64",
+      "book": 6,
+      "unit": "u63",
+      "title": "6.4 · Nguyên nhân thắng lợi của Cách mạng tháng Tám năm 1945",
+      "subtitle": "Nguyên nhân chủ quan (quyết định) và nguyên nhân khách quan",
+      "icon": "🎯",
+      "notes": [
+        "[[event|Chủ quan — quyết định]]: Đường lối đúng đắn, sáng tạo của Đảng Cộng sản Đông Dương và Chủ tịch Hồ Chí Minh; linh hoạt chớp thời cơ.",
+        "Chủ quan — nhân dân: Truyền thống yêu nước, đoàn kết của toàn dân dưới ngọn cờ Việt Minh.",
+        "Chủ quan — chuẩn bị [[date|15 năm]]: Qua 3 lần tập dượt, xây dựng lực lượng chính trị, vũ trang, căn cứ địa; kết hợp đấu tranh chính trị, vũ trang và ngoại giao.",
+        "[[event|Khách quan]]: Thắng lợi của Đồng minh và Liên Xô đánh bại phát xít Nhật tạo thời cơ thuận lợi."
+      ],
+      "keys": [
+        "Nhân tố quyết định: Sự lãnh đạo của [[name|Đảng và Chủ tịch Hồ Chí Minh]] (chủ quan).",
+        "Tránh nhầm: Yêu nước và chuẩn bị [[date|15 năm]] là chủ quan; thắng lợi chống phát xít của Đồng minh là khách quan."
+      ],
+      "cards": [
+        [
+          "Nguyên nhân quyết định",
+          "Đường lối đúng đắn, sáng tạo của Đảng và Chủ tịch Hồ Chí Minh."
+        ],
+        [
+          "Chuẩn bị 15 năm",
+          "Xây dựng lực lượng chính trị, vũ trang, căn cứ địa và tập dượt quần chúng."
+        ],
+        [
+          "Nguyên nhân khách quan",
+          "Thắng lợi của Đồng minh và Liên Xô đánh bại phát xít Nhật."
+        ],
+        [
+          "Hình thức đấu tranh",
+          "Kết hợp đấu tranh chính trị, vũ trang và ngoại giao."
+        ],
+        [
+          "3 lần tập dượt",
+          "Các phong trào đấu tranh trước Tổng khởi nghĩa giúp Đảng và quần chúng rèn luyện lực lượng."
+        ]
+      ],
+      "timeline": [
+        [
+          "1930–1945",
+          "Chuẩn bị liên tục 15 năm của Đảng và nhân dân."
+        ],
+        [
+          "8-1945",
+          "Chớp thời cơ khách quan bằng sức mạnh chủ quan."
+        ]
+      ]
+    },
+    {
+      "id": "l65",
+      "book": 6,
+      "unit": "u63",
+      "title": "6.5 · Ý nghĩa lịch sử và bài học kinh nghiệm",
+      "subtitle": "Ý nghĩa trong nước, quốc tế và ba bài học kinh nghiệm",
+      "icon": "🌟",
+      "notes": [
+        "Trong nước: Lật đổ thực dân Pháp (hơn [[date|80 năm]]), quân phiệt Nhật (gần [[date|5 năm]]) và chế độ quân chủ (hơn [[date|1 000 năm]]).",
+        "Vị thế mới: Khai sinh Việt Nam Dân chủ Cộng hòa ([[date|2-9-1945]]). Đảng trở thành đảng cầm quyền; nhân dân làm chủ đất nước; mở ra [[event|kỉ nguyên độc lập, tự do]], gắn độc lập dân tộc với chủ nghĩa xã hội.",
+        "Quốc tế: Là cuộc cách mạng giải phóng dân tộc đầu tiên thắng lợi ở một nước thuộc địa, góp phần đánh bại phát xít, làm tan rã hệ thống thuộc địa và cổ vũ các dân tộc bị áp bức.",
+        "Ba bài học: (1) Lãnh đạo đúng đắn, linh hoạt của Đảng; (2) Đại đoàn kết dân tộc ([[name|Mặt trận Việt Minh]]); (3) Chủ động, mau lẹ nắm bắt thời cơ."
+      ],
+      "keys": [
+        "Ba con số: Pháp >[[date|80 năm]] · Nhật gần [[date|5 năm]] · quân chủ >[[date|1 000 năm]].",
+        "Ba bài học: [[event|Lãnh đạo của Đảng]] · [[event|Đại đoàn kết]] (Việt Minh) · [[event|Nắm bắt thời cơ]]."
+      ],
+      "cards": [
+        [
+          "Ách thống trị bị xóa bỏ",
+          "Pháp (>80 năm), Nhật (gần 5 năm) và quân chủ (>1 000 năm)."
+        ],
+        [
+          "Vị thế mới",
+          "Đảng cầm quyền; nhân dân từ nô lệ thành người làm chủ đất nước."
+        ],
+        [
+          "Ý nghĩa quốc tế",
+          "Chống phát xít, làm tan rã thuộc địa, cổ vũ giải phóng dân tộc."
+        ],
+        [
+          "Ba bài học lớn",
+          "1) Lãnh đạo của Đảng; 2) Đại đoàn kết (Việt Minh); 3) Nắm bắt thời cơ."
+        ]
+      ],
+      "timeline": [
+        [
+          ">80 năm",
+          "Lật đổ thực dân Pháp."
+        ],
+        [
+          "Gần 5 năm",
+          "Đánh đổ quân phiệt Nhật."
+        ],
+        [
+          ">1 000 năm",
+          "Chấm dứt chế độ quân chủ (30-8-1945)."
+        ],
+        [
+          "2-9-1945",
+          "Mở ra kỉ nguyên độc lập, tự do."
+        ]
+      ]
+    },
+    {
+      "id": "l71",
+      "book": 7,
+      "unit": "u71",
+      "title": "7.1 · Bối cảnh lịch sử sau Cách mạng tháng Tám",
+      "subtitle": "Thuận lợi cơ bản và tình thế “ngàn cân treo sợi tóc”",
+      "icon": "⚖️",
+      "notes": [
+        "[[event|Thế giới]]: Hệ thống xã hội chủ nghĩa đang hình thành; phong trào giải phóng dân tộc và đấu tranh vì hòa bình, dân chủ dâng cao.",
+        "Trật tự hai cực I-an-ta và Chiến tranh lạnh tác động trực tiếp đến cách mạng Việt Nam.",
+        "[[event|Thuận lợi]] (cơ bản, lâu dài): Có sự lãnh đạo của Đảng cầm quyền, chính quyền dân chủ nhân dân và nhân dân quyết tâm bảo vệ chế độ mới.",
+        "[[event|Khó khăn]] (tạm thời, trước mắt): Ngoại xâm, nội phản (quân Đồng minh, tàn quân Pháp và Nhật); chính quyền và lực lượng vũ trang còn non trẻ; kinh tế lạc hậu, hơn 90% dân số mù chữ → tình thế “ngàn cân treo sợi tóc”."
+      ],
+      "keys": [
+        "Phân biệt: [[event|Thuận lợi]] là cơ bản, lâu dài; [[event|khó khăn]] là tạm thời, trước mắt.",
+        "Tình thế sau [[date|9-1945]]: “ngàn cân treo sợi tóc”."
+      ],
+      "cards": [
+        [
+          "Tình hình thế giới sau 1945",
+          "Hệ thống XHCN hình thành; phong trào giải phóng dân tộc, hòa bình, dân chủ phát triển; chịu tác động từ trật tự hai cực I-an-ta và Chiến tranh lạnh."
+        ],
+        [
+          "Thuận lợi trong nước",
+          "Đảng lãnh đạo, chính quyền dân chủ nhân dân và nhân dân làm chủ đất nước, quyết tâm bảo vệ chế độ mới."
+        ],
+        [
+          "Khó khăn trong nước",
+          "Ngoại xâm và nội phản; chính quyền, lực lượng vũ trang non trẻ; kinh tế lạc hậu; hơn 90% dân số mù chữ."
+        ],
+        [
+          "Tình thế đất nước sau 1945",
+          "“Ngàn cân treo sợi tóc”."
+        ]
+      ],
+      "timeline": [
+        [
+          "Sau 1945",
+          "Trật tự hai cực I-an-ta và Chiến tranh lạnh tác động đến Việt Nam."
+        ],
+        [
+          "9-1945",
+          "Nước Việt Nam non trẻ đứng trước tình thế “ngàn cân treo sợi tóc”."
+        ]
+      ]
+    },
+    {
+      "id": "l72",
+      "book": 7,
+      "unit": "u71",
+      "title": "7.2 · Kháng chiến ở Nam Bộ và hòa hoãn với Pháp",
+      "subtitle": "Chống Pháp trở lại xâm lược Nam Bộ và sách lược ngoại giao 1946",
+      "icon": "🕊️",
+      "notes": [
+        "Đêm [[date|22]] rạng sáng [[date|23-9-1945]]: Pháp đánh úp trụ sở Ủy ban nhân dân Nam Bộ và cơ quan tự vệ Sài Gòn, mở đầu cuộc chiến tranh xâm lược Việt Nam lần thứ hai.",
+        "[[date|23-9-1945]]: [[event|Ủy ban Kháng chiến Nam Bộ]] được thành lập. Quân dân Nam Bộ kìm chân địch; cả nước chi viện bằng các đoàn quân “Nam tiến”.",
+        "Ý nghĩa kháng chiến Nam Bộ: Bước đầu làm thất bại kế hoạch “đánh nhanh thắng nhanh” của Pháp, tạo điều kiện chuẩn bị kháng chiến lâu dài.",
+        "Hòa hoãn năm [[date|1946]]: Sau [[event|Hiệp ước Hoa – Pháp]] ([[date|28-2-1946]]), Việt Nam kí với Pháp [[event|Hiệp định Sơ bộ]] ([[date|6-3-1946]]) và [[event|Tạm ước]] ([[date|14-9-1946]]) để cứu vãn hòa bình, nhưng Pháp bội ước."
+      ],
+      "keys": [
+        "Mở đầu xâm lược lần 2: [[date|23-9-1945]] tại Sài Gòn.",
+        "Ba mốc ngoại giao [[date|1946]]: [[date|28-2]] (Hoa – Pháp) → [[date|6-3]] (Sơ bộ) → [[date|14-9]] (Tạm ước)."
+      ],
+      "cards": [
+        [
+          "23-9-1945",
+          "Pháp đánh úp Sài Gòn mở đầu xâm lược lần 2; thành lập Ủy ban Kháng chiến Nam Bộ."
+        ],
+        [
+          "Ý nghĩa kháng chiến ở Nam Bộ",
+          "Bước đầu phá kế hoạch “đánh nhanh thắng nhanh”, tạo điều kiện chuẩn bị kháng chiến lâu dài."
+        ],
+        [
+          "28-2-1946",
+          "Pháp và Trung Hoa Dân quốc kí Hiệp ước Hoa – Pháp."
+        ],
+        [
+          "6-3-1946 & 14-9-1946",
+          "Việt Nam kí Hiệp định Sơ bộ (6-3) và Tạm ước (14-9) để hòa hoãn, cứu vãn hòa bình."
+        ]
+      ],
+      "timeline": [
+        [
+          "23-9-1945",
+          "Kháng chiến bùng nổ ở Nam Bộ; cả nước lập các đoàn quân “Nam tiến”."
+        ],
+        [
+          "28-2-1946",
+          "Kí Hiệp ước Hoa – Pháp."
+        ],
+        [
+          "6-3-1946",
+          "Việt Nam và Pháp kí Hiệp định Sơ bộ."
+        ],
+        [
+          "14-9-1946",
+          "Kí Tạm ước, kéo dài thời gian hòa hoãn."
+        ]
+      ]
+    },
+    {
+      "id": "l73",
+      "book": 7,
+      "unit": "u72",
+      "title": "7.3 · Toàn quốc kháng chiến và các đô thị phía Bắc (1946–1947)",
+      "subtitle": "Lời kêu gọi toàn quốc kháng chiến, đường lối và cuộc chiến đấu giam chân địch",
+      "icon": "📣",
+      "notes": [
+        "[[date|18-12-1946]]: Pháp gửi tối hậu thư đòi giữ trật tự ở Hà Nội, đe dọa trực tiếp chủ quyền độc lập Việt Nam.",
+        "[[date|19-12-1946]]: Chủ tịch [[name|Hồ Chí Minh]] ra [[event|Lời kêu gọi toàn quốc kháng chiến]].",
+        "[[event|Đường lối kháng chiến]]: Toàn dân, toàn diện, trường kì, tự lực cánh sinh, tranh thủ sự ủng hộ của quốc tế.",
+        "Đô thị phía Bắc vĩ tuyến 16 ([[date|12-1946 – 2-1947]]): Giam chân Pháp ở Hà Nội và các đô thị, giúp lực lượng chủ lực rút an toàn ra căn cứ kháng chiến; bước đầu làm phá sản kế hoạch “đánh nhanh thắng nhanh”."
+      ],
+      "keys": [
+        "5 nguyên tắc đường lối: Toàn dân – toàn diện – trường kì – tự lực cánh sinh – tranh thủ quốc tế.",
+        "Nhiệm vụ đô thị phía Bắc: [[event|Giam chân địch]], bảo toàn lực lượng chủ lực rút ra căn cứ."
+      ],
+      "cards": [
+        [
+          "18-12-1946",
+          "Pháp gửi tối hậu thư đòi nắm quyền kiểm soát trật tự ở Hà Nội."
+        ],
+        [
+          "19-12-1946",
+          "Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến."
+        ],
+        [
+          "Đường lối kháng chiến",
+          "Toàn dân, toàn diện, trường kì, tự lực cánh sinh và tranh thủ sự ủng hộ quốc tế."
+        ],
+        [
+          "Chiến đấu đô thị phía Bắc (12-1946 – 2-1947)",
+          "Giam chân Pháp để chủ lực rút ra căn cứ; bước đầu phá kế hoạch “đánh nhanh thắng nhanh”."
+        ]
+      ],
+      "timeline": [
+        [
+          "18-12-1946",
+          "Pháp gửi tối hậu thư tại Hà Nội."
+        ],
+        [
+          "19-12-1946",
+          "Lời kêu gọi toàn quốc kháng chiến."
+        ],
+        [
+          "12-1946 – 2-1947",
+          "Chiến đấu ở các đô thị phía Bắc vĩ tuyến 16."
+        ]
+      ]
+    },
+    {
+      "id": "l74",
+      "book": 7,
+      "unit": "u72",
+      "title": "7.4 · Chiến dịch Việt Bắc Thu – Đông 1947",
+      "subtitle": "Chiến dịch phản công lớn đầu tiên bảo vệ căn cứ địa cách mạng",
+      "icon": "🛡️",
+      "notes": [
+        "Thu – Đông [[date|1947]]: Pháp mở cuộc tiến công lên [[event|Việt Bắc]] nhằm phá hủy cơ quan đầu não kháng chiến.",
+        "Diễn biến & kết quả: Quân dân ta chủ động bao vây, tiến công đẩy lui quân Pháp buộc địch rút chạy; bảo vệ an toàn cơ quan đầu não và bộ đội ngày càng trưởng thành.",
+        "[[event|Ý nghĩa]]: Là chiến dịch [[event|phản công]] lớn đầu tiên; làm thất bại hoàn toàn kế hoạch “đánh nhanh thắng nhanh”, buộc Pháp chuyển sang đánh lâu dài và mở ra giai đoạn mới của cuộc kháng chiến."
+      ],
+      "keys": [
+        "Tính chất Việt Bắc [[date|1947]]: Chiến dịch [[event|phản công]] lớn đầu tiên.",
+        "Kết cục chiến lược: Buộc Pháp từ “đánh nhanh thắng nhanh” sang [[event|đánh lâu dài]]."
+      ],
+      "cards": [
+        [
+          "Mục tiêu của ta ở Việt Bắc 1947",
+          "Bảo vệ cơ quan đầu não và căn cứ địa kháng chiến Việt Bắc."
+        ],
+        [
+          "Tính chất chiến dịch Việt Bắc 1947",
+          "Chiến dịch phản công lớn đầu tiên của quân dân ta."
+        ],
+        [
+          "Ý nghĩa chiến lược Việt Bắc 1947",
+          "Làm thất bại kế hoạch “đánh nhanh thắng nhanh”, buộc Pháp chuyển sang đánh lâu dài."
+        ]
+      ],
+      "timeline": [
+        [
+          "Thu – Đông 1947",
+          "Pháp tiến công Việt Bắc; quân dân ta bao vây, phản công đẩy lui địch."
+        ],
+        [
+          "Cuối 1947",
+          "Bảo vệ an toàn căn cứ địa; Pháp buộc chuyển sang đánh lâu dài."
+        ]
+      ]
+    },
+    {
+      "id": "l75",
+      "book": 7,
+      "unit": "u72",
+      "title": "7.5 · Chiến dịch Biên giới Thu – Đông 1950",
+      "subtitle": "Chiến dịch tiến công lớn đầu tiên giành thế chủ động trên chiến trường",
+      "icon": "🧭",
+      "notes": [
+        "Hoàn cảnh: Năm [[date|1949]], nước Cộng hòa Nhân dân Trung Hoa ra đời; [[date|1950]], Trung Quốc và Liên Xô công nhận, đặt quan hệ ngoại giao với Việt Nam. Mỹ bắt đầu can thiệp vào Đông Dương; Pháp đề ra [[event|kế hoạch Rơ-ve]].",
+        "Chủ trương: Mở [[event|chiến dịch Biên giới]] nhằm phá hành lang Đông – Tây, khai thông đường liên lạc với Trung Quốc và thúc đẩy kháng chiến.",
+        "Diễn biến & kết quả: [[date|9-1950]] đánh [[event|Đông Khê]] mở màn; [[date|10-1950]] Pháp rút khỏi đường số 4 → khai thông biên giới Việt – Trung, chọc thủng hành lang Đông – Tây, kế hoạch Rơ-ve phá sản.",
+        "[[event|Ý nghĩa]]: Là chiến dịch chủ động [[event|tiến công]] lớn đầu tiên, giúp ta giành thế chủ động trên chiến trường chính Bắc Bộ."
+      ],
+      "keys": [
+        "Phân biệt: Việt Bắc [[date|1947]] là [[event|phản công]]; Biên giới [[date|1950]] là [[event|tiến công]] lớn đầu tiên.",
+        "Trận mở màn Biên giới: [[event|Đông Khê]] ([[date|9-1950]])."
+      ],
+      "cards": [
+        [
+          "Hoàn cảnh năm 1949–1950",
+          "CHND Trung Hoa ra đời (1949); TQ, LX đặt quan hệ ngoại giao (1950); Mỹ can thiệp và Pháp đề ra kế hoạch Rơ-ve."
+        ],
+        [
+          "Mục tiêu chiến dịch Biên giới 1950",
+          "Phá hành lang Đông – Tây, khai thông biên giới Việt – Trung, thúc đẩy kháng chiến."
+        ],
+        [
+          "Trận mở màn & kết quả",
+          "Đánh Đông Khê (9-1950); Pháp rút khỏi đường số 4 (10-1950); kế hoạch Rơ-ve phá sản."
+        ],
+        [
+          "Ý nghĩa chiến dịch Biên giới 1950",
+          "Chiến dịch tiến công lớn đầu tiên, giành thế chủ động trên chiến trường."
+        ]
+      ],
+      "timeline": [
+        [
+          "1949",
+          "Nước CHND Trung Hoa ra đời; Mỹ bắt đầu can thiệp vào Đông Dương."
+        ],
+        [
+          "1950",
+          "Trung Quốc và Liên Xô công nhận, đặt quan hệ ngoại giao với Việt Nam."
+        ],
+        [
+          "9-1950",
+          "Đánh Đông Khê, mở màn chiến dịch Biên giới."
+        ],
+        [
+          "10-1950",
+          "Pháp rút khỏi đường số 4; kế hoạch Rơ-ve phá sản."
+        ]
+      ]
+    },
+    {
+      "id": "l76",
+      "book": 7,
+      "unit": "u73",
+      "title": "7.6 · Bước phát triển mới của kháng chiến (1951–1953)",
+      "subtitle": "Củng cố Đảng, Mặt trận, hậu phương và mở các chiến dịch tiến công",
+      "icon": "🌱",
+      "notes": [
+        "[[date|2-1951]]: [[event|Đại hội đại biểu lần thứ II]] của Đảng quyết định tách Đảng Cộng sản Đông Dương; ở Việt Nam thành lập [[event|Đảng Lao động Việt Nam]].",
+        "[[date|3-3-1951]]: Hợp nhất Mặt trận Việt Minh và Hội Liên Việt thành [[event|Mặt trận Liên hiệp quốc dân Việt Nam]] (Mặt trận Liên Việt).",
+        "Kinh tế – xã hội: Cuộc vận động sản xuất và tiết kiệm ([[date|1952]]); thông qua [[event|Luật Cải cách ruộng đất]] ([[date|12-1953]]).",
+        "Quân sự: Liên tiếp mở các chiến dịch tiến công như Trần Hưng Đạo, Hoàng Hoa Thám, Quang Trung..."
+      ],
+      "keys": [
+        "[[date|2-1951]]: Đại hội II thành lập [[event|Đảng Lao động Việt Nam]].",
+        "[[date|3-3-1951]]: Thành lập [[event|Mặt trận Liên Việt]]."
+      ],
+      "cards": [
+        [
+          "Đại hội II của Đảng (2-1951)",
+          "Tách Đảng Cộng sản Đông Dương; tại Việt Nam thành lập Đảng Lao động Việt Nam."
+        ],
+        [
+          "3-3-1951",
+          "Hợp nhất Việt Minh và Hội Liên Việt thành Mặt trận Liên Việt."
+        ],
+        [
+          "Kinh tế – xã hội 1952–1953",
+          "Vận động sản xuất, tiết kiệm (1952) và Luật Cải cách ruộng đất (12-1953)."
+        ],
+        [
+          "Hoạt động quân sự 1951–1953",
+          "Mở các chiến dịch tiến công: Trần Hưng Đạo, Hoàng Hoa Thám, Quang Trung..."
+        ]
+      ],
+      "timeline": [
+        [
+          "2-1951",
+          "Đại hội đại biểu lần II của Đảng; thành lập Đảng Lao động Việt Nam."
+        ],
+        [
+          "3-3-1951",
+          "Thành lập Mặt trận Liên Việt."
+        ],
+        [
+          "1952",
+          "Cuộc vận động sản xuất và tiết kiệm."
+        ],
+        [
+          "12-1953",
+          "Thông qua Luật Cải cách ruộng đất."
+        ]
+      ]
+    },
+    {
+      "id": "l77",
+      "book": 7,
+      "unit": "u73",
+      "title": "7.7 · Kế hoạch Na-va và Đông – Xuân (1953–1954)",
+      "subtitle": "Buộc Pháp phân tán lực lượng và bước đầu phá sản kế hoạch Na-va",
+      "icon": "⚔️",
+      "notes": [
+        "[[date|7-1953]]: Pháp đề ra [[event|kế hoạch Na-va]], hi vọng trong [[date|18 tháng]] giành thắng lợi quân sự để kết thúc chiến tranh trong danh dự.",
+        "Chủ trương ([[date|9-1953]]): Tiến công vào những hướng quan trọng mà địch tương đối yếu, buộc Pháp phân tán lực lượng thành [[event|5 hướng]].",
+        "Diễn biến: Mở các chiến dịch tiến công ở [[event|Lai Châu]], [[event|Trung Lào]], [[event|Thượng Lào]], [[event|Bắc Tây Nguyên]].",
+        "[[event|Ý nghĩa]]: Làm bước đầu phá sản kế hoạch Na-va và tạo điều kiện chuẩn bị cho chiến dịch Điện Biên Phủ."
+      ],
+      "keys": [
+        "Phương châm Đông – Xuân: Đánh vào nơi [[event|quan trọng mà địch tương đối yếu]] để phân tán lực lượng.",
+        "Kết quả: Bước đầu phá sản [[event|kế hoạch Na-va]]."
+      ],
+      "cards": [
+        [
+          "Kế hoạch Na-va (7-1953)",
+          "Hi vọng trong 18 tháng giành thắng lợi quân sự, kết thúc chiến tranh trong danh dự."
+        ],
+        [
+          "Chủ trương Đông – Xuân (9-1953)",
+          "Đánh vào nơi quan trọng địch tương đối yếu, buộc Pháp phân tán lực lượng thành 5 hướng."
+        ],
+        [
+          "Các hướng tiến công chính",
+          "Lai Châu, Trung Lào, Thượng Lào và Bắc Tây Nguyên."
+        ],
+        [
+          "Ý nghĩa Đông – Xuân 1953–1954",
+          "Bước đầu phá sản kế hoạch Na-va, chuẩn bị cho chiến dịch Điện Biên Phủ."
+        ]
+      ],
+      "timeline": [
+        [
+          "7-1953",
+          "Pháp đề ra kế hoạch Na-va (18 tháng)."
+        ],
+        [
+          "9-1953",
+          "Đề ra chủ trương tác chiến Đông – Xuân 1953–1954."
+        ],
+        [
+          "Đông – Xuân 1953–1954",
+          "Tiến công Lai Châu, Trung Lào, Thượng Lào, Bắc Tây Nguyên."
+        ]
+      ]
+    },
+    {
+      "id": "l78",
+      "book": 7,
+      "unit": "u73",
+      "title": "7.8 · Chiến dịch Điện Biên Phủ (1954)",
+      "subtitle": "Thắng lợi quân sự quyết định kết thúc cuộc kháng chiến chống Pháp",
+      "icon": "🔥",
+      "notes": [
+        "Bối cảnh: Pháp xây dựng [[event|Điện Biên Phủ]] thành tập đoàn cứ điểm mạnh nhất Đông Dương. [[date|12-1953]], Trung ương Đảng quyết định mở chiến dịch.",
+        "Mục tiêu: Tiêu diệt lực lượng địch, giải phóng [[event|Tây Bắc]] và tạo điều kiện giải phóng [[event|Bắc Lào]].",
+        "Diễn biến [[date|56 ngày đêm]] ([[date|13-3-1954 – 7-5-1954]]), chia 3 đợt: Đợt 1 đánh phân khu Bắc → Đợt 2 đánh phân khu trung tâm → Đợt 3 tiêu diệt phần còn lại phân khu trung tâm và phân khu Nam.",
+        "[[event|Ý nghĩa]]: Phá sản hoàn toàn kế hoạch Na-va; giáng đòn quyết định vào ý chí xâm lược của Pháp; tạo cơ sở đàm phán và kí kết [[event|Hiệp định Giơ-ne-vơ]] ([[date|21-7-1954]]), lập lại hòa bình ở Đông Dương."
+      ],
+      "keys": [
+        "Thời gian chiến dịch: [[date|56 ngày đêm]] ([[date|13-3-1954 – 7-5-1954]]), chia [[event|3 đợt]].",
+        "Tác động trực tiếp: Phá sản hoàn toàn [[event|kế hoạch Na-va]], dẫn tới [[event|Hiệp định Giơ-ne-vơ]] ([[date|21-7-1954]])."
+      ],
+      "cards": [
+        [
+          "Thời gian quyết định mở chiến dịch",
+          "Tháng 12-1953, Trung ương Đảng quyết định mở chiến dịch Điện Biên Phủ."
+        ],
+        [
+          "Mục tiêu chiến dịch Điện Biên Phủ",
+          "Tiêu diệt địch, giải phóng Tây Bắc và tạo điều kiện giải phóng Bắc Lào."
+        ],
+        [
+          "3 đợt tiến công (13-3 – 7-5-1954)",
+          "Đợt 1: phân khu Bắc; Đợt 2: phân khu trung tâm; Đợt 3: phần còn lại phân khu trung tâm và phân khu Nam."
+        ],
+        [
+          "Ý nghĩa Điện Biên Phủ 1954",
+          "Phá sản hoàn toàn kế hoạch Na-va, tạo cơ sở kí Hiệp định Giơ-ne-vơ (21-7-1954)."
+        ]
+      ],
+      "timeline": [
+        [
+          "12-1953",
+          "Trung ương Đảng quyết định mở chiến dịch Điện Biên Phủ."
+        ],
+        [
+          "13-3-1954",
+          "Mở màn chiến dịch Điện Biên Phủ (56 ngày đêm, 3 đợt)."
+        ],
+        [
+          "7-5-1954",
+          "Chiến dịch Điện Biên Phủ toàn thắng."
+        ],
+        [
+          "21-7-1954",
+          "Kí Hiệp định Giơ-ne-vơ, lập lại hòa bình ở Đông Dương."
+        ]
+      ]
+    },
+    {
+      "id": "l79",
+      "book": 7,
+      "unit": "u74",
+      "title": "7.9 · Nguyên nhân thắng lợi và ý nghĩa lịch sử",
+      "subtitle": "Tổng kết nhân tố quyết định và tầm vóc của cuộc kháng chiến 1945–1954",
+      "icon": "🏆",
+      "notes": [
+        "[[event|Nguyên nhân chủ quan]]: Sự lãnh đạo của Đảng; truyền thống yêu nước, đoàn kết; hệ thống chính quyền dân chủ nhân dân; mặt trận dân tộc; lực lượng vũ trang lớn mạnh; hậu phương vững chắc.",
+        "[[event|Nguyên nhân khách quan]]: Sự đoàn kết chiến đấu của ba nước Đông Dương; sự ủng hộ, giúp đỡ của các nước xã hội chủ nghĩa; sự đồng tình của nhân dân Pháp và thế giới.",
+        "[[event|Ý nghĩa trong nước]]: Chấm dứt ách thống trị của thực dân Pháp; miền Bắc hoàn toàn giải phóng, tiến lên cách mạng xã hội chủ nghĩa.",
+        "[[event|Ý nghĩa quốc tế]]: Góp phần làm tan rã hệ thống thuộc địa của chủ nghĩa thực dân cũ; cổ vũ phong trào giải phóng dân tộc trên thế giới."
+      ],
+      "keys": [
+        "Phân loại: Đảng, nhân dân, chính quyền, mặt trận, lực lượng vũ trang, hậu phương là [[event|chủ quan]].",
+        "Đoàn kết 3 nước Đông Dương, các nước XHCN và nhân dân Pháp/thế giới là [[event|khách quan]]."
+      ],
+      "cards": [
+        [
+          "Nguyên nhân chủ quan",
+          "Lãnh đạo của Đảng; yêu nước, đoàn kết; chính quyền, mặt trận, lực lượng vũ trang và hậu phương."
+        ],
+        [
+          "Nguyên nhân khách quan",
+          "Đoàn kết 3 nước Đông Dương; các nước XHCN giúp đỡ; nhân dân Pháp và thế giới đồng tình."
+        ],
+        [
+          "Ý nghĩa trong nước",
+          "Chấm dứt thống trị của Pháp; miền Bắc hoàn toàn giải phóng, tiến lên cách mạng XHCN."
+        ],
+        [
+          "Ý nghĩa quốc tế",
+          "Góp phần làm tan rã hệ thống thuộc địa cũ và cổ vũ phong trào giải phóng dân tộc thế giới."
+        ]
+      ],
+      "timeline": [
+        [
+          "1945–1954",
+          "9 năm kháng chiến toàn dân, toàn diện chống thực dân Pháp."
+        ],
+        [
+          "Sau 1954",
+          "Miền Bắc hoàn toàn giải phóng, bước vào cách mạng xã hội chủ nghĩa."
+        ]
+      ]
+    },
     {
       "id": "l811",
       "book": 8,
@@ -1965,6 +2771,2433 @@ window.SU_QUEST_DATA = {
     }
   ],
   "questionBank": {
+    "l61": [
+      {
+        "uid": "B6Q001",
+        "type": "mcq",
+        "prompt": "Đến đầu tháng 8-1945, Chiến tranh thế giới thứ hai đang ở trạng thái nào?",
+        "options": [
+          "Bước vào giai đoạn kết thúc.",
+          "Mới bùng nổ ở châu Âu.",
+          "Chuyển thành chiến tranh lạnh.",
+          "Đã kết thúc hoàn toàn từ năm 1944."
+        ],
+        "answer": 0,
+        "explain": "Đầu tháng 8-1945, chiến tranh thế giới thứ hai bước vào giai đoạn kết thúc.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q002",
+        "type": "mcq",
+        "prompt": "Hội nghị Pốt-xđam diễn ra trong khoảng thời gian nào?",
+        "options": [
+          "Từ ngày 9-3 đến ngày 15-8-1945.",
+          "Từ ngày 17-7 đến ngày 2-8-1945.",
+          "Từ ngày 14-8 đến ngày 2-9-1945.",
+          "Từ ngày 6-8 đến ngày 15-8-1945."
+        ],
+        "answer": 1,
+        "explain": "Theo SGK, Hội nghị Pốt-xđam diễn ra từ 17-7 đến 2-8-1945.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q003",
+        "type": "mcq",
+        "prompt": "Theo quyết định tại Hội nghị Pốt-xđam, lực lượng nào được giao giải giáp quân Nhật ở phía Bắc vĩ tuyến 16 tại Đông Dương?",
+        "options": [
+          "Lực lượng quân đội Hoa Kỳ.",
+          "Lực lượng quân đội thực dân Pháp.",
+          "Quân đội Trung Hoa Dân quốc.",
+          "Lực lượng quân đội Đế quốc Anh."
+        ],
+        "answer": 2,
+        "explain": "Phía Bắc vĩ tuyến 16 do quân Trung Hoa Dân quốc đảm nhiệm giải giáp quân Nhật.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q004",
+        "type": "mcq",
+        "prompt": "Theo quyết định tại Hội nghị Pốt-xđam, lực lượng nào được giao giải giáp quân Nhật ở phía Nam vĩ tuyến 16 tại Đông Dương?",
+        "options": [
+          "Quân Trung Hoa Dân quốc.",
+          "Lực lượng quân đội Pháp.",
+          "Hồng quân của Liên Xô.",
+          "Lực lượng quân đội Anh."
+        ],
+        "answer": 3,
+        "explain": "Phía Nam vĩ tuyến 16 do quân Anh đảm nhiệm việc giải giáp quân Nhật.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q006",
+        "type": "mcq",
+        "prompt": "Nhật Bản tuyên bố đầu hàng Đồng minh không điều kiện vào ngày nào?",
+        "options": [
+          "2-9-1945.",
+          "9-8-1945.",
+          "15-8-1945.",
+          "19-8-1945."
+        ],
+        "answer": 2,
+        "explain": "Ngày 15-8-1945, Nhật Bản tuyên bố đầu hàng Đồng minh không điều kiện.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q007",
+        "type": "mcq",
+        "prompt": "Điều kiện khách quan trực tiếp tạo thời cơ thuận lợi cho Tổng khởi nghĩa tháng Tám năm 1945 là gì?",
+        "options": [
+          "Hội nghị Pốt-xđam quyết định giải giáp quân Nhật.",
+          "Pháp hoàn tất việc tái lập lại bộ máy cai trị cũ.",
+          "Mặt trận Việt Minh được thành lập ở Cao Bằng.",
+          "Nhật Bản đầu hàng Đồng minh không điều kiện."
+        ],
+        "answer": 3,
+        "explain": "Sự đầu hàng của Nhật ngày 15-8-1945 làm xuất hiện điều kiện khách quan trực tiếp thuận lợi cho Tổng khởi nghĩa.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6Q008",
+        "type": "mcq",
+        "prompt": "Sau khi Nhật đầu hàng Đồng minh, tình hình của quân Nhật và chính phủ Trần Trọng Kim ở Đông Dương được mô tả như thế nào?",
+        "options": [
+          "Quân Nhật rệu rã, chính phủ Trần Trọng Kim hoang mang.",
+          "Quân Nhật rút hoàn toàn khỏi bán đảo Đông Dương.",
+          "Chính phủ Trần Trọng Kim chuyển sang ủng hộ Việt Minh.",
+          "Quân Nhật củng cố lực lượng và giữ vững chính quyền cũ."
+        ],
+        "answer": 0,
+        "explain": "SGK nêu quân Nhật ở Đông Dương rệu rã và chính phủ thân Nhật Trần Trọng Kim hoang mang.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6Q009",
+        "type": "mcq",
+        "prompt": "Cao trào kháng Nhật, cứu nước từ tháng 3 đến tháng 8-1945 có vai trò nổi bật nào?",
+        "options": [
+          "Thành lập chính quyền nước Việt Nam Dân chủ Cộng hòa.",
+          "Đánh đổ hoàn toàn ách thống trị của phát xít Nhật ở nước ta.",
+          "Chuẩn bị lực lượng, tập dượt quần chúng chờ thời cơ khởi nghĩa.",
+          "Buộc quân Đồng minh trao trả độc lập ngay cho Đông Dương."
+        ],
+        "answer": 2,
+        "explain": "Cao trào góp phần chuẩn bị lực lượng và rèn luyện quần chúng, tạo điều kiện cho Tổng khởi nghĩa.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6Q010",
+        "type": "mcq",
+        "prompt": "Nhận định nào giải thích đầy đủ nhất vì sao thời cơ Tổng khởi nghĩa tháng Tám năm 1945 được xem là thuận lợi và cấp bách?",
+        "options": [
+          "Đức đầu hàng tháng 5-1945 nên Việt Nam không còn thế lực ngoại bang.",
+          "Hội nghị Pốt-xđam đã trao quyền cai trị Đông Dương cho Việt Minh.",
+          "Chính phủ Trần Trọng Kim tự nguyện bàn giao chính quyền cho nhân dân.",
+          "Nhật đầu hàng, ta sẵn sàng lực lượng trước khi quân Đồng minh vào."
+        ],
+        "answer": 3,
+        "explain": "Thời cơ hình thành từ sự kết hợp giữa điều kiện quốc tế thuận lợi, sự suy yếu của đối phương và sự chuẩn bị sẵn sàng của cách mạng trong nước; phải hành động nhanh trước khi quân Đồng minh vào giải giáp quân Nhật.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B6Q011",
+        "type": "mcq",
+        "prompt": "Ngày 9-3-1945, Nhật đã tiến hành hành động nào ở Đông Dương?",
+        "options": [
+          "Trao toàn bộ chính quyền cho Việt Minh.",
+          "Đảo chính Pháp và độc chiếm Đông Dương.",
+          "Kí Hiệp định Pốt-xđam về việc giải giáp quân Nhật.",
+          "Tuyên bố đầu hàng Đồng minh không điều kiện."
+        ],
+        "answer": 1,
+        "explain": "Ngày 9-3-1945, Nhật đảo chính Pháp, độc chiếm Đông Dương; từ đây Nhật trở thành kẻ thù chính trước mắt, làm bối cảnh cho cao trào kháng Nhật, cứu nước.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6TF01",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về bối cảnh và thời cơ Cách mạng tháng Tám năm 1945.",
+        "statements": [
+          "Ngày 12-3-1945, Đảng ra Chỉ thị “Nhật – Pháp bắn nhau và hành động của chúng ta”, xác định phát xít Nhật là kẻ thù chính trước mắt.",
+          "Hội nghị Pốt-xđam (7-1945) giao quân Anh giải giáp quân Nhật ở phía Bắc vĩ tuyến 16 và quân Trung Hoa Dân quốc ở phía Nam.",
+          "Sự kiện Nhật Bản đầu hàng Đồng minh không điều kiện (15-8-1945) là điều kiện khách quan trực tiếp mở ra thời cơ Tổng khởi nghĩa.",
+          "Việt Nam cần tranh thủ giành chính quyền trước khi quân Đồng minh vào Đông Dương để tránh đối mặt nhiều thế lực cùng lúc."
+        ],
+        "answer": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "explain": "Đúng: a, c, d. Sai: b. (b) Ngược lại: phía Bắc vĩ tuyến 16 do quân Trung Hoa Dân quốc giải giáp, phía Nam vĩ tuyến 16 do quân Anh đảm nhiệm.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6S01",
+        "type": "order",
+        "prompt": "Sắp xếp các sự kiện bối cảnh sau theo đúng trình tự thời gian.",
+        "items": [
+          "Nhật Bản tuyên bố đầu hàng Đồng minh không điều kiện",
+          "Đảng ra Chỉ thị “Nhật – Pháp bắn nhau và hành động của chúng ta”",
+          "Nhật đảo chính Pháp và độc chiếm Đông Dương",
+          "Hội nghị Pốt-xđam phân công giải giáp quân Nhật ở Đông Dương"
+        ],
+        "answer": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "explain": "Thứ tự đúng: Nhật đảo chính Pháp (9-3-1945) → Chỉ thị 12-3-1945 → Hội nghị Pốt-xđam (17-7 đến 2-8-1945) → Nhật đầu hàng Đồng minh (15-8-1945).",
+        "level": "Vận dụng"
+      }
+    ],
+    "l62": [
+      {
+        "uid": "B6Q012",
+        "type": "mcq",
+        "prompt": "Ngày 13-8-1945, Trung ương Đảng và Tổng bộ Việt Minh thành lập cơ quan nào?",
+        "options": [
+          "Ủy ban Dân tộc giải phóng Việt Nam.",
+          "Ủy ban Khởi nghĩa toàn quốc.",
+          "Chính phủ lâm thời nước Việt Nam Dân chủ Cộng hòa.",
+          "Ủy ban Quân sự cách mạng Bắc Kì."
+        ],
+        "answer": 1,
+        "explain": "Ngày 13-8-1945, Ủy ban Khởi nghĩa toàn quốc được thành lập.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q013",
+        "type": "mcq",
+        "prompt": "Cùng với việc thành lập Ủy ban Khởi nghĩa toàn quốc, văn kiện nào được ban bố?",
+        "options": [
+          "Chỉ thị Toàn dân kháng chiến.",
+          "Lời kêu gọi toàn quốc đứng lên.",
+          "Bản Quân lệnh số 1 (13-8-1945).",
+          "Bản Tuyên ngôn Độc lập (2-9)."
+        ],
+        "answer": 2,
+        "explain": "Ủy ban Khởi nghĩa toàn quốc ban bố Quân lệnh số 1, chính thức phát động Tổng khởi nghĩa.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q014",
+        "type": "mcq",
+        "prompt": "Hội nghị toàn quốc của Đảng họp ở Tân Trào trong hai ngày nào?",
+        "options": [
+          "17-19-8-1945.",
+          "13-14-8-1945.",
+          "16-17-8-1945.",
+          "14-15-8-1945."
+        ],
+        "answer": 3,
+        "explain": "Hội nghị toàn quốc của Đảng họp ngày 14 và 15-8-1945 tại Tân Trào.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q015",
+        "type": "mcq",
+        "prompt": "Nội dung trọng tâm được Hội nghị toàn quốc của Đảng (14-15-8-1945) thông qua là gì?",
+        "options": [
+          "Kế hoạch Tổng khởi nghĩa và chính sách đối nội, đối ngoại sau khi giành chính quyền.",
+          "Kế hoạch tổ chức Tổng tuyển cử bầu Quốc hội khóa I trên phạm vi toàn quốc đầu năm 1946.",
+          "Quyết định hợp nhất các tổ chức cộng sản thành Đảng Cộng sản Việt Nam vào đầu năm 1930.",
+          "Chủ trương phát động toàn quốc kháng chiến chống thực dân Pháp quay trở lại xâm lược."
+        ],
+        "answer": 0,
+        "explain": "Hội nghị thông qua kế hoạch lãnh đạo toàn dân Tổng khởi nghĩa và quyết định các vấn đề chính sách sau khi giành được chính quyền.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6Q016",
+        "type": "mcq",
+        "prompt": "Đại hội Quốc dân được triệu tập tại đâu trong hai ngày 16-17-8-1945?",
+        "options": [
+          "Huế.",
+          "Sài Gòn.",
+          "Tân Trào.",
+          "Hà Nội."
+        ],
+        "answer": 2,
+        "explain": "Đại hội Quốc dân được triệu tập tại Tân Trào (Tuyên Quang).",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q017",
+        "type": "mcq",
+        "prompt": "Đại hội Quốc dân ở Tân Trào đã thông qua nội dung nào sau đây?",
+        "options": [
+          "Quyết định thành lập Mặt trận Việt Nam Độc lập Đồng minh (Việt Minh).",
+          "Thông qua bản Hiến pháp đầu tiên của nước Việt Nam Dân chủ Cộng hòa.",
+          "Ra lời kêu gọi toàn quốc đứng lên kháng chiến chống thực dân Pháp.",
+          "Tán thành Tổng khởi nghĩa, thông qua 10 chính sách lớn của Việt Minh."
+        ],
+        "answer": 3,
+        "explain": "Đại hội Quốc dân tán thành chủ trương Tổng khởi nghĩa và thông qua 10 chính sách của Việt Minh.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6Q018",
+        "type": "mcq",
+        "prompt": "Ai được Đại hội Quốc dân cử làm Chủ tịch Ủy ban Dân tộc giải phóng Việt Nam?",
+        "options": [
+          "Hồ Chí Minh.",
+          "Võ Nguyên Giáp.",
+          "Trường Chinh.",
+          "Phạm Văn Đồng."
+        ],
+        "answer": 0,
+        "explain": "Đại hội cử Ủy ban Dân tộc giải phóng Việt Nam do Hồ Chí Minh làm Chủ tịch.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q019",
+        "type": "mcq",
+        "prompt": "Điểm khác nhau cơ bản giữa Ủy ban Khởi nghĩa toàn quốc và Ủy ban Dân tộc giải phóng Việt Nam là gì?",
+        "options": [
+          "Ủy ban Khởi nghĩa toàn quốc chỉ lập sau 2-9-1945; Ủy ban Dân tộc giải phóng ra đời từ năm 1941.",
+          "Ủy ban Khởi nghĩa toàn quốc phát động Tổng khởi nghĩa; Ủy ban Dân tộc giải phóng do Đại hội Quốc dân cử ra.",
+          "Ủy ban Dân tộc giải phóng Việt Nam chỉ chuyên phụ trách giải giáp quân đội Nhật sau chiến tranh.",
+          "Hai cơ quan có cùng chức năng, cùng thành lập một ngày nhưng hoạt động ở hai khu vực khác nhau."
+        ],
+        "answer": 1,
+        "explain": "Hai cơ quan xuất hiện ở những mốc và có vai trò khác nhau: Ủy ban Khởi nghĩa toàn quốc ngày 13-8; Ủy ban Dân tộc giải phóng Việt Nam do Đại hội Quốc dân cử ngày 16-17-8.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6Q020",
+        "type": "mcq",
+        "prompt": "Việc Hội nghị toàn quốc của Đảng và Đại hội Quốc dân cùng họp ở Tân Trào tháng 8-1945 thể hiện điều gì?",
+        "options": [
+          "Bước chuyển hướng để thành lập chính quyền liên hiệp với các lực lượng thân Nhật cũ.",
+          "Việc di dời toàn bộ căn cứ địa và trung tâm lãnh đạo cách mạng ra ngoài biên giới.",
+          "Sự kết thúc hoàn toàn của tiến trình đấu tranh giành chính quyền trên phạm vi cả nước.",
+          "Sự thống nhất lãnh đạo, đồng thuận rộng rãi và chuẩn bị chính trị cho Tổng khởi nghĩa."
+        ],
+        "answer": 3,
+        "explain": "Các hội nghị, đại hội ở Tân Trào thể hiện sự chủ động, thống nhất chỉ đạo và sự đồng thuận của toàn dân.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6Q021",
+        "type": "mcq",
+        "prompt": "Từ ngày 14-8-1945, một số địa phương phát động nhân dân khởi nghĩa dựa trên nguyên tắc nào?",
+        "options": [
+          "Căn cứ vào tình hình cụ thể của từng địa phương để hành động.",
+          "Chờ quân Đồng minh tiến vào Đông Dương rồi mới đồng loạt khởi nghĩa.",
+          "Chỉ phát động khi tất cả các tỉnh cùng nhận được lệnh trực tiếp.",
+          "Chỉ dùng lực lượng vũ trang, chưa cần huy động quần chúng nhân dân."
+        ],
+        "answer": 0,
+        "explain": "SGK nêu từ ngày 14-8, một số cấp bộ Đảng và tổ chức Việt Minh căn cứ tình hình cụ thể ở địa phương để phát động nhân dân khởi nghĩa.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B6TF02",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về chủ trương của Đảng và công tác chuẩn bị Tổng khởi nghĩa tháng Tám năm 1945.",
+        "statements": [
+          "Khu giải phóng Việt Bắc (4-6-1945) trở thành căn cứ địa chính của cách mạng cả nước.",
+          "Ủy ban Khởi nghĩa toàn quốc (13-8-1945) do Đại hội Quốc dân cử ra và do Hồ Chí Minh làm Chủ tịch.",
+          "Hội nghị toàn quốc của Đảng (14–15-8-1945) thông qua kế hoạch Tổng khởi nghĩa và chính sách đối nội, đối ngoại.",
+          "Từ ngày 14-8-1945, các địa phương có thể chủ động khởi nghĩa căn cứ vào tình hình thực tế tại nơi mình."
+        ],
+        "answer": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "explain": "Đúng: a, c, d. Sai: b. (b) Cơ quan do Đại hội Quốc dân (16–17-8) cử ra với Chủ tịch là Hồ Chí Minh là Ủy ban Dân tộc giải phóng Việt Nam (tức Chính phủ lâm thời), không phải Ủy ban Khởi nghĩa toàn quốc.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6S02",
+        "type": "order",
+        "prompt": "Sắp xếp các sự kiện chuẩn bị và phát động Tổng khởi nghĩa theo đúng trình tự thời gian.",
+        "items": [
+          "Đại hội Quốc dân họp tại Tân Trào, thông qua 10 chính sách Việt Minh",
+          "Hội nghị toàn quốc của Đảng họp ở Tân Trào",
+          "Thành lập Khu giải phóng Việt Bắc",
+          "Lập Ủy ban Khởi nghĩa toàn quốc và ban bố Quân lệnh số 1"
+        ],
+        "answer": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "explain": "Thứ tự đúng: Khu giải phóng Việt Bắc (4-6-1945) → Ủy ban Khởi nghĩa toàn quốc & Quân lệnh số 1 (13-8) → Hội nghị toàn quốc của Đảng (14–15-8) → Đại hội Quốc dân (16–17-8).",
+        "level": "Vận dụng"
+      }
+    ],
+    "l63": [
+      {
+        "uid": "B6Q022",
+        "type": "mcq",
+        "prompt": "Chiều ngày 16-8-1945, đơn vị Giải phóng quân do ai chỉ huy xuất phát từ Tân Trào?",
+        "options": [
+          "Hồ Chí Minh.",
+          "Trường Chinh.",
+          "Võ Nguyên Giáp.",
+          "Phạm Văn Đồng."
+        ],
+        "answer": 2,
+        "explain": "Đơn vị Giải phóng quân xuất phát từ Tân Trào do Võ Nguyên Giáp chỉ huy.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q023",
+        "type": "mcq",
+        "prompt": "Ngày 16-8-1945, đơn vị Giải phóng quân xuất phát từ Tân Trào tiến về giải phóng địa điểm nào?",
+        "options": [
+          "Thành phố Sài Gòn.",
+          "Thành phố Hải Phòng.",
+          "Thành phố Huế.",
+          "Thị xã Thái Nguyên."
+        ],
+        "answer": 3,
+        "explain": "Đơn vị Giải phóng quân tiến về giải phóng thị xã Thái Nguyên.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q024",
+        "type": "mcq",
+        "prompt": "Bốn địa phương giành được chính quyền ở tỉnh lị sớm nhất cả nước vào ngày 18-8-1945 là nhóm nào?",
+        "options": [
+          "Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam.",
+          "Nam Định, Thanh Hóa, Nghệ An và Quảng Ngãi.",
+          "Hà Nội, Huế, Sài Gòn và Đà Nẵng.",
+          "Thái Nguyên, Lạng Sơn, Cao Bằng và Bắc Kạn."
+        ],
+        "answer": 0,
+        "explain": "SGK ghi nhận bốn địa phương đó là Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q025",
+        "type": "mcq",
+        "prompt": "Khởi nghĩa giành chính quyền ở Hà Nội thắng lợi vào ngày nào?",
+        "options": [
+          "18-8-1945.",
+          "19-8-1945.",
+          "23-8-1945.",
+          "25-8-1945."
+        ],
+        "answer": 1,
+        "explain": "Hà Nội giành chính quyền ngày 19-8-1945.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q026",
+        "type": "mcq",
+        "prompt": "Ngày 23-8-1945, cuộc khởi nghĩa giành chính quyền giành thắng lợi ở địa phương nào?",
+        "options": [
+          "Sài Gòn.",
+          "Hà Tiên.",
+          "Hà Nội.",
+          "Huế."
+        ],
+        "answer": 3,
+        "explain": "Huế giành chính quyền ngày 23-8-1945.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q027",
+        "type": "mcq",
+        "prompt": "Ngày 25-8-1945, cuộc khởi nghĩa giành chính quyền giành thắng lợi ở đâu?",
+        "options": [
+          "Sài Gòn.",
+          "Bắc Giang.",
+          "Hà Nội.",
+          "Đồng Nai Thượng."
+        ],
+        "answer": 0,
+        "explain": "Sài Gòn giành chính quyền ngày 25-8-1945.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q028",
+        "type": "mcq",
+        "prompt": "Hai địa phương cuối cùng giành được chính quyền vào ngày 28-8-1945 là gì?",
+        "options": [
+          "Thành phố Huế và Sài Gòn.",
+          "Đồng Nai Thượng và Hà Tiên.",
+          "Tỉnh Bắc Giang và Hải Dương.",
+          "Thủ đô Hà Nội và Thái Nguyên."
+        ],
+        "answer": 1,
+        "explain": "Đồng Nai Thượng và Hà Tiên là những địa phương cuối cùng giành chính quyền theo SGK.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q029",
+        "type": "mcq",
+        "prompt": "Trình tự nào dưới đây sắp xếp đúng các mốc thắng lợi tiêu biểu của Tổng khởi nghĩa tháng Tám?",
+        "options": [
+          "Sài Gòn (19-8) → Huế (23-8) → Hà Nội (25-8) → Đồng Nai Thượng, Hà Tiên (28-8).",
+          "Hà Nội (18-8) → Sài Gòn (19-8) → Huế (23-8) → Đồng Nai Thượng, Hà Tiên (25-8).",
+          "Hà Nội (19-8) → Huế (23-8) → Sài Gòn (25-8) → Đồng Nai Thượng, Hà Tiên (28-8).",
+          "Huế (19-8) → Hà Nội (23-8) → Sài Gòn (25-8) → Đồng Nai Thượng, Hà Tiên (28-8)."
+        ],
+        "answer": 2,
+        "explain": "Trình tự các mốc chính: Hà Nội 19-8, Huế 23-8, Sài Gòn 25-8, địa phương cuối cùng 28-8.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6Q030",
+        "type": "mcq",
+        "prompt": "Ngày 2-9-1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại địa điểm nào?",
+        "options": [
+          "Quảng trường Ba Đình, Hà Nội.",
+          "Dinh Độc Lập tại Sài Gòn cũ.",
+          "Khu di tích Đình Tân Trào cổ.",
+          "Quảng trường Nhà hát Lớn cổ."
+        ],
+        "answer": 0,
+        "explain": "Tuyên ngôn Độc lập được đọc tại Quảng trường Ba Đình, Hà Nội.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q031",
+        "type": "mcq",
+        "prompt": "Vì sao Tổng khởi nghĩa tháng Tám năm 1945 diễn ra nhanh chóng và ít đổ máu ở nhiều nơi?",
+        "options": [
+          "Quân Đồng minh đã trực tiếp thay nhân dân giải phóng các đô thị lớn.",
+          "Sức ép cách mạng buộc quân Nhật ở nhiều nơi phải án binh bất động.",
+          "Bộ máy cai trị cũ tự nguyện giải thể và bàn giao quyền tại mọi nơi.",
+          "Khởi nghĩa chỉ diễn ra ở vài đô thị trung tâm rồi tự lan rộng ra."
+        ],
+        "answer": 1,
+        "explain": "SGK nêu quân Nhật ở Hà Nội và nhiều địa phương phải án binh bất động, không can thiệp vào tiến trình khởi nghĩa.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6Q032",
+        "type": "mcq",
+        "prompt": "Ngày 30-8-1945, sự kiện nào diễn ra tại Huế?",
+        "options": [
+          "Đại hội Quốc dân họp và thông qua 10 chính sách của Việt Minh.",
+          "Quân phiệt Nhật Bản tuyên bố đầu hàng Đồng minh không điều kiện.",
+          "Chủ tịch Hồ Chí Minh trịnh trọng đọc bản Tuyên ngôn Độc lập.",
+          "Vua Bảo Đại tuyên bố thoái vị, trao ấn kiếm cho cách mạng."
+        ],
+        "answer": 3,
+        "explain": "Ngày 30-8-1945, Bảo Đại thoái vị tại Huế; sự kiện này đánh dấu sự chấm dứt của chế độ quân chủ ở Việt Nam.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6TF03",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về diễn biến Tổng khởi nghĩa tháng Tám năm 1945.",
+        "statements": [
+          "Bốn tỉnh giành chính quyền ở tỉnh lị sớm nhất cả nước (18-8-1945) gồm Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam.",
+          "Thắng lợi tại ba trung tâm lớn diễn ra theo thứ tự: Hà Nội (19-8) → Sài Gòn (23-8) → Huế (25-8).",
+          "Ngày 30-8-1945, vua Bảo Đại thoái vị tại Huế, đánh dấu sự chấm dứt của chế độ quân chủ ở Việt Nam.",
+          "Cuộc Tổng khởi nghĩa thắng lợi nhanh và ít đổ máu ở nhiều nơi một phần vì quân Nhật án binh bất động."
+        ],
+        "answer": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "explain": "Đúng: a, c, d. Sai: b. (b) Đúng thứ tự là Hà Nội (19-8) → Huế (23-8) → Sài Gòn (25-8), không phải Sài Gòn trước Huế.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6TF04",
+        "type": "tfset",
+        "prompt": "Đọc đoạn trích Tuyên ngôn Độc lập sau và xác định tính Đúng/Sai của từng nhận định.",
+        "source": "“Nước Việt Nam có quyền hưởng tự do và độc lập, và sự thật đã thành một nước tự do độc lập. Toàn thể dân tộc Việt Nam quyết đem tất cả tinh thần và lực lượng, tính mạng và của cải để giữ vững quyền tự do, độc lập ấy.” (Chủ tịch Hồ Chí Minh, Tuyên ngôn Độc lập, 2-9-1945)",
+        "statements": [
+          "Văn kiện này được Chủ tịch Hồ Chí Minh đọc tại Quảng trường Ba Đình, Hà Nội ngày 2-9-1945.",
+          "Tuyên ngôn Độc lập trực tiếp tuyên bố xóa bỏ hoàn toàn chế độ quân chủ của triều đình Huế.",
+          "Đoạn trích khẳng định quyền tự do, độc lập thiêng liêng và quyết tâm bảo vệ nền độc lập của dân tộc Việt Nam.",
+          "Sự kiện đọc Tuyên ngôn Độc lập đánh dấu sự ra đời chính thức của nước Việt Nam Dân chủ Cộng hòa."
+        ],
+        "answer": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "explain": "Đúng: a, c, d. Sai: b. (b) Chế độ quân chủ chấm dứt trước đó vào ngày 30-8-1945 khi vua Bảo Đại tuyên bố thoái vị và trao ấn, kiếm tại Huế.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B6S03",
+        "type": "order",
+        "prompt": "Sắp xếp các mốc thắng lợi trong Tổng khởi nghĩa tháng Tám năm 1945 theo đúng trình tự thời gian.",
+        "items": [
+          "Vua Bảo Đại tuyên bố thoái vị tại Huế",
+          "Sài Gòn giành được chính quyền",
+          "Hà Nội giành được chính quyền",
+          "Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam giành chính quyền sớm nhất"
+        ],
+        "answer": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "explain": "Thứ tự đúng: 4 tỉnh sớm nhất (18-8) → Hà Nội (19-8) → Sài Gòn (25-8) → Bảo Đại thoái vị tại Huế (30-8).",
+        "level": "Vận dụng"
+      }
+    ],
+    "l64": [
+      {
+        "uid": "B6Q033",
+        "type": "mcq",
+        "prompt": "Nguyên nhân chủ quan nào giữ vai trò quyết định đối với thắng lợi của Cách mạng tháng Tám?",
+        "options": [
+          "Sự hỗ trợ trực tiếp về vũ khí của quân đội Đồng minh ở Đông Dương.",
+          "Việc quân phiệt Nhật tự nguyện rút lui và bàn giao toàn bộ chính quyền.",
+          "Sự tan rã đồng loạt của hệ thống thuộc địa phương Tây tại châu Á.",
+          "Đường lối lãnh đạo đúng đắn, sáng tạo của Đảng và Chủ tịch Hồ Chí Minh."
+        ],
+        "answer": 3,
+        "explain": "Sự lãnh đạo đúng đắn, sáng tạo của Đảng và Chủ tịch Hồ Chí Minh là nhân tố chủ quan có ý nghĩa quyết định.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6Q034",
+        "type": "mcq",
+        "prompt": "Yếu tố nào sau đây là nguyên nhân khách quan của thắng lợi Cách mạng tháng Tám?",
+        "options": [
+          "Thắng lợi của Đồng minh và Liên Xô đánh bại phát xít Nhật.",
+          "Quá trình Đảng chuẩn bị lực lượng suốt 15 năm trước 1945.",
+          "Sự chủ động, linh hoạt của Trung ương Đảng khi chớp thời cơ.",
+          "Truyền thống yêu nước, đoàn kết của toàn thể nhân dân ta."
+        ],
+        "answer": 0,
+        "explain": "Thắng lợi của lực lượng Đồng minh và Hồng quân Liên Xô là nguyên nhân khách quan, tạo thời cơ thuận lợi.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6Q035",
+        "type": "mcq",
+        "prompt": "Quá trình chuẩn bị lực lượng cho Cách mạng tháng Tám được SGK khái quát kéo dài liên tục trong bao lâu?",
+        "options": [
+          "20 năm.",
+          "15 năm.",
+          "5 năm.",
+          "10 năm."
+        ],
+        "answer": 1,
+        "explain": "SGK nêu Đảng Cộng sản Đông Dương đã chuẩn bị liên tục trong suốt 15 năm.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q036",
+        "type": "mcq",
+        "prompt": "Nội dung nào thể hiện truyền thống yêu nước và đoàn kết của nhân dân là nguyên nhân thắng lợi?",
+        "options": [
+          "Quân đội Đồng minh giữ vai trò nòng cốt thay thế lực lượng trong nước.",
+          "Chính phủ Trần Trọng Kim chủ động đứng ra tổ chức và phát động khởi nghĩa.",
+          "Nhân dân đồng lòng hưởng ứng ngọn cờ giải phóng của Đảng và Việt Minh.",
+          "Các cường quốc thắng trận trực tiếp thành lập chính quyền mới ở nước ta."
+        ],
+        "answer": 2,
+        "explain": "Nhân dân đoàn kết, đồng lòng đứng lên cứu nước là một nguyên nhân chủ quan của thắng lợi.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6Q037",
+        "type": "mcq",
+        "prompt": "Những lực lượng nào được Đảng từng bước xây dựng và củng cố trong quá trình chuẩn bị cách mạng?",
+        "options": [
+          "Lực lượng chính trị, lực lượng vũ trang và căn cứ địa cách mạng.",
+          "Hệ thống quân đội chính quy do lực lượng Đồng minh trực tiếp trang bị.",
+          "Bộ máy hành chính địa phương kế thừa từ chính quyền Trần Trọng Kim.",
+          "Mạng lưới đại diện ngoại giao chính thức đặt tại nhiều quốc gia lớn."
+        ],
+        "answer": 0,
+        "explain": "SGK nhấn mạnh việc xây dựng lực lượng chính trị, lực lượng vũ trang và căn cứ địa cách mạng.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q038",
+        "type": "mcq",
+        "prompt": "Việc quần chúng được tập dượt qua các phong trào đấu tranh trước năm 1945 có tác dụng gì?",
+        "options": [
+          "Giúp cuộc Tổng khởi nghĩa thắng lợi mà không cần chờ thời cơ quốc tế.",
+          "Rèn luyện kinh nghiệm, tạo sự chủ động khi bước vào Tổng khởi nghĩa.",
+          "Thúc đẩy quần chúng chuyển hẳn sang phương pháp đấu tranh nghị trường.",
+          "Thay thế dần vai trò tổ chức và định hướng chiến lược của Trung ương Đảng."
+        ],
+        "answer": 1,
+        "explain": "Quá trình đấu tranh trước đó giúp quần chúng được rèn luyện và chuẩn bị cho thời điểm giành chính quyền.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6Q039",
+        "type": "mcq",
+        "prompt": "Trong quá trình giành chính quyền, SGK nhấn mạnh sự phối hợp giữa những lực lượng nào?",
+        "options": [
+          "Quân đội Đồng minh và lực lượng chính quyền cũ.",
+          "Đội ngũ trí thức thành thị và tư sản dân tộc.",
+          "Lực lượng chính trị và lực lượng vũ trang.",
+          "Tổ chức ngoại giao và lực lượng thanh niên."
+        ],
+        "answer": 2,
+        "explain": "Sự phối hợp sáng tạo giữa lực lượng chính trị và lực lượng vũ trang là điểm quan trọng.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q040",
+        "type": "mcq",
+        "prompt": "Cách mạng tháng Tám kết hợp những hình thức đấu tranh nào trong quá trình giành chính quyền?",
+        "options": [
+          "Chủ yếu đấu tranh ngoại giao trên các diễn đàn quốc tế.",
+          "Chủ yếu đấu tranh vũ trang theo quy mô chiến tranh chính quy.",
+          "Chủ yếu đấu tranh nghị trường kết hợp cải cách hành chính.",
+          "Kết hợp đấu tranh chính trị, vũ trang và đấu tranh ngoại giao."
+        ],
+        "answer": 3,
+        "explain": "SGK nêu sự phối hợp giữa đấu tranh chính trị, đấu tranh vũ trang và đấu tranh ngoại giao.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6Q041",
+        "type": "mcq",
+        "prompt": "Nhận định nào phân loại chính xác các nguyên nhân thắng lợi?",
+        "options": [
+          "Chỉ có sức mạnh quân sự quyết định thắng lợi, không gắn với yếu tố chính trị và xã hội.",
+          "Lãnh đạo của Đảng, lòng yêu nước là chủ quan; thắng lợi của Đồng minh là khách quan.",
+          "Mọi nguyên nhân thắng lợi đều là khách quan vì gắn với bối cảnh Chiến tranh thế giới thứ hai.",
+          "Truyền thống yêu nước là nguyên nhân khách quan; thắng lợi của phe Đồng minh là chủ quan."
+        ],
+        "answer": 1,
+        "explain": "Các nhân tố bên trong cách mạng Việt Nam là nguyên nhân chủ quan; thắng lợi quốc tế chống phát xít tạo thời cơ là nguyên nhân khách quan.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B6Q042",
+        "type": "mcq",
+        "prompt": "Nếu chỉ có thời cơ quốc tế thuận lợi nhưng không có quá trình chuẩn bị lực lượng và sự lãnh đạo phù hợp, kết luận nào sau đây hợp lí nhất?",
+        "options": [
+          "Cách mạng vẫn thắng lợi nhanh vì thời cơ quốc tế là nhân tố quyết định.",
+          "Không cần tập hợp quần chúng vì quân Đồng minh sẽ giải phóng thay.",
+          "Thời cơ chưa tự mang lại thắng lợi nếu thiếu sự chuẩn bị và lãnh đạo.",
+          "Thành công chỉ do Nhật đầu hàng, không liên quan nội lực trong nước."
+        ],
+        "answer": 2,
+        "explain": "Thắng lợi là kết quả kết hợp thời cơ khách quan với các nhân tố chủ quan, đặc biệt là lãnh đạo, lực lượng và sự chuẩn bị lâu dài.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B6TF05",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về nguyên nhân thắng lợi của Cách mạng tháng Tám năm 1945.",
+        "statements": [
+          "Đường lối lãnh đạo đúng đắn, sáng tạo của Đảng và Chủ tịch Hồ Chí Minh là nhân tố chủ quan giữ vai trò quyết định.",
+          "Thắng lợi của phe Đồng minh và Liên Xô chống phát xít Nhật là nguyên nhân khách quan tạo thời cơ thuận lợi.",
+          "Quá trình chuẩn bị 15 năm với 3 lần tập dượt thuộc về nguyên nhân khách quan.",
+          "Chỉ cần có thời cơ quốc tế thuận lợi là cách mạng tất yếu thắng lợi, không phụ thuộc sự chuẩn bị lực lượng."
+        ],
+        "answer": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "explain": "Đúng: a, b. Sai: c, d. (c) Quá trình chuẩn bị 15 năm và 3 lần tập dượt là nguyên nhân chủ quan; (d) Thời cơ chỉ biến thành hiện thực khi có sự lãnh đạo và chuẩn bị lực lượng chủ quan.",
+        "level": "Vận dụng"
+      }
+    ],
+    "l65": [
+      {
+        "uid": "B6Q043",
+        "type": "mcq",
+        "prompt": "Thắng lợi Cách mạng tháng Tám năm 1945 đã lật đổ ách cai trị của những thế lực nào ở Việt Nam?",
+        "options": [
+          "Thực dân Pháp hơn 80 năm và quân phiệt Nhật gần 5 năm.",
+          "Đế quốc Mỹ và hệ thống chính quyền Sài Gòn ở miền Nam.",
+          "Ách đô hộ của thực dân Pháp và sự chiếm đóng của quân Anh.",
+          "Quyền cai trị của quân Đồng minh và Hồng quân Liên Xô."
+        ],
+        "answer": 0,
+        "explain": "SGK nêu cách mạng lật đổ ách cai trị của thực dân Pháp hơn 80 năm và quân phiệt Nhật gần 5 năm.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q044",
+        "type": "mcq",
+        "prompt": "Cách mạng tháng Tám năm 1945 đã chấm dứt chế độ nào tồn tại lâu đời ở Việt Nam?",
+        "options": [
+          "Chế độ liên bang.",
+          "Chế độ quân chủ.",
+          "Chế độ xã hội chủ nghĩa.",
+          "Chế độ cộng hòa."
+        ],
+        "answer": 1,
+        "explain": "Thắng lợi của cách mạng chấm dứt thời kì quân chủ hơn 1 000 năm.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q045",
+        "type": "mcq",
+        "prompt": "Sự kiện nào đánh dấu sự ra đời của nước Việt Nam Dân chủ Cộng hòa?",
+        "options": [
+          "Cuộc khởi nghĩa giành chính quyền thắng lợi tại Hà Nội.",
+          "Hội nghị Pốt-xđam kết thúc tại châu Âu đầu tháng 8-1945.",
+          "Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập (2-9-1945).",
+          "Đại hội Quốc dân họp tại khu căn cứ Tân Trào (8-1945)."
+        ],
+        "answer": 2,
+        "explain": "Ngày 2-9-1945, Tuyên ngôn Độc lập tuyên bố sự ra đời của nước Việt Nam Dân chủ Cộng hòa.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q046",
+        "type": "mcq",
+        "prompt": "Sau thắng lợi Cách mạng tháng Tám, vị thế của Đảng Cộng sản Đông Dương thay đổi như thế nào?",
+        "options": [
+          "Chuyển sang hoạt động chính trị công khai tại nước ngoài.",
+          "Tự động giải thể sau khi hoàn thành nhiệm vụ giải phóng.",
+          "Trở thành tổ chức trực thuộc bộ chỉ huy quân đội Đồng minh.",
+          "Từ một đảng hoạt động bí mật trở thành đảng cầm quyền."
+        ],
+        "answer": 3,
+        "explain": "Cách mạng thắng lợi đưa Đảng Cộng sản Đông Dương từ hoạt động bí mật trở thành đảng cầm quyền.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6Q047",
+        "type": "mcq",
+        "prompt": "Thắng lợi Cách mạng tháng Tám làm thay đổi căn bản vị thế của nhân dân Việt Nam như thế nào?",
+        "options": [
+          "Chỉ thay đổi vị thế của một bộ phận dân cư ở đô thị.",
+          "Từ thân phận nô lệ trở thành người làm chủ đất nước.",
+          "Trao quyền làm chủ đất nước cho quân đội nước ngoài.",
+          "Từ người làm chủ trở lại thân phận thuộc địa."
+        ],
+        "answer": 1,
+        "explain": "Một ý nghĩa lớn của cách mạng là nhân dân Việt Nam từ thân phận nô lệ trở thành người làm chủ đất nước.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6Q048",
+        "type": "mcq",
+        "prompt": "Cách mạng tháng Tám mở ra kỉ nguyên nào trong lịch sử dân tộc Việt Nam?",
+        "options": [
+          "Kỉ nguyên hội nhập sâu rộng cùng lực lượng Đồng minh.",
+          "Kỉ nguyên cải cách hành chính trong chế độ quân chủ.",
+          "Kỉ nguyên độc lập, tự do và phát triển dân chủ cộng hòa.",
+          "Kỉ nguyên liên minh quân sự thời kì Chiến tranh lạnh."
+        ],
+        "answer": 2,
+        "explain": "SGK xác định cách mạng mở ra kỉ nguyên độc lập, tự do và phát triển dưới chế độ dân chủ cộng hòa.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B6Q049",
+        "type": "mcq",
+        "prompt": "Ý nghĩa quốc tế nổi bật của Cách mạng tháng Tám năm 1945 là gì?",
+        "options": [
+          "Trực tiếp sáng lập Liên hợp quốc nhằm giữ gìn hòa bình thế giới.",
+          "Chấm dứt ngay lập tức mọi cuộc xung đột quân sự trên toàn cầu.",
+          "Làm sụp đổ toàn bộ hệ thống chính trị ở các nước tư bản lớn.",
+          "Góp phần thắng lợi chống phát xít, cổ vũ giải phóng dân tộc."
+        ],
+        "answer": 3,
+        "explain": "Cách mạng góp phần vào thắng lợi chống phát xít, thúc đẩy sự tan rã của hệ thống thuộc địa và cổ vũ các dân tộc bị áp bức.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6Q050",
+        "type": "mcq",
+        "prompt": "Bài học kinh nghiệm về sự lãnh đạo của Đảng rút ra từ Cách mạng tháng Tám là gì?",
+        "options": [
+          "Đường lối đúng đắn, sáng tạo và chủ động, linh hoạt khi lãnh đạo.",
+          "Giữ nguyên một hình thức đấu tranh cố định trong mọi hoàn cảnh.",
+          "Tập trung hoạt động ngoại giao, hạn chế mở rộng lực lượng nhân dân.",
+          "Ưu tiên chờ thời cơ quốc tế trước khi đánh giá tình hình trong nước."
+        ],
+        "answer": 0,
+        "explain": "Bài học về lãnh đạo nhấn mạnh đường lối đúng đắn, vận dụng sáng tạo vào thực tiễn, chủ động và linh hoạt.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6Q051",
+        "type": "mcq",
+        "prompt": "Bài học về xây dựng và phát huy sức mạnh đại đoàn kết dân tộc được thể hiện rõ qua vai trò của tổ chức nào?",
+        "options": [
+          "Hội nghị Pốt-xđam.",
+          "Chính phủ Trần Trọng Kim.",
+          "Mặt trận Việt Minh.",
+          "Quân đội Anh."
+        ],
+        "answer": 2,
+        "explain": "Mặt trận Việt Minh có vai trò trọng tâm trong tập hợp, tổ chức và đoàn kết toàn dân.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B6Q052",
+        "type": "mcq",
+        "prompt": "Một địa phương chủ động chuẩn bị lực lượng, nhận định đúng tình hình và hành động nhanh khi thời cơ xuất hiện đang vận dụng trực tiếp bài học nào?",
+        "options": [
+          "Chấm dứt chế độ quân chủ.",
+          "Giải giáp quân đội Nhật.",
+          "Kiện toàn bộ máy nhà nước.",
+          "Chủ động nắm bắt thời cơ."
+        ],
+        "answer": 3,
+        "explain": "Cách mạng tháng Tám cho thấy cần xác định đúng, chủ động và mau lẹ chớp thời cơ để đưa cách mạng đến thành công.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B6TF06",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về ý nghĩa lịch sử và bài học kinh nghiệm của Cách mạng tháng Tám năm 1945.",
+        "statements": [
+          "Cách mạng tháng Tám lật đổ ách cai trị của thực dân Pháp hơn 80 năm, quân phiệt Nhật gần 5 năm và chế độ quân chủ hơn 1 000 năm.",
+          "Sau thắng lợi, Đảng Cộng sản Đông Dương vẫn tiếp tục hoạt động bí mật, chưa trở thành đảng cầm quyền.",
+          "Đoàn kết, cổ vũ phong trào đấu tranh của các dân tộc thuộc địa là ý nghĩa quốc tế của Cách mạng tháng Tám.",
+          "Bài học về nắm bắt thời cơ cho thấy cần chủ động, mau lẹ chớp thời cơ chứ không thụ động chờ đợi."
+        ],
+        "answer": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "explain": "Đúng: a, c, d. Sai: b. (b) Thắng lợi Cách mạng tháng Tám đã đưa Đảng Cộng sản Đông Dương từ hoạt động bí mật trở thành đảng cầm quyền.",
+        "level": "Thông hiểu"
+      }
+    ],
+    "l71": [
+      {
+        "uid": "B7Q001",
+        "type": "mcq",
+        "prompt": "Sau Cách mạng tháng Tám năm 1945, đặc điểm nổi bật của hệ thống xã hội chủ nghĩa trên thế giới là gì?",
+        "options": [
+          "Đang từng bước được hình thành và mở rộng.",
+          "Đã hoàn toàn sụp đổ ở các nước châu Âu.",
+          "Chưa xuất hiện tại bất kì khu vực nào.",
+          "Chỉ tồn tại duy nhất ở khu vực Nam Mỹ."
+        ],
+        "answer": 0,
+        "explain": "Sau Chiến tranh thế giới thứ hai, hệ thống xã hội chủ nghĩa đang hình thành, tạo điều kiện quốc tế thuận lợi cho cách mạng Việt Nam.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q002",
+        "type": "mcq",
+        "prompt": "Yếu tố nào sau đây của quan hệ quốc tế sau năm 1945 tác động trực tiếp đến cách mạng Việt Nam?",
+        "options": [
+          "Sự ra đời của khối kinh tế tự do khu vực Bắc Mỹ.",
+          "Trật tự hai cực I-an-ta và Chiến tranh lạnh.",
+          "Phong trào Phục hưng lan rộng ở các nước châu Âu.",
+          "Cuộc cách mạng công nghiệp lần thứ nhất tại Anh."
+        ],
+        "answer": 1,
+        "explain": "Trật tự hai cực I-an-ta và Chiến tranh lạnh tác động trực tiếp đến tình hình và cuộc kháng chiến của Việt Nam.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q003",
+        "type": "mcq",
+        "prompt": "Sau năm 1945, cụm từ nào mô tả đúng tính chất của các thuận lợi trong nước đối với Việt Nam?",
+        "options": [
+          "Chỉ mang tính tạm thời và ngắn hạn.",
+          "Chỉ do yếu tố bên ngoài quyết định.",
+          "Mang tính cơ bản và lâu dài.",
+          "Chưa tạo được bất kì cơ sở nào."
+        ],
+        "answer": 2,
+        "explain": "Các thuận lợi trong nước (Đảng lãnh đạo, chính quyền mới, nhân dân quyết tâm bảo vệ chế độ) là cơ bản và lâu dài.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q004",
+        "type": "mcq",
+        "prompt": "Đâu là một trong những thuận lợi cơ bản của Việt Nam ngay sau Cách mạng tháng Tám năm 1945?",
+        "options": [
+          "Kinh tế phát triển mạnh và dư thừa lương thực.",
+          "Lực lượng vũ trang hiện đại bậc nhất khu vực.",
+          "Chưa có bất kì thế lực ngoại xâm nào xâm nhập.",
+          "Có sự lãnh đạo của Đảng cầm quyền."
+        ],
+        "answer": 3,
+        "explain": "Sau năm 1945, thuận lợi cơ bản là sự lãnh đạo của Đảng cầm quyền, chính quyền dân chủ nhân dân và nhân dân làm chủ đất nước.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q005",
+        "type": "mcq",
+        "prompt": "Vì sao tình thế Việt Nam ngay sau Cách mạng tháng Tám được ví như “ngàn cân treo sợi tóc”?",
+        "options": [
+          "Ngoại xâm, nội phản cùng nhiều khó khăn chồng chất.",
+          "Nhân dân mất niềm tin vào chế độ cộng hòa mới.",
+          "Các nước xã hội chủ nghĩa quay sang chống Việt Nam.",
+          "Toàn bộ bộ máy chính quyền tự giải thể sau 2-9."
+        ],
+        "answer": 0,
+        "explain": "Nước ta cùng lúc đối mặt với ngoại xâm, nội phản, chính quyền non trẻ, kinh tế lạc hậu và hơn 90% dân số mù chữ.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q006",
+        "type": "mcq",
+        "prompt": "Ngay sau năm 1945, lực lượng nào sau đây KHÔNG phải là khó khăn trước mắt của chính quyền cách mạng?",
+        "options": [
+          "Nền kinh tế nghèo nàn, lạc hậu.",
+          "Hệ thống chính quyền dân chủ nhân dân.",
+          "Hơn 90% dân số vẫn còn mù chữ.",
+          "Ngoại xâm và nội phản đe dọa chủ quyền."
+        ],
+        "answer": 1,
+        "explain": "Hệ thống chính quyền dân chủ nhân dân là thuận lợi cơ bản, không phải khó khăn.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q007",
+        "type": "mcq",
+        "prompt": "Điểm giống nhau trong bối cảnh thế giới sau năm 1945 có lợi cho cách mạng Việt Nam là gì?",
+        "options": [
+          "Các nước đế quốc đồng loạt trao trả hết thuộc địa.",
+          "Trật tự đa cực thay thế hoàn toàn trật tự hai cực.",
+          "Phong trào giải phóng dân tộc và hòa bình dâng cao.",
+          "Thực dân Pháp tự nguyện rút quân khỏi Đông Dương."
+        ],
+        "answer": 2,
+        "explain": "Sau năm 1945, phong trào giải phóng dân tộc và đấu tranh vì hòa bình, dân chủ dâng cao trên thế giới.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q008",
+        "type": "mcq",
+        "prompt": "Khó khăn của Việt Nam ngay sau Cách mạng tháng Tám mang tính chất nào sau đây?",
+        "options": [
+          "Cơ bản, lâu dài và không thể khắc phục.",
+          "Hoàn toàn do thiên tai liên tiếp gây ra.",
+          "Chỉ xuất hiện duy nhất ở miền Nam.",
+          "Tạm thời và trước mắt."
+        ],
+        "answer": 3,
+        "explain": "So với thuận lợi cơ bản, lâu dài, những khó khăn sau năm 1945 là tạm thời và trước mắt.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q009",
+        "type": "mcq",
+        "prompt": "Tình trạng văn hóa – xã hội nổi bật mà chế độ cũ để lại cho Việt Nam sau năm 1945 là gì?",
+        "options": [
+          "Hơn 90% dân số bị mù chữ.",
+          "Toàn bộ dân số đã hoàn thành tiểu học.",
+          "Hệ thống đại học phủ khắp các tỉnh.",
+          "Tỉ lệ thất nghiệp giảm xuống mức 0%."
+        ],
+        "answer": 0,
+        "explain": "Tàn dư nặng nề nhất của chế độ cũ về văn hóa là hơn 90% dân số mù chữ.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q010",
+        "type": "mcq",
+        "prompt": "Nhận định nào phản ánh đúng mối quan hệ giữa thuận lợi và khó khăn của Việt Nam sau tháng 9-1945?",
+        "options": [
+          "Khó khăn lớn hơn nên không thể bảo vệ độc lập.",
+          "Thuận lợi cơ bản tạo nền tảng để vượt qua khó khăn.",
+          "Chỉ cần dựa vào viện trợ quốc tế để giải quyết mọi việc.",
+          "Nước ta chưa có bất kì thuận lợi nào trong nước."
+        ],
+        "answer": 1,
+        "explain": "Dù tình thế hiểm nghèo, các thuận lợi cơ bản (Đảng, chính quyền mới, tinh thần toàn dân) là nền tảng để đất nước đứng vững và vượt qua.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B7TF01",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về bối cảnh thế giới sau Cách mạng tháng Tám năm 1945.",
+        "statements": [
+          "Hệ thống xã hội chủ nghĩa đang từng bước hình thành sau Chiến tranh thế giới thứ hai.",
+          "Phong trào giải phóng dân tộc trên thế giới lúc này đang suy yếu nghiêm trọng.",
+          "Phong trào đấu tranh vì hòa bình, dân chủ dâng cao tại nhiều nước tư bản.",
+          "Trật tự hai cực I-an-ta và Chiến tranh lạnh không có tác động gì đến Việt Nam."
+        ],
+        "answer": [true, false, true, false],
+        "explain": "Đúng: a, c. Sai: b, d. (b) Phong trào giải phóng dân tộc dâng cao mạnh mẽ; (d) Trật tự hai cực I-an-ta và Chiến tranh lạnh tác động trực tiếp đến cách mạng Việt Nam.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7TF02",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về tình hình trong nước sau năm 1945.",
+        "statements": [
+          "Sự lãnh đạo của Đảng cầm quyền là một thuận lợi cơ bản, lâu dài.",
+          "Chính quyền và lực lượng vũ trang lúc này đã lớn mạnh, hiện đại.",
+          "Nước ta phải đối mặt cùng lúc với ngoại xâm, nội phản và nền kinh tế lạc hậu.",
+          "Khó khăn sau năm 1945 mang tính cơ bản, còn thuận lợi chỉ là tạm thời."
+        ],
+        "answer": [true, false, true, false],
+        "explain": "Đúng: a, c. Sai: b, d. (b) Chính quyền và lực lượng vũ trang còn rất non trẻ; (d) Ngược lại, thuận lợi là cơ bản, lâu dài, khó khăn là tạm thời, trước mắt.",
+        "level": "Vận dụng"
+      }
+    ],
+    "l72": [
+      {
+        "uid": "B7Q011",
+        "type": "mcq",
+        "prompt": "Sự kiện nào mở đầu cuộc chiến tranh xâm lược Việt Nam lần thứ hai của thực dân Pháp?",
+        "options": [
+          "Pháp đánh úp Sài Gòn đêm 22 rạng sáng 23-9-1945.",
+          "Pháp kí Hiệp định Sơ bộ với Chính phủ Việt Nam.",
+          "Pháp mở cuộc tiến công lên căn cứ địa Việt Bắc.",
+          "Pháp xây dựng tập đoàn cứ điểm ở Điện Biên Phủ."
+        ],
+        "answer": 0,
+        "explain": "Đêm 22 rạng sáng 23-9-1945, Pháp đánh úp trụ sở Ủy ban nhân dân Nam Bộ và cơ quan tự vệ Sài Gòn, mở đầu xâm lược lần thứ hai.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q012",
+        "type": "mcq",
+        "prompt": "Ngày 23-9-1945, tổ chức nào được thành lập để trực tiếp lãnh đạo cuộc chiến đấu ở Nam Bộ?",
+        "options": [
+          "Mặt trận Liên hiệp quốc dân Việt Nam.",
+          "Ủy ban Kháng chiến Nam Bộ.",
+          "Ủy ban Dân tộc giải phóng Việt Nam.",
+          "Ủy ban Khởi nghĩa toàn quốc."
+        ],
+        "answer": 1,
+        "explain": "Ngày 23-9-1945, Ủy ban Kháng chiến Nam Bộ được thành lập để tổ chức nhân dân chiến đấu chống Pháp.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q013",
+        "type": "mcq",
+        "prompt": "Phong trào cả nước chi viện cho đồng bào Nam Bộ cuối năm 1945 gắn liền với tên gọi nào?",
+        "options": [
+          "Các đội du kích Bắc Sơn.",
+          "Các đơn vị Giải phóng quân Tân Trào.",
+          "Các đoàn quân “Nam tiến”.",
+          "Các tiểu đoàn phòng không Hà Nội."
+        ],
+        "answer": 2,
+        "explain": "Đảng và Chính phủ huy động cả nước chi viện cho Nam Bộ bằng các đoàn quân “Nam tiến”.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q014",
+        "type": "mcq",
+        "prompt": "Cuộc kháng chiến của quân dân Nam Bộ từ tháng 9-1945 đã đạt được ý nghĩa bước đầu nào?",
+        "options": [
+          "Buộc quân Pháp rút hoàn toàn khỏi Đông Dương ngay.",
+          "Đập tan hoàn toàn kế hoạch Na-va của thực dân Pháp.",
+          "Giải phóng hoàn toàn các tỉnh thành khu vực miền Bắc.",
+          "Bước đầu phá kế hoạch “đánh nhanh thắng nhanh”."
+        ],
+        "answer": 3,
+        "explain": "Kháng chiến ở Nam Bộ giam chân địch, bước đầu làm thất bại kế hoạch “đánh nhanh thắng nhanh” và tạo điều kiện chuẩn bị kháng chiến lâu dài.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q015",
+        "type": "mcq",
+        "prompt": "Hiệp ước Hoa – Pháp giữa Pháp và Trung Hoa Dân quốc được kí kết vào ngày nào?",
+        "options": [
+          "28-2-1946.",
+          "6-3-1946.",
+          "14-9-1946.",
+          "19-12-1946."
+        ],
+        "answer": 0,
+        "explain": "Ngày 28-2-1946, Pháp và Trung Hoa Dân quốc kí Hiệp ước Hoa – Pháp.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q016",
+        "type": "mcq",
+        "prompt": "Văn kiện nào được Chính phủ Việt Nam kí với Pháp vào ngày 6-3-1946?",
+        "options": [
+          "Hiệp ước Hoa – Pháp.",
+          "Hiệp định Sơ bộ.",
+          "Tạm ước Việt – Pháp.",
+          "Hiệp định Giơ-ne-vơ."
+        ],
+        "answer": 1,
+        "explain": "Ngày 6-3-1946, Việt Nam kí Hiệp định Sơ bộ với Pháp.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q017",
+        "type": "mcq",
+        "prompt": "Bản Tạm ước giữa Việt Nam và Pháp được kí kết vào thời điểm nào?",
+        "options": [
+          "23-9-1945.",
+          "28-2-1946.",
+          "14-9-1946.",
+          "18-12-1946."
+        ],
+        "answer": 2,
+        "explain": "Bản Tạm ước được kí ngày 14-9-1946 nhằm kéo dài thời gian hòa hoãn với Pháp.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q018",
+        "type": "mcq",
+        "prompt": "Mục đích chung của việc Việt Nam kí Hiệp định Sơ bộ (6-3-1946) và Tạm ước (14-9-1946) là gì?",
+        "options": [
+          "Nhượng lại vĩnh viễn chủ quyền cho Pháp.",
+          "Phối hợp với Pháp mở rộng chiến tranh ra Lào.",
+          "Yêu cầu Pháp thay thế hoàn toàn bộ máy mới.",
+          "Hòa hoãn để cứu vãn hòa bình, tranh thủ chuẩn bị."
+        ],
+        "answer": 3,
+        "explain": "Việt Nam chủ động hòa hoãn qua Hiệp định Sơ bộ và Tạm ước để cứu vãn hòa bình và có thời gian chuẩn bị lực lượng.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q019",
+        "type": "mcq",
+        "prompt": "Thái độ của thực dân Pháp đối với các văn kiện hòa hoãn đã kí năm 1946 là gì?",
+        "options": [
+          "Liên tiếp bội ước và lấn tới.",
+          "Nghiêm chỉnh thi hành đầy đủ điều khoản.",
+          "Nhanh chóng rút hết quân về nước Pháp.",
+          "Chấp nhận trao trả độc lập ngay năm 1946."
+        ],
+        "answer": 0,
+        "explain": "Dù Việt Nam thiện chí hòa hoãn nhưng thực dân Pháp liên tiếp bội ước, đẩy đến cuộc kháng chiến toàn quốc cuối năm 1946.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q020",
+        "type": "mcq",
+        "prompt": "Bài học nổi bật từ việc kết hợp đấu tranh ở Nam Bộ (1945) và hòa hoãn ngoại giao (1946) là gì?",
+        "options": [
+          "Chỉ dùng quân sự và từ bỏ mọi đàm phán.",
+          "Kiên quyết về độc lập nhưng linh hoạt về sách lược.",
+          "Thụ động chờ đợi các nước lớn giải quyết.",
+          "Tránh đối đầu bằng cách chấp nhận mất chủ quyền."
+        ],
+        "answer": 1,
+        "explain": "Vừa kiên quyết chống xâm lược ở Nam Bộ, vừa mềm dẻo hòa hoãn năm 1946 thể hiện sự linh hoạt về sách lược vì mục tiêu bảo vệ độc lập.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B7TF03",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về kháng chiến ở Nam Bộ và sách lược hòa hoãn 1945–1946.",
+        "statements": [
+          "Sự kiện đêm 22 rạng sáng 23-9-1945 mở đầu cuộc chiến tranh xâm lược Việt Nam lần thứ hai của Pháp.",
+          "Khi Pháp đánh Sài Gòn, Chủ tịch Hồ Chí Minh đã ra ngay Lời kêu gọi toàn quốc kháng chiến.",
+          "Các đoàn quân “Nam tiến” thể hiện tinh thần cả nước hướng về và chi viện cho Nam Bộ.",
+          "Hiệp định Sơ bộ (6-3-1946) và Tạm ước (14-9-1946) cho thấy Việt Nam luôn thiện chí cứu vãn hòa bình."
+        ],
+        "answer": [true, false, true, true],
+        "explain": "Đúng: a, c, d. Sai: b. (b) Lời kêu gọi toàn quốc kháng chiến được ban hành ngày 19-12-1946, không phải tháng 9-1945.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7S01",
+        "type": "order",
+        "prompt": "Sắp xếp các sự kiện giai đoạn 1945–1946 sau theo đúng trình tự thời gian.",
+        "items": [
+          "Việt Nam và Pháp kí Tạm ước",
+          "Pháp và Trung Hoa Dân quốc kí Hiệp ước Hoa – Pháp",
+          "Pháp đánh úp Sài Gòn, kháng chiến bùng nổ ở Nam Bộ",
+          "Việt Nam và Pháp kí Hiệp định Sơ bộ"
+        ],
+        "answer": [2, 1, 3, 0],
+        "explain": "Thứ tự đúng: Nam Bộ kháng chiến (23-9-1945) → Hiệp ước Hoa – Pháp (28-2-1946) → Hiệp định Sơ bộ (6-3-1946) → Tạm ước (14-9-1946).",
+        "level": "Vận dụng"
+      }
+    ],
+    "l73": [
+      {
+        "uid": "B7Q021",
+        "type": "mcq",
+        "prompt": "Hành động nào của Pháp ngày 18-12-1946 trực tiếp đe dọa chủ quyền và dẫn tới bùng nổ kháng chiến toàn quốc?",
+        "options": [
+          "Gửi tối hậu thư đòi giữ trật tự ở Hà Nội.",
+          "Kí Hiệp định Sơ bộ với Việt Nam ở Hà Nội.",
+          "Mở cuộc tiến công lên căn cứ địa Việt Bắc.",
+          "Rút toàn bộ quân đội khỏi đường số 4."
+        ],
+        "answer": 0,
+        "explain": "Ngày 18-12-1946, Pháp gửi tối hậu thư đòi quyền kiểm soát trật tự ở Hà Nội, buộc Việt Nam phải phát động toàn quốc kháng chiến.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q022",
+        "type": "mcq",
+        "prompt": "Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến vào ngày nào?",
+        "options": [
+          "23-9-1945.",
+          "19-12-1946.",
+          "14-9-1946.",
+          "2-9-1945."
+        ],
+        "answer": 1,
+        "explain": "Ngày 19-12-1946, Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q023",
+        "type": "mcq",
+        "prompt": "Phương châm nào KHÔNG nằm trong đường lối kháng chiến chống thực dân Pháp của Đảng?",
+        "options": [
+          "Toàn dân, toàn diện.",
+          "Trường kì kháng chiến.",
+          "Đánh nhanh thắng nhanh.",
+          "Tự lực cánh sinh, tranh thủ quốc tế."
+        ],
+        "answer": 2,
+        "explain": "“Đánh nhanh thắng nhanh” là kế hoạch của thực dân Pháp; ta chủ trương trường kì (đánh lâu dài).",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q024",
+        "type": "mcq",
+        "prompt": "Cuộc chiến đấu ở các đô thị phía Bắc vĩ tuyến 16 diễn ra trong khoảng thời gian nào?",
+        "options": [
+          "Từ 9-1945 đến 12-1945.",
+          "Từ 3-1946 đến 9-1946.",
+          "Từ 10-1947 đến 12-1947.",
+          "Từ 12-1946 đến 2-1947."
+        ],
+        "answer": 3,
+        "explain": "Cuộc chiến đấu ở các đô thị phía Bắc vĩ tuyến 16 diễn ra từ tháng 12-1946 đến tháng 2-1947.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q025",
+        "type": "mcq",
+        "prompt": "Nhiệm vụ chính của cuộc chiến đấu ở Hà Nội và các đô thị phía Bắc vĩ tuyến 16 là gì?",
+        "options": [
+          "Giam chân địch để chủ lực rút ra căn cứ.",
+          "Bao vây tiêu diệt toàn bộ quân Pháp tại chỗ.",
+          "Khai thông ngay đường biên giới Việt – Trung.",
+          "Giải phóng hoàn toàn vùng rừng núi Tây Bắc."
+        ],
+        "answer": 0,
+        "explain": "Mục tiêu then chốt là giam chân Pháp ở đô thị, tạo điều kiện cho lực lượng chủ lực và cơ quan đầu não rút an toàn ra căn cứ kháng chiến.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q026",
+        "type": "mcq",
+        "prompt": "Đường lối “toàn dân, toàn diện” trong kháng chiến chống Pháp có nghĩa cốt lõi là gì?",
+        "options": [
+          "Chỉ lực lượng quân đội mới tham gia chiến đấu.",
+          "Huy động mọi người dân trên tất cả các mặt trận.",
+          "Chỉ tập trung duy nhất vào đấu tranh ngoại giao.",
+          "Chỉ chiến đấu ở khu vực đồng bằng Bắc Bộ."
+        ],
+        "answer": 1,
+        "explain": "Toàn dân, toàn diện nghĩa là huy động sức mạnh của toàn thể nhân dân trên mọi lĩnh vực quân sự, chính trị, kinh tế, văn hóa, ngoại giao.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q027",
+        "type": "mcq",
+        "prompt": "Vì sao Đảng xác định kháng chiến chống Pháp phải mang tính “trường kì” (lâu dài)?",
+        "options": [
+          "Do quân ta hoàn toàn không muốn giành thắng lợi.",
+          "Do Pháp chủ trương kéo dài chiến tranh 18 tháng.",
+          "Để từng bước chuyển hóa tương quan lực lượng có lợi.",
+          "Vì chưa có sự lãnh đạo thống nhất trong cả nước."
+        ],
+        "answer": 2,
+        "explain": "Khởi đầu ta còn non yếu hơn địch nên cần đánh lâu dài để vừa chiến đấu vừa xây dựng lực lượng, chuyển hóa thế và lực.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B7Q028",
+        "type": "mcq",
+        "prompt": "Ý nghĩa quan trọng nhất của cuộc chiến đấu ở các đô thị phía Bắc vĩ tuyến 16 (12-1946 – 2-1947) là gì?",
+        "options": [
+          "Buộc Pháp phải kí Hiệp định Giơ-ne-vơ ngay.",
+          "Đánh bại hoàn toàn kế hoạch Na-va của Pháp.",
+          "Giành thế chủ động trên toàn chiến trường chính.",
+          "Bước đầu phá kế hoạch “đánh nhanh thắng nhanh”."
+        ],
+        "answer": 3,
+        "explain": "Giam chân địch thành công ở đô thị đã bước đầu làm phá sản kế hoạch “đánh nhanh thắng nhanh” của Pháp.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q029",
+        "type": "mcq",
+        "prompt": "Trong đường lối kháng chiến, yếu tố “tự lực cánh sinh” được hiểu như thế nào?",
+        "options": [
+          "Dựa vào sức mình là chính, kết hợp ủng hộ quốc tế.",
+          "Từ chối mọi sự giúp đỡ từ bạn bè quốc tế.",
+          "Chờ viện trợ nước ngoài mới tổ chức chiến đấu.",
+          "Giao quyền chỉ huy cho quân đội các nước khác."
+        ],
+        "answer": 0,
+        "explain": "Tự lực cánh sinh nghĩa là phát huy nội lực dân tộc làm chính đồng thời tranh thủ sự ủng hộ của quốc tế.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q030",
+        "type": "mcq",
+        "prompt": "Việc rút lực lượng chủ lực an toàn ra căn cứ sau chiến đấu ở đô thị phía Bắc tạo tiền đề cho điều gì?",
+        "options": [
+          "Chấm dứt hoàn toàn chiến tranh ngay đầu năm 1947.",
+          "Chuẩn bị cho cuộc kháng chiến lâu dài về sau.",
+          "Mở ngay chiến dịch Điện Biên Phủ năm 1947.",
+          "Tiếp tục đàm phán Hiệp định Sơ bộ lần thứ hai."
+        ],
+        "answer": 1,
+        "explain": "Bảo toàn lực lượng chủ lực giúp ta củng cố căn cứ địa và chuẩn bị vững chắc cho cuộc kháng chiến lâu dài.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B7TF04",
+        "type": "tfset",
+        "prompt": "Đọc đoạn trích Lời kêu gọi toàn quốc kháng chiến sau và xác định tính Đúng/Sai của từng nhận định.",
+        "source": "“Chúng ta muốn hòa bình, chúng ta phải nhân nhượng. Nhưng chúng ta càng nhân nhượng, thực dân Pháp càng lấn tới, vì chúng quyết tâm cướp nước ta lần nữa!” (Chủ tịch Hồ Chí Minh, Lời kêu gọi toàn quốc kháng chiến, 19-12-1946)",
+        "statements": [
+          "Đoạn trích cho thấy nguyên nhân trực tiếp bùng nổ kháng chiến toàn quốc là dã tâm xâm lược của Pháp.",
+          "Chủ tịch Hồ Chí Minh ban hành văn kiện này ngay sau khi Pháp gửi tối hậu thư ngày 18-12-1946.",
+          "Nội dung đoạn trích khẳng định nhân dân Việt Nam không muốn hòa bình và chủ động gây chiến.",
+          "Đường lối kháng chiến được đề ra mang tính toàn dân, toàn diện, trường kì và tự lực cánh sinh."
+        ],
+        "answer": [true, true, false, true],
+        "explain": "Đúng: a, b, d. Sai: c. (c) Đoạn trích nêu rõ “Chúng ta muốn hòa bình, chúng ta phải nhân nhượng”, nhưng Pháp cố tình lấn tới buộc ta phải đứng lên kháng chiến.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B7S02",
+        "type": "order",
+        "prompt": "Sắp xếp các mốc sự kiện cuối năm 1946 – đầu năm 1947 theo đúng trình tự thời gian.",
+        "items": [
+          "Cuộc chiến đấu ở các đô thị phía Bắc vĩ tuyến 16 kết thúc",
+          "Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến",
+          "Pháp gửi tối hậu thư đòi giữ trật tự ở Hà Nội",
+          "Việt Nam và Pháp kí Tạm ước kéo dài hòa hoãn"
+        ],
+        "answer": [3, 2, 1, 0],
+        "explain": "Thứ tự đúng: Tạm ước (14-9-1946) → Pháp gửi tối hậu thư (18-12-1946) → Lời kêu gọi toàn quốc kháng chiến (19-12-1946) → Kết thúc chiến đấu ở đô thị phía Bắc (2-1947).",
+        "level": "Vận dụng"
+      }
+    ],
+    "l74": [
+      {
+        "uid": "B7Q031",
+        "type": "mcq",
+        "prompt": "Thu – Đông năm 1947, thực dân Pháp mở cuộc tiến công lên Việt Bắc nhằm mục tiêu chủ yếu nào?",
+        "options": [
+          "Phá hủy cơ quan đầu não kháng chiến của ta.",
+          "Mở đường liên lạc với lực lượng Đồng minh.",
+          "Xây dựng tập đoàn cứ điểm lớn ở biên giới.",
+          "Ngăn chặn chiến dịch Điện Biên Phủ của ta."
+        ],
+        "answer": 0,
+        "explain": "Pháp tiến công Việt Bắc năm 1947 nhằm tiêu diệt cơ quan đầu não kháng chiến, kết thúc nhanh chiến tranh.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q032",
+        "type": "mcq",
+        "prompt": "Chiến dịch Việt Bắc Thu – Đông năm 1947 mang tính chất là chiến dịch gì?",
+        "options": [
+          "Chiến dịch tiến công lớn đầu tiên của ta.",
+          "Chiến dịch phản công lớn đầu tiên của ta.",
+          "Chiến dịch phòng không quy mô toàn quốc.",
+          "Chiến dịch tổng tiến công kết thúc chiến tranh."
+        ],
+        "answer": 1,
+        "explain": "Việt Bắc Thu – Đông 1947 là chiến dịch phản công lớn đầu tiên của quân dân ta trong kháng chiến chống Pháp.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q033",
+        "type": "mcq",
+        "prompt": "Cách đánh chủ đạo của quân dân ta trong chiến dịch Việt Bắc Thu – Đông 1947 là gì?",
+        "options": [
+          "Tập trung giữ duy nhất một cứ điểm ở biên giới.",
+          "Rút hết lực lượng khỏi Việt Bắc để tránh giao chiến.",
+          "Chủ động bao vây, tiến công đẩy lui quân Pháp.",
+          "Chờ Pháp tự rút quân vì thiếu tiếp tế lương thực."
+        ],
+        "answer": 2,
+        "explain": "Quân dân ta chủ động bao vây, phản công, tiến công đẩy lui buộc Pháp phải rút chạy khỏi Việt Bắc.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q034",
+        "type": "mcq",
+        "prompt": "Kết quả trực tiếp nào đạt được đối với căn cứ địa sau chiến dịch Việt Bắc 1947?",
+        "options": [
+          "Cơ quan đầu não buộc phải chuyển ra nước ngoài.",
+          "Toàn bộ đồng bằng Bắc Bộ được giải phóng.",
+          "Biên giới Việt – Trung được khai thông hoàn toàn.",
+          "Cơ quan đầu não kháng chiến được bảo vệ an toàn."
+        ],
+        "answer": 3,
+        "explain": "Sau Việt Bắc 1947, cơ quan đầu não kháng chiến được bảo vệ an toàn và bộ đội ngày càng trưởng thành.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q035",
+        "type": "mcq",
+        "prompt": "Thắng lợi của chiến dịch Việt Bắc năm 1947 làm thất bại hoàn toàn kế hoạch nào của Pháp?",
+        "options": [
+          "Kế hoạch “đánh nhanh thắng nhanh”.",
+          "Kế hoạch Rơ-ve.",
+          "Kế hoạch Na-va.",
+          "Kế hoạch mở rộng đô thị phía Bắc."
+        ],
+        "answer": 0,
+        "explain": "Chiến dịch Việt Bắc 1947 làm thất bại hoàn toàn kế hoạch “đánh nhanh thắng nhanh” của Pháp.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q036",
+        "type": "mcq",
+        "prompt": "Sau thất bại ở Việt Bắc Thu – Đông 1947, thực dân Pháp buộc phải chuyển sang chiến lược nào?",
+        "options": [
+          "Ngừng bắn và kí Hiệp định Giơ-ne-vơ.",
+          "Chuyển sang đánh lâu dài với ta.",
+          "Dồn quân xây dựng Điện Biên Phủ.",
+          "Rút toàn bộ lực lượng khỏi Nam Bộ."
+        ],
+        "answer": 1,
+        "explain": "Thất bại ở Việt Bắc buộc Pháp từ “đánh nhanh thắng nhanh” phải chuyển sang đánh lâu dài.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q037",
+        "type": "mcq",
+        "prompt": "Thắng lợi của chiến dịch Việt Bắc Thu – Đông 1947 tác động như thế nào đến lực lượng vũ trang ta?",
+        "options": [
+          "Thu hẹp biên chế để giảm áp lực hậu cần.",
+          "Ngừng hoạt động tác chiến trên chiến trường chính.",
+          "Bộ đội chủ lực ngày càng trưởng thành hơn.",
+          "Chuyển toàn bộ sang hoạt động bí mật."
+        ],
+        "answer": 2,
+        "explain": "Qua thử thách của chiến dịch Việt Bắc 1947, bộ đội ta ngày càng trưởng thành.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q038",
+        "type": "mcq",
+        "prompt": "Ý nghĩa bao quát của chiến dịch Việt Bắc năm 1947 đối với tiến trình kháng chiến là gì?",
+        "options": [
+          "Đánh dấu sự kết thúc thắng lợi cuộc kháng chiến.",
+          "Làm phá sản bước đầu kế hoạch Na-va của Pháp.",
+          "Hoàn toàn giải phóng miền Bắc lên CNXH.",
+          "Mở ra giai đoạn mới cho cuộc kháng chiến."
+        ],
+        "answer": 3,
+        "explain": "Việt Bắc 1947 buộc Pháp đánh lâu dài và mở ra giai đoạn mới cho cuộc kháng chiến.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q039",
+        "type": "mcq",
+        "prompt": "So với chiến đấu ở các đô thị phía Bắc (1946–1947), chiến dịch Việt Bắc (1947) có điểm tiến bộ nào?",
+        "options": [
+          "Đập tan hoàn toàn kế hoạch “đánh nhanh thắng nhanh”.",
+          "Chưa bảo vệ được an toàn lực lượng bộ đội chủ lực ta.",
+          "Chưa có sự chỉ đạo thống nhất từ Trung ương Đảng ta.",
+          "Mới chỉ làm chậm bước tiến quân địch tại miền Nam."
+        ],
+        "answer": 0,
+        "explain": "Nếu đô thị phía Bắc mới bước đầu phá “đánh nhanh thắng nhanh” thì Việt Bắc 1947 đã làm thất bại hoàn toàn kế hoạch này.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B7Q040",
+        "type": "mcq",
+        "prompt": "Nhận định nào phân biệt đúng tính chất giữa chiến dịch Việt Bắc (1947) và chiến dịch Biên giới (1950)?",
+        "options": [
+          "Việt Bắc là tiến công, Biên giới là phản công.",
+          "Việt Bắc là phản công, Biên giới là tiến công.",
+          "Cả hai đều là chiến dịch phòng ngự thụ động.",
+          "Cả hai đều nhằm bảo vệ riêng Thủ đô Hà Nội."
+        ],
+        "answer": 1,
+        "explain": "Việt Bắc 1947 là chiến dịch phản công lớn đầu tiên; Biên giới 1950 là chiến dịch chủ động tiến công lớn đầu tiên.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B7TF05",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về chiến dịch Việt Bắc Thu – Đông năm 1947.",
+        "statements": [
+          "Thực dân Pháp tiến công Việt Bắc nhằm phá hủy cơ quan đầu não kháng chiến của ta.",
+          "Việt Bắc Thu – Đông 1947 là chiến dịch chủ động tiến công lớn đầu tiên của quân đội ta.",
+          "Kết quả chiến dịch buộc quân Pháp phải rút chạy khỏi căn cứ địa Việt Bắc.",
+          "Thắng lợi này làm thất bại hoàn toàn kế hoạch “đánh nhanh thắng nhanh” của Pháp."
+        ],
+        "answer": [true, false, true, true],
+        "explain": "Đúng: a, c, d. Sai: b. (b) Việt Bắc 1947 là chiến dịch phản công lớn đầu tiên; chiến dịch tiến công lớn đầu tiên là Biên giới 1950.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7TF06",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai về ý nghĩa chiến lược của chiến dịch Việt Bắc Thu – Đông 1947.",
+        "statements": [
+          "Buộc thực dân Pháp phải chuyển từ chiến lược “đánh nhanh thắng nhanh” sang đánh lâu dài.",
+          "Khai thông hoàn toàn biên giới Việt – Trung và phá sản kế hoạch Rơ-ve.",
+          "Góp phần bảo vệ an toàn cơ quan đầu não và giúp bộ đội ta ngày càng trưởng thành.",
+          "Trực tiếp buộc Pháp phải ngồi vào bàn đàm phán kí Hiệp định Giơ-ne-vơ."
+        ],
+        "answer": [true, false, true, false],
+        "explain": "Đúng: a, c. Sai: b, d. (b) Là kết quả của chiến dịch Biên giới 1950; (d) Là ý nghĩa của chiến dịch Điện Biên Phủ 1954.",
+        "level": "Vận dụng"
+      }
+    ],
+    "l75": [
+      {
+        "uid": "B7Q041",
+        "type": "mcq",
+        "prompt": "Sự kiện quốc tế nổi bật năm 1949 tạo bước ngoặt thuận lợi mới cho cuộc kháng chiến của Việt Nam là gì?",
+        "options": [
+          "Nước Cộng hòa Nhân dân Trung Hoa ra đời.",
+          "Hiệp định Giơ-ne-vơ về Đông Dương được kí.",
+          "Chiến tranh lạnh hoàn toàn chấm dứt.",
+          "Mỹ rút toàn bộ cố vấn khỏi khu vực châu Á."
+        ],
+        "answer": 0,
+        "explain": "Năm 1949, nước Cộng hòa Nhân dân Trung Hoa ra đời, mở ra điều kiện quốc tế thuận lợi hơn cho Việt Nam.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q042",
+        "type": "mcq",
+        "prompt": "Năm 1950, những nước nào công nhận và đặt quan hệ ngoại giao với Việt Nam?",
+        "options": [
+          "Hợp chủng quốc Hoa Kỳ và Anh.",
+          "Trung Quốc và Liên Xô.",
+          "Cộng hòa Pháp và Nhật Bản.",
+          "Vương quốc Anh và Pháp."
+        ],
+        "answer": 1,
+        "explain": "Năm 1950, Trung Quốc và Liên Xô công nhận, đặt quan hệ ngoại giao với Việt Nam.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q043",
+        "type": "mcq",
+        "prompt": "Trước khi chiến dịch Biên giới (1950) diễn ra, Pháp đã đề ra kế hoạch quân sự nào với sự can thiệp của Mỹ?",
+        "options": [
+          "Kế hoạch “đánh nhanh thắng nhanh”.",
+          "Kế hoạch Na-va.",
+          "Kế hoạch Rơ-ve.",
+          "Kế hoạch Giơ-ne-vơ."
+        ],
+        "answer": 2,
+        "explain": "Năm 1949, Mỹ bắt đầu can thiệp vào Đông Dương và Pháp đề ra kế hoạch Rơ-ve.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q044",
+        "type": "mcq",
+        "prompt": "Mục tiêu chủ yếu của Đảng khi mở chiến dịch Biên giới Thu – Đông năm 1950 là gì?",
+        "options": [
+          "Bảo vệ các khu đô thị phía Bắc vĩ tuyến 16.",
+          "Giải phóng hoàn toàn vùng cao nguyên Tây Nguyên.",
+          "Tiêu diệt toàn bộ tập đoàn cứ điểm Điện Biên Phủ.",
+          "Phá hành lang Đông – Tây, khai thông biên giới."
+        ],
+        "answer": 3,
+        "explain": "Ta mở chiến dịch Biên giới để phá hành lang Đông – Tây, khai thông đường liên lạc với Trung Quốc và thúc đẩy kháng chiến.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q045",
+        "type": "mcq",
+        "prompt": "Trận đánh nào mở màn cho chiến dịch Biên giới Thu – Đông năm 1950?",
+        "options": [
+          "Trận đánh Đông Khê (9-1950).",
+          "Trận đánh phân khu Bắc (3-1954).",
+          "Trận bao vây căn cứ Việt Bắc (1947).",
+          "Trận tiến công Bắc Tây Nguyên (1954)."
+        ],
+        "answer": 0,
+        "explain": "Tháng 9-1950, quân ta đánh Đông Khê mở màn chiến dịch Biên giới.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q046",
+        "type": "mcq",
+        "prompt": "Tháng 10-1950, sự kiện nào đánh dấu thắng lợi hoàn toàn của chiến dịch Biên giới?",
+        "options": [
+          "Pháp kí Tạm ước với Chính phủ Việt Nam.",
+          "Quân Pháp buộc phải rút khỏi đường số 4.",
+          "Quân Pháp xây dựng kế hoạch Na-va mới.",
+          "Pháp tuyên bố chấm dứt chiến tranh Đông Dương."
+        ],
+        "answer": 1,
+        "explain": "Tháng 10-1950, Pháp rút khỏi đường số 4, chiến dịch Biên giới giành thắng lợi.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q047",
+        "type": "mcq",
+        "prompt": "Kế hoạch quân sự nào của Pháp bị phá sản sau thắng lợi của chiến dịch Biên giới Thu – Đông 1950?",
+        "options": [
+          "Kế hoạch “đánh nhanh thắng nhanh”.",
+          "Kế hoạch Na-va.",
+          "Kế hoạch Rơ-ve.",
+          "Kế hoạch tấn công Nam Bộ."
+        ],
+        "answer": 2,
+        "explain": "Thắng lợi chiến dịch Biên giới 1950 đã làm phá sản kế hoạch Rơ-ve của Pháp.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q048",
+        "type": "mcq",
+        "prompt": "Thắng lợi của chiến dịch Biên giới năm 1950 đánh dấu bước chuyển biến nào về thế chiến lược?",
+        "options": [
+          "Ta phải chuyển sang rút lui chiến lược lâu dài hơn.",
+          "Pháp giành lại toàn bộ quyền chủ động ở vùng biên giới.",
+          "Chiến tranh lan rộng ra toàn khu vực Đông Nam Á.",
+          "Ta giành thế chủ động trên chiến trường Bắc Bộ."
+        ],
+        "answer": 3,
+        "explain": "Biên giới 1950 là chiến dịch chủ động tiến công lớn đầu tiên, giúp ta giành thế chủ động trên chiến trường chính Bắc Bộ.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q049",
+        "type": "mcq",
+        "prompt": "Vì sao khai thông biên giới Việt – Trung lại quan trọng đối với cuộc kháng chiến chống Pháp?",
+        "options": [
+          "Phá thế bị bao vây, mở đường liên lạc quốc tế.",
+          "Cho phép quân ta rút hoàn toàn sang Trung Quốc.",
+          "Buộc Mỹ chấm dứt ngay viện trợ cho nước Pháp.",
+          "Kết thúc ngay toàn bộ chiến sự trên cả nước."
+        ],
+        "answer": 0,
+        "explain": "Khai thông biên giới Việt – Trung giúp nối liền liên lạc với Trung Quốc và các nước xã hội chủ nghĩa, thúc đẩy kháng chiến tiến lên.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B7Q050",
+        "type": "mcq",
+        "prompt": "Điểm mới về tính chất của chiến dịch Biên giới (1950) so với Việt Bắc (1947) là gì?",
+        "options": [
+          "Chuyển từ tiến công sang phòng ngự căn cứ địa.",
+          "Là chiến dịch chủ động tiến công lớn đầu tiên.",
+          "Chỉ nhằm giam chân địch tại các khu đô thị.",
+          "Chỉ diễn ra trong phạm vi miền Nam Việt Nam."
+        ],
+        "answer": 1,
+        "explain": "Biên giới 1950 đánh dấu bước trưởng thành khi quân ta mở chiến dịch chủ động tiến công quy mô lớn đầu tiên.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B7TF07",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về hoàn cảnh và kết quả chiến dịch Biên giới 1950.",
+        "statements": [
+          "Từ năm 1949, Mỹ bắt đầu can thiệp vào cuộc chiến tranh Đông Dương.",
+          "Trận đánh mở màn chiến dịch Biên giới là trận công kích Đông Khê (9-1950).",
+          "Thắng lợi chiến dịch Biên giới 1950 đã làm phá sản hoàn toàn kế hoạch Na-va.",
+          "Sau chiến dịch, ta giành được thế chủ động trên chiến trường chính Bắc Bộ."
+        ],
+        "answer": [true, true, false, true],
+        "explain": "Đúng: a, b, d. Sai: c. (c) Chiến dịch Biên giới 1950 làm phá sản kế hoạch Rơ-ve, còn kế hoạch Na-va phá sản năm 1954.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7S03",
+        "type": "order",
+        "prompt": "Sắp xếp các sự kiện giai đoạn 1949–1950 sau theo đúng trình tự thời gian.",
+        "items": [
+          "Quân Pháp rút khỏi đường số 4, chiến dịch Biên giới thắng lợi",
+          "Nước Cộng hòa Nhân dân Trung Hoa ra đời",
+          "Trung Quốc và Liên Xô đặt quan hệ ngoại giao với Việt Nam",
+          "Quân ta đánh Đông Khê, mở màn chiến dịch Biên giới"
+        ],
+        "answer": [1, 2, 3, 0],
+        "explain": "Thứ tự đúng: CHND Trung Hoa ra đời (1949) → TQ, LX đặt quan hệ ngoại giao (1950) → Đánh Đông Khê (9-1950) → Pháp rút khỏi đường số 4 (10-1950).",
+        "level": "Vận dụng"
+      }
+    ],
+    "l76": [
+      {
+        "uid": "B7Q051",
+        "type": "mcq",
+        "prompt": "Đại hội đại biểu lần thứ II của Đảng được tổ chức vào thời điểm nào?",
+        "options": [
+          "Tháng 2-1951.",
+          "Tháng 10-1950.",
+          "Tháng 7-1953.",
+          "Tháng 12-1953."
+        ],
+        "answer": 0,
+        "explain": "Tháng 2-1951, Đại hội đại biểu lần thứ II của Đảng đã họp và đề ra nhiều quyết sách quan trọng.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q052",
+        "type": "mcq",
+        "prompt": "Một quyết định quan trọng của Đại hội II (2-1951) về tổ chức Đảng ở Việt Nam là gì?",
+        "options": [
+          "Giải thể hoàn toàn tổ chức Đảng ở Việt Nam.",
+          "Thành lập Đảng Lao động Việt Nam.",
+          "Đổi tên thành Mặt trận Liên Việt.",
+          "Chuyển toàn bộ hoạt động về bí mật."
+        ],
+        "answer": 1,
+        "explain": "Đại hội II quyết định tách Đảng Cộng sản Đông Dương; ở Việt Nam thành lập Đảng Lao động Việt Nam.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q053",
+        "type": "mcq",
+        "prompt": "Ngày 3-3-1951, tổ chức nào được thành lập trên cơ sở hợp nhất Mặt trận Việt Minh và Hội Liên Việt?",
+        "options": [
+          "Ủy ban Dân tộc giải phóng Việt Nam.",
+          "Ủy ban Kháng chiến Nam Bộ.",
+          "Mặt trận Liên hiệp quốc dân Việt Nam.",
+          "Chính phủ lâm thời Việt Nam."
+        ],
+        "answer": 2,
+        "explain": "Ngày 3-3-1951, Việt Minh và Hội Liên Việt hợp nhất thành Mặt trận Liên hiệp quốc dân Việt Nam (Mặt trận Liên Việt).",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q054",
+        "type": "mcq",
+        "prompt": "Mặt trận Liên hiệp quốc dân Việt Nam còn được gọi tắt là gì?",
+        "options": [
+          "Mặt trận Việt Minh.",
+          "Mặt trận Tổ quốc.",
+          "Ủy ban Kháng chiến.",
+          "Mặt trận Liên Việt."
+        ],
+        "answer": 3,
+        "explain": "Mặt trận Liên hiệp quốc dân Việt Nam gọi tắt là Mặt trận Liên Việt.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q055",
+        "type": "mcq",
+        "prompt": "Trong lĩnh vực kinh tế – hậu phương năm 1952, cuộc vận động nào được phát động rộng rãi?",
+        "options": [
+          "Cuộc vận động sản xuất và tiết kiệm.",
+          "Chiến dịch cải tạo công nghiệp nặng.",
+          "Tổng điều tra ruộng đất toàn quốc.",
+          "Phong trào “Nam tiến” chi viện Nam Bộ."
+        ],
+        "answer": 0,
+        "explain": "Năm 1952, ta đẩy mạnh cuộc vận động sản xuất và tiết kiệm để củng cố hậu phương kháng chiến.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q056",
+        "type": "mcq",
+        "prompt": "Văn bản pháp lí lớn nào liên quan đến nông dân được thông qua vào tháng 12-1953?",
+        "options": [
+          "Hiến pháp đầu tiên của nước ta.",
+          "Luật Cải cách ruộng đất.",
+          "Hiệp định Giơ-ne-vơ về hòa bình.",
+          "Chỉ thị Toàn dân kháng chiến."
+        ],
+        "answer": 1,
+        "explain": "Tháng 12-1953, ta thông qua Luật Cải cách ruộng đất.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q057",
+        "type": "mcq",
+        "prompt": "Nhóm chiến dịch nào sau đây tiêu biểu cho các cuộc tiến công quân sự của ta giai đoạn 1951–1953?",
+        "options": [
+          "Các tỉnh Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam.",
+          "Các đô thị lớn Sài Gòn, Huế, Hà Nội và Hải Phòng.",
+          "Trần Hưng Đạo, Hoàng Hoa Thám, Quang Trung.",
+          "Các mặt trận Lai Châu, Thượng Lào và Điện Biên Phủ."
+        ],
+        "answer": 2,
+        "explain": "Trong giai đoạn 1951–1953, quân ta liên tiếp mở các chiến dịch tiến công Trần Hưng Đạo, Hoàng Hoa Thám, Quang Trung...",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q058",
+        "type": "mcq",
+        "prompt": "Ý nghĩa chính trị của việc thành lập Mặt trận Liên Việt (3-3-1951) là gì?",
+        "options": [
+          "Thu hẹp phạm vi đoàn kết toàn dân.",
+          "Thay thế hoàn toàn vai trò của Đảng.",
+          "Chuyển nhiệm vụ sang ngoại giao đơn thuần.",
+          "Củng cố và mở rộng khối đại đoàn kết dân tộc."
+        ],
+        "answer": 3,
+        "explain": "Hợp nhất Việt Minh và Hội Liên Việt thành Mặt trận Liên Việt giúp mở rộng, củng cố khối đại đoàn kết toàn dân kháng chiến.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q059",
+        "type": "mcq",
+        "prompt": "Việc đẩy mạnh sản xuất, tiết kiệm (1952) và Luật Cải cách ruộng đất (12-1953) có tác dụng chung nào?",
+        "options": [
+          "Củng cố hậu phương vững chắc cho tiền tuyến.",
+          "Chỉ giải quyết khó khăn cho riêng đô thị lớn.",
+          "Làm suy giảm sự gắn bó của nhân dân với Đảng.",
+          "Trực tiếp buộc Pháp rút ngay khỏi Điện Biên Phủ."
+        ],
+        "answer": 0,
+        "explain": "Các chính sách kinh tế – xã hội này nhằm bồi dưỡng sức dân, củng cố hậu phương phục vụ kháng chiến ngày càng lớn mạnh.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q060",
+        "type": "mcq",
+        "prompt": "Vì sao giai đoạn 1951–1953 được gọi là “bước phát triển mới” của cuộc kháng chiến chống Pháp?",
+        "options": [
+          "Do quân ta tạm ngừng hầu hết các chiến dịch tiến công lớn.",
+          "Kháng chiến phát triển đồng bộ cả hậu phương và tiền tuyến.",
+          "Do quân Pháp tự động chấp nhận ngừng bắn từ đầu năm 1951.",
+          "Vì toàn bộ miền Bắc đã được hoàn toàn giải phóng khỏi Pháp."
+        ],
+        "answer": 1,
+        "explain": "Giai đoạn 1951–1953 có bước tiến toàn diện về Đảng, Mặt trận, kinh tế – xã hội và các chiến dịch tiến công quân sự liên tiếp.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B7TF08",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về bước phát triển mới của kháng chiến (1951–1953).",
+        "statements": [
+          "Đại hội đại biểu lần II của Đảng (2-1951) thành lập Đảng Lao động Việt Nam.",
+          "Mặt trận Liên Việt (3-3-1951) là sự hợp nhất giữa Mặt trận Việt Minh và Hội Liên Việt.",
+          "Luật Cải cách ruộng đất được thông qua vào năm 1952 cùng cuộc vận động sản xuất.",
+          "Quân đội ta liên tiếp mở các chiến dịch như Trần Hưng Đạo, Hoàng Hoa Thám, Quang Trung."
+        ],
+        "answer": [true, true, false, true],
+        "explain": "Đúng: a, b, d. Sai: c. (c) Cuộc vận động sản xuất và tiết kiệm phát động năm 1952, còn Luật Cải cách ruộng đất thông qua tháng 12-1953.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7S04",
+        "type": "order",
+        "prompt": "Sắp xếp các sự kiện giai đoạn 1951–1953 sau theo đúng trình tự thời gian.",
+        "items": [
+          "Thông qua Luật Cải cách ruộng đất",
+          "Hợp nhất thành Mặt trận Liên Việt",
+          "Đại hội II của Đảng thành lập Đảng Lao động Việt Nam",
+          "Phát động cuộc vận động sản xuất và tiết kiệm"
+        ],
+        "answer": [2, 1, 3, 0],
+        "explain": "Thứ tự đúng: Đại hội II (2-1951) → Mặt trận Liên Việt (3-3-1951) → Sản xuất và tiết kiệm (1952) → Luật Cải cách ruộng đất (12-1953).",
+        "level": "Vận dụng"
+      }
+    ],
+    "l77": [
+      {
+        "uid": "B7Q061",
+        "type": "mcq",
+        "prompt": "Kế hoạch Na-va được thực dân Pháp đề ra vào thời điểm nào?",
+        "options": [
+          "Tháng 7-1953.",
+          "Tháng 9-1953.",
+          "Tháng 12-1953.",
+          "Tháng 3-1954."
+        ],
+        "answer": 0,
+        "explain": "Tháng 7-1953, thực dân Pháp đề ra kế hoạch Na-va.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q062",
+        "type": "mcq",
+        "prompt": "Mục tiêu mà Pháp kì vọng đạt được trong 18 tháng của kế hoạch Na-va là gì?",
+        "options": [
+          "Rút hết quân khỏi toàn bộ Bắc Bộ ngay trong năm.",
+          "Giành thắng lợi quân sự, kết thúc trong danh dự.",
+          "Khai thông hoàn toàn tuyến biên giới Việt – Trung.",
+          "Thiết lập lại chế độ quân chủ mới tại miền Bắc."
+        ],
+        "answer": 1,
+        "explain": "Pháp kì vọng trong 18 tháng sẽ giành thắng lợi quân sự quyết định để kết thúc chiến tranh trong danh dự.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q063",
+        "type": "mcq",
+        "prompt": "Tháng 9-1953, Đảng ta đề ra chủ trương tiến công vào hướng nào để đối phó với kế hoạch Na-va?",
+        "options": [
+          "Chỉ tập trung đánh vào đồng bằng Bắc Bộ.",
+          "Chỉ phòng ngự chặt ở căn cứ địa Việt Bắc.",
+          "Những nơi quan trọng mà địch tương đối yếu.",
+          "Đánh trực diện ngay vào lực lượng mạnh nhất."
+        ],
+        "answer": 2,
+        "explain": "Ta chủ trương tiến công vào những hướng quan trọng mà địch tương đối yếu để buộc Pháp phân tán lực lượng.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q064",
+        "type": "mcq",
+        "prompt": "Chủ trương tác chiến Đông – Xuân 1953–1954 đã buộc thực dân Pháp phải phân tán lực lượng thành mấy hướng?",
+        "options": [
+          "2 hướng.",
+          "3 hướng.",
+          "4 hướng.",
+          "5 hướng."
+        ],
+        "answer": 3,
+        "explain": "Các cuộc tiến công của ta đã buộc lực lượng cơ động của Pháp phải phân tán thành 5 hướng.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q065",
+        "type": "mcq",
+        "prompt": "Đâu là các địa bàn tiến công chính của ta trong Đông – Xuân 1953–1954?",
+        "options": [
+          "Lai Châu, Trung Lào, Thượng Lào, Bắc Tây Nguyên.",
+          "Các đô thị lớn Hà Nội, Huế, Sài Gòn và Hải Phòng.",
+          "Bốn tỉnh Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam.",
+          "Các khu vực Sài Gòn, Gia Định, Đồng Nai, Hà Tiên."
+        ],
+        "answer": 0,
+        "explain": "Trong Đông – Xuân 1953–1954, ta mở các chiến dịch ở Lai Châu, Trung Lào, Thượng Lào và Bắc Tây Nguyên.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q066",
+        "type": "mcq",
+        "prompt": "Điểm yếu chí tử của kế hoạch Na-va bị ta khoét sâu trong Đông – Xuân 1953–1954 là gì?",
+        "options": [
+          "Pháp không có vũ khí hiện đại viện trợ từ nước Mỹ.",
+          "Mâu thuẫn giữa tập trung và phân tán lực lượng.",
+          "Quân Pháp mất hết toàn bộ căn cứ ở vùng đồng bằng.",
+          "Pháp không thể triển khai quân ở chiến trường Bắc Bộ."
+        ],
+        "answer": 1,
+        "explain": "Ta buộc Pháp phải phân tán lực lượng cơ động ra nhiều nơi yếu thế, phá vỡ ý đồ tập trung binh lực của Na-va.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B7Q067",
+        "type": "mcq",
+        "prompt": "Ý nghĩa trực tiếp của cuộc tiến công chiến lược Đông – Xuân 1953–1954 đối với kế hoạch Na-va là gì?",
+        "options": [
+          "Phá sản hoàn toàn kế hoạch Na-va.",
+          "Giúp Pháp tập trung xong quân ở đồng bằng.",
+          "Làm bước đầu phá sản kế hoạch Na-va.",
+          "Buộc Pháp kí ngay Hiệp định Giơ-ne-vơ."
+        ],
+        "answer": 2,
+        "explain": "Đông – Xuân 1953–1954 làm bước đầu phá sản kế hoạch Na-va (phá sản hoàn toàn là ở Điện Biên Phủ).",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q068",
+        "type": "mcq",
+        "prompt": "Thắng lợi Đông – Xuân 1953–1954 chuẩn bị trực tiếp cho chiến dịch quyết định nào?",
+        "options": [
+          "Chiến dịch Việt Bắc Thu – Đông.",
+          "Chiến dịch Biên giới Thu – Đông.",
+          "Chiến dịch Trần Hưng Đạo.",
+          "Chiến dịch Điện Biên Phủ."
+        ],
+        "answer": 3,
+        "explain": "Đông – Xuân 1953–1954 tạo điều kiện thuận lợi trực tiếp cho chiến dịch Điện Biên Phủ năm 1954.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q069",
+        "type": "mcq",
+        "prompt": "Vì sao không nên chọn cách đánh vào nơi tập trung mạnh nhất của Pháp ngay từ đầu Đông – Xuân 1953–1954?",
+        "options": [
+          "Sẽ bất lợi và không buộc địch phân tán được.",
+          "Vì các địa phương khác không có quân Pháp.",
+          "Do quân ta chưa từng tiến công ở miền núi.",
+          "Vì Lào không liên quan chiến trường Đông Dương."
+        ],
+        "answer": 0,
+        "explain": "Đánh vào nơi quan trọng mà địch yếu giúp ta chủ động, tiêu hao địch và buộc Na-va phân tán lực lượng thành nhiều hướng.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B7Q070",
+        "type": "mcq",
+        "prompt": "Tháng 9-1953 diễn ra sự kiện nào quan trọng trong đường lối tác chiến của ta?",
+        "options": [
+          "Trung ương phát động toàn quốc kháng chiến.",
+          "Đề ra chủ trương tác chiến Đông – Xuân 1953–1954.",
+          "Khai mạc chiến dịch Điện Biên Phủ 56 ngày đêm.",
+          "Pháp rút chạy khỏi toàn bộ đường số 4."
+        ],
+        "answer": 1,
+        "explain": "Tháng 9-1953, Đảng đề ra chủ trương mở các cuộc tiến công Đông – Xuân 1953–1954.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7TF09",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về kế hoạch Na-va và Đông – Xuân 1953–1954.",
+        "statements": [
+          "Pháp đề ra kế hoạch Na-va (7-1953) với kì vọng kết thúc chiến tranh trong 18 tháng.",
+          "Ta chủ trương tiến công vào nơi mạnh nhất của Pháp để tiêu diệt gọn quân cơ động.",
+          "Các cuộc tiến công ở Lai Châu, Trung Lào, Thượng Lào, Bắc Tây Nguyên buộc Pháp phân tán lực lượng.",
+          "Cuộc tiến công chiến lược Đông – Xuân 1953–1954 làm bước đầu phá sản kế hoạch Na-va."
+        ],
+        "answer": [true, false, true, true],
+        "explain": "Đúng: a, c, d. Sai: b. (b) Chủ trương của ta là đánh vào những hướng quan trọng mà địch tương đối yếu để buộc địch phân tán.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7S05",
+        "type": "order",
+        "prompt": "Sắp xếp các mốc sự kiện năm 1953–1954 sau theo đúng trình tự thời gian.",
+        "items": [
+          "Mở màn chiến dịch Điện Biên Phủ",
+          "Đảng đề ra chủ trương tác chiến Đông – Xuân",
+          "Pháp đề ra kế hoạch Na-va (18 tháng)",
+          "Tiến công Lai Châu, Trung Lào, Thượng Lào, Bắc Tây Nguyên"
+        ],
+        "answer": [2, 1, 3, 0],
+        "explain": "Thứ tự đúng: Kế hoạch Na-va (7-1953) → Chủ trương Đông – Xuân (9-1953) → Các chiến dịch Đông – Xuân 1953–1954 → Mở màn Điện Biên Phủ (13-3-1954).",
+        "level": "Vận dụng"
+      }
+    ],
+    "l78": [
+      {
+        "uid": "B7Q071",
+        "type": "mcq",
+        "prompt": "Thực dân Pháp đã xây dựng Điện Biên Phủ thành căn cứ quân sự như thế nào?",
+        "options": [
+          "Tập đoàn cứ điểm mạnh nhất Đông Dương.",
+          "Một đồn biên phòng nhỏ trên đường số 4.",
+          "Căn cứ hải quân ven biển miền Trung.",
+          "Cảng trung chuyển hàng hóa tại Nam Bộ."
+        ],
+        "answer": 0,
+        "explain": "Pháp xây dựng Điện Biên Phủ thành tập đoàn cứ điểm mạnh nhất Đông Dương.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q072",
+        "type": "mcq",
+        "prompt": "Trung ương Đảng quyết định mở chiến dịch Điện Biên Phủ vào thời điểm nào?",
+        "options": [
+          "Tháng 7-1953.",
+          "Tháng 12-1953.",
+          "Tháng 3-1954.",
+          "Tháng 5-1954."
+        ],
+        "answer": 1,
+        "explain": "Tháng 12-1953, Trung ương Đảng quyết định mở chiến dịch Điện Biên Phủ.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q073",
+        "type": "mcq",
+        "prompt": "Mục tiêu của ta khi mở chiến dịch Điện Biên Phủ năm 1954 là gì?",
+        "options": [
+          "Chỉ bảo vệ an toàn cơ quan đầu não ở khu vực Việt Bắc.",
+          "Phá hành lang Đông – Tây, khai thông biên giới Việt – Trung.",
+          "Tiêu diệt địch, giải phóng Tây Bắc và giúp giải phóng Bắc Lào.",
+          "Đánh úp các đô thị phía Bắc vĩ tuyến 16 để cầm chân quân địch."
+        ],
+        "answer": 2,
+        "explain": "Mục tiêu của chiến dịch Điện Biên Phủ là tiêu diệt lực lượng địch, giải phóng Tây Bắc và tạo điều kiện giải phóng Bắc Lào.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q074",
+        "type": "mcq",
+        "prompt": "Chiến dịch Điện Biên Phủ diễn ra trong bao nhiêu ngày đêm?",
+        "options": [
+          "18 ngày đêm.",
+          "30 ngày đêm.",
+          "45 ngày đêm.",
+          "56 ngày đêm."
+        ],
+        "answer": 3,
+        "explain": "Chiến dịch Điện Biên Phủ diễn ra trong 56 ngày đêm (từ 13-3-1954 đến 7-5-1954).",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q075",
+        "type": "mcq",
+        "prompt": "Khoảng thời gian chính xác diễn ra chiến dịch Điện Biên Phủ là khi nào?",
+        "options": [
+          "Từ 13-3-1954 đến 7-5-1954.",
+          "Từ 12-1953 đến 3-1954.",
+          "Từ 7-5-1954 đến 21-7-1954.",
+          "Từ 9-1950 đến 10-1950."
+        ],
+        "answer": 0,
+        "explain": "Chiến dịch mở màn ngày 13-3-1954 và toàn thắng ngày 7-5-1954.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q076",
+        "type": "mcq",
+        "prompt": "Chiến dịch Điện Biên Phủ được chia thành mấy đợt tiến công?",
+        "options": [
+          "2 đợt.",
+          "3 đợt.",
+          "4 đợt.",
+          "5 đợt."
+        ],
+        "answer": 1,
+        "explain": "Chiến dịch Điện Biên Phủ diễn ra qua 3 đợt tiến công liên tiếp.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q077",
+        "type": "mcq",
+        "prompt": "Trình tự tiến công đúng của 3 đợt trong chiến dịch Điện Biên Phủ là gì?",
+        "options": [
+          "Phân khu Nam → phân khu Bắc → trung tâm → căn cứ sân bay.",
+          "Phân khu trung tâm → phân khu Bắc → các vị trí ở phía Nam.",
+          "Phân khu Bắc → trung tâm → phần còn lại trung tâm và Nam.",
+          "Phân khu Bắc → phân khu Nam → bỏ qua khu vực trung tâm."
+        ],
+        "answer": 2,
+        "explain": "Đợt 1 đánh phân khu Bắc; Đợt 2 đánh phân khu trung tâm; Đợt 3 tiêu diệt phần còn lại phân khu trung tâm và phân khu Nam.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q078",
+        "type": "mcq",
+        "prompt": "Ngày 21-7-1954 gắn liền với sự kiện lịch sử quan trọng nào?",
+        "options": [
+          "Mở màn chiến dịch Điện Biên Phủ.",
+          "Quyết định mở chiến dịch Biên giới.",
+          "Đại hội II của Đảng họp tại Việt Bắc.",
+          "Kí kết Hiệp định Giơ-ne-vơ về Đông Dương."
+        ],
+        "answer": 3,
+        "explain": "Ngày 21-7-1954, Hiệp định Giơ-ne-vơ được kí kết, lập lại hòa bình ở Đông Dương.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q079",
+        "type": "mcq",
+        "prompt": "Ý nghĩa quyết định của chiến thắng Điện Biên Phủ đối với kế hoạch Na-va là gì?",
+        "options": [
+          "Phá sản hoàn toàn kế hoạch Na-va của Pháp.",
+          "Chỉ làm chậm kế hoạch Na-va vài tháng.",
+          "Buộc Pháp chuyển sang kế hoạch Rơ-ve.",
+          "Chưa làm thay đổi cục diện tại Bắc Bộ."
+        ],
+        "answer": 0,
+        "explain": "Điện Biên Phủ đập tan, làm phá sản hoàn toàn kế hoạch Na-va và giáng đòn quyết định vào ý chí xâm lược của Pháp.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q080",
+        "type": "mcq",
+        "prompt": "Mối liên hệ trực tiếp giữa chiến thắng Điện Biên Phủ (7-5-1954) và Hiệp định Giơ-ne-vơ (21-7-1954) là gì?",
+        "options": [
+          "Hiệp định Giơ-ne-vơ giúp ta thắng Điện Biên Phủ.",
+          "Điện Biên Phủ tạo cơ sở đàm phán, kí Giơ-ne-vơ.",
+          "Hai sự kiện hoàn toàn độc lập với nhau.",
+          "Hiệp định Giơ-ne-vơ hủy bỏ kết quả Điện Biên Phủ."
+        ],
+        "answer": 1,
+        "explain": "Thắng lợi quân sự quyết định ở Điện Biên Phủ tạo cơ sở trực tiếp cho việc đàm phán và kí kết Hiệp định Giơ-ne-vơ.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B7TF10",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về chiến dịch Điện Biên Phủ (1954).",
+        "statements": [
+          "Trung ương Đảng quyết định mở chiến dịch Điện Biên Phủ vào tháng 12-1953.",
+          "Đợt 1 của chiến dịch tập trung tiêu diệt toàn bộ phân khu trung tâm và phân khu Nam.",
+          "Chiến dịch kéo dài 56 ngày đêm, kết thúc thắng lợi vào ngày 7-5-1954.",
+          "Thắng lợi này trực tiếp tạo cơ sở đàm phán và kí kết Hiệp định Giơ-ne-vơ (21-7-1954)."
+        ],
+        "answer": [true, false, true, true],
+        "explain": "Đúng: a, c, d. Sai: b. (b) Đợt 1 đánh phân khu Bắc; phân khu trung tâm và phân khu Nam được tiêu diệt ở đợt 2 và đợt 3.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7S06",
+        "type": "order",
+        "prompt": "Sắp xếp các mốc sự kiện kết thúc kháng chiến chống Pháp sau theo đúng trình tự thời gian.",
+        "items": [
+          "Kí Hiệp định Giơ-ne-vơ, lập lại hòa bình ở Đông Dương",
+          "Chiến dịch Điện Biên Phủ toàn thắng",
+          "Trung ương Đảng quyết định mở chiến dịch Điện Biên Phủ",
+          "Mở màn đợt 1 chiến dịch Điện Biên Phủ"
+        ],
+        "answer": [2, 3, 1, 0],
+        "explain": "Thứ tự đúng: Quyết định mở chiến dịch (12-1953) → Mở màn (13-3-1954) → Toàn thắng (7-5-1954) → Kí Hiệp định Giơ-ne-vơ (21-7-1954).",
+        "level": "Vận dụng"
+      }
+    ],
+    "l79": [
+      {
+        "uid": "B7Q081",
+        "type": "mcq",
+        "prompt": "Nhân tố nào sau đây thuộc nguyên nhân chủ quan làm nên thắng lợi của cuộc kháng chiến chống Pháp?",
+        "options": [
+          "Sự lãnh đạo của Đảng và truyền thống yêu nước.",
+          "Sự giúp đỡ của các nước xã hội chủ nghĩa.",
+          "Sự đoàn kết chiến đấu của ba nước Đông Dương.",
+          "Sự đồng tình ủng hộ của nhân dân nước Pháp."
+        ],
+        "answer": 0,
+        "explain": "Sự lãnh đạo của Đảng và truyền thống yêu nước, đoàn kết là những nguyên nhân chủ quan then chốt.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q082",
+        "type": "mcq",
+        "prompt": "Yếu tố nào sau đây được xếp vào nhóm nguyên nhân khách quan của thắng lợi kháng chiến chống Pháp?",
+        "options": [
+          "Hệ thống chính quyền dân chủ nhân dân.",
+          "Sự giúp đỡ của các nước xã hội chủ nghĩa.",
+          "Lực lượng vũ trang nhân dân lớn mạnh.",
+          "Hậu phương kháng chiến ngày càng vững chắc."
+        ],
+        "answer": 1,
+        "explain": "Sự ủng hộ, giúp đỡ của các nước xã hội chủ nghĩa là nguyên nhân khách quan từ bên ngoài.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q083",
+        "type": "mcq",
+        "prompt": "Vai trò của nhân dân Pháp và thế giới tiến bộ đối với thắng lợi của Việt Nam năm 1954 thuộc nhóm nào?",
+        "options": [
+          "Nguyên nhân chủ quan.",
+          "Nguyên nhân quân sự trực tiếp.",
+          "Nguyên nhân khách quan.",
+          "Không liên quan đến thắng lợi."
+        ],
+        "answer": 2,
+        "explain": "Sự đồng tình ủng hộ của nhân dân Pháp và thế giới là nguyên nhân khách quan góp phần vào thắng lợi.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q084",
+        "type": "mcq",
+        "prompt": "Sự đoàn kết chiến đấu của ba nước Đông Dương trong kháng chiến chống Pháp được xếp vào nhóm nguyên nhân nào?",
+        "options": [
+          "Nguyên nhân chủ quan trong nước.",
+          "Nguyên nhân kinh tế thuần túy.",
+          "Nguyên nhân do Pháp tự suy yếu.",
+          "Nguyên nhân khách quan."
+        ],
+        "answer": 3,
+        "explain": "Sự đoàn kết chiến đấu của ba nước Đông Dương thuộc nhóm nguyên nhân khách quan.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q085",
+        "type": "mcq",
+        "prompt": "Ý nghĩa trong nước nổi bật của thắng lợi kháng chiến chống thực dân Pháp (1945–1954) là gì?",
+        "options": [
+          "Chấm dứt ách thống trị của thực dân Pháp.",
+          "Giải phóng hoàn toàn miền Nam Việt Nam.",
+          "Xóa bỏ vĩnh viễn sự can thiệp của Mỹ.",
+          "Hoàn thành ngay công nghiệp hóa cả nước."
+        ],
+        "answer": 0,
+        "explain": "Thắng lợi 1954 chấm dứt ách thống trị của thực dân Pháp ở Việt Nam.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q086",
+        "type": "mcq",
+        "prompt": "Sau năm 1954, miền Bắc Việt Nam hoàn toàn giải phóng và bước sang giai đoạn cách mạng nào?",
+        "options": [
+          "Tiếp tục cuộc kháng chiến chống Pháp.",
+          "Tiến lên cách mạng xã hội chủ nghĩa.",
+          "Trở lại chế độ thuộc địa nửa phong kiến.",
+          "Tự động sáp nhập với nước láng giềng."
+        ],
+        "answer": 1,
+        "explain": "Miền Bắc hoàn toàn giải phóng, tiến lên cách mạng xã hội chủ nghĩa.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q087",
+        "type": "mcq",
+        "prompt": "Ý nghĩa quốc tế quan trọng của thắng lợi kháng chiến chống Pháp đối với hệ thống thuộc địa là gì?",
+        "options": [
+          "Củng cố thêm ách thống trị thực dân ở châu Á.",
+          "Chấm dứt hoàn toàn xung đột ở châu Âu.",
+          "Góp phần làm tan rã hệ thống thuộc địa cũ.",
+          "Lập lại trật tự thực dân cũ ở Đông Dương."
+        ],
+        "answer": 2,
+        "explain": "Thắng lợi của Việt Nam góp phần làm tan rã hệ thống thuộc địa của chủ nghĩa thực dân cũ.",
+        "level": "Thông hiểu"
+      },
+      {
+        "uid": "B7Q088",
+        "type": "mcq",
+        "prompt": "Thắng lợi năm 1954 đã tác động như thế nào đến phong trào giải phóng dân tộc trên thế giới?",
+        "options": [
+          "Làm suy yếu ý chí đấu tranh của các nước nghèo.",
+          "Chỉ gây ảnh hưởng trong phạm vi Việt Nam.",
+          "Buộc các nước thuộc địa từ bỏ độc lập.",
+          "Cổ vũ mạnh mẽ phong trào giải phóng dân tộc."
+        ],
+        "answer": 3,
+        "explain": "Thắng lợi 1945–1954 cổ vũ mạnh mẽ phong trào giải phóng dân tộc trên thế giới.",
+        "level": "Nhận biết"
+      },
+      {
+        "uid": "B7Q089",
+        "type": "mcq",
+        "prompt": "Cặp ý nào sau đây xếp ĐÚNG hoàn toàn vào nhóm nguyên nhân chủ quan?",
+        "options": [
+          "Chính quyền, mặt trận, hậu phương vững chắc.",
+          "Lãnh đạo của Đảng và sự giúp đỡ của Liên Xô.",
+          "Truyền thống yêu nước và đoàn kết 3 nước Đông Dương.",
+          "Lực lượng vũ trang và ủng hộ của nhân dân Pháp."
+        ],
+        "answer": 0,
+        "explain": "Chính quyền dân chủ nhân dân, mặt trận dân tộc và hậu phương vững chắc đều là nhân tố chủ quan bên trong.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B7Q090",
+        "type": "mcq",
+        "prompt": "Vì sao nói thắng lợi năm 1954 chưa giải phóng hoàn toàn cả nước Việt Nam?",
+        "options": [
+          "Vì Pháp vẫn còn thống trị ở miền Bắc.",
+          "Chỉ mới giải phóng hoàn toàn miền Bắc.",
+          "Vì toàn bộ lãnh thổ vẫn thuộc quyền Nhật.",
+          "Do chưa có bất kì lực lượng vũ trang nào."
+        ],
+        "answer": 1,
+        "explain": "Năm 1954 mới chấm dứt ách thống trị của Pháp và giải phóng hoàn toàn miền Bắc; miền Nam còn phải tiếp tục đấu tranh giải phóng.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B7TF11",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về phân loại nguyên nhân thắng lợi kháng chiến chống Pháp.",
+        "statements": [
+          "Hệ thống chính quyền dân chủ nhân dân và mặt trận dân tộc là nguyên nhân chủ quan.",
+          "Hậu phương kháng chiến vững chắc được xếp vào nhóm nguyên nhân khách quan.",
+          "Sự lãnh đạo của Đảng và lực lượng vũ trang lớn mạnh là nguyên nhân chủ quan.",
+          "Sự giúp đỡ của các nước xã hội chủ nghĩa và đồng tình của nhân dân Pháp là khách quan."
+        ],
+        "answer": [true, false, true, true],
+        "explain": "Đúng: a, c, d. Sai: b. (b) Hậu phương vững chắc là nhân tố bên trong nên thuộc nguyên nhân chủ quan.",
+        "level": "Vận dụng"
+      },
+      {
+        "uid": "B7TF12",
+        "type": "tfset",
+        "prompt": "Xác định tính Đúng/Sai của các nhận định về ý nghĩa lịch sử của cuộc kháng chiến chống Pháp (1945–1954).",
+        "statements": [
+          "Chấm dứt ách thống trị của thực dân Pháp và giải phóng hoàn toàn miền Bắc.",
+          "Miền Nam cũng được giải phóng hoàn toàn, cả nước đi lên chủ nghĩa xã hội ngay năm 1954.",
+          "Góp phần làm tan rã hệ thống thuộc địa của chủ nghĩa thực dân cũ trên thế giới.",
+          "Cổ vũ mạnh mẽ phong trào giải phóng dân tộc trên thế giới."
+        ],
+        "answer": [true, false, true, true],
+        "explain": "Đúng: a, c, d. Sai: b. (b) Năm 1954 mới giải phóng hoàn toàn miền Bắc để tiến lên cách mạng xã hội chủ nghĩa.",
+        "level": "Thông hiểu"
+      }
+    ],
     "l811": [
       {
         "uid": "B8Q001",

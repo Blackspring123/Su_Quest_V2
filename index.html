@@ -460,6 +460,9 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .keybox ul { padding-left: 18px; margin: 0; font-size: 13px; line-height: 1.65; color: #6b5d3d; overflow-wrap: normal; word-break: normal; }
 .keybox li + li { margin-top: 5px; }
 .keybox li strong { display: inline; color: inherit; font-weight: 950; }
+strong.hl-date, .keybox li strong.hl-date { color: #3e64b8; font-weight: 900; }
+strong.hl-name, .keybox li strong.hl-name,
+strong.hl-event, .keybox li strong.hl-event { color: inherit; font-weight: 850; }
 .timeline { border-left: 3px solid #dfe7f6; margin: 15px 0 10px 8px; padding-left: 18px; display: grid; gap: 14px; }
 .time-item { position: relative; }
 .time-item:before {
@@ -1206,6 +1209,9 @@ body.winter-theme-active .note-no { background: #1a5d8c; color: #d4f1ff; }
 body.winter-theme-active .keybox { background: linear-gradient(120deg, rgba(80,67,34,.4), rgba(45,48,57,.48)); border-color: rgba(244,204,111,.32); color: #fff1c9; }
 body.winter-theme-active .keybox strong { color: #ffdf91; }
 body.winter-theme-active .keybox ul { color: #f2e5c6; }
+body.winter-theme-active strong.hl-date, body.winter-theme-active .keybox li strong.hl-date { color: #7ccbff; }
+body.winter-theme-active strong.hl-name, body.winter-theme-active .keybox li strong.hl-name,
+body.winter-theme-active strong.hl-event, body.winter-theme-active .keybox li strong.hl-event { color: inherit; }
 body.winter-theme-active .flash-shell { background: linear-gradient(145deg, rgba(10,47,82,.96), rgba(6,28,58,.96)); }
 body.winter-theme-active .flash-card { background: linear-gradient(145deg, #174b78, #0a2c52); border-color: rgba(127,195,235,.32); box-shadow: 0 4px 0 #031a35; color: #eff9ff; }
 body.winter-theme-active .flash-card .flash-hint { color: #9dc9e6; }
@@ -3546,11 +3552,19 @@ body.winter-theme-active .conflict-card {
           <button type="button" class="update-notice-trigger" id="updateNoticeToggle" aria-expanded="false" aria-controls="updateNoticeBody">
             <span class="update-notice-title">
               <span>📣 Thông báo</span>
-              <span class="update-notice-count">2</span>
+              <span class="update-notice-count">3</span>
             </span>
             <span class="update-notice-chevron" aria-hidden="true">▾</span>
           </button>
           <div class="update-notice-body" id="updateNoticeBody">
+            <div class="update-notice-item">
+              <div class="update-notice-item-head">
+                <span>24/12/2026</span>
+                <span class="update-notice-ver">Phiên bản cập nhật 3.3.2</span>
+              </div>
+              <p><b>Nội dung cập nhật:</b> Hoàn thành lý thuyết và câu hỏi ôn tập bài 6, bài 7. Sẵn sàng chuẩn bị cho ôn tập cuối kì 1!</p>
+              <p>Sử Quest vẫn đang phát triển, chúc bạn học có những giờ học sử vui vẻ và hiệu quả!</p>
+            </div>
             <div class="update-notice-item">
               <div class="update-notice-item-head">
                 <span>22/12/2026</span>
@@ -3810,9 +3824,17 @@ function esc(s) {
   }[c]));
 }
 
+function stripStudyMarkup(s) {
+  return String(s ?? "")
+    .replace(/\[\[(?:date|name|event)\|([\s\S]+?)\]\]/g, "$1")
+    .replace(/\*\*([\s\S]+?)\*\*/g, "$1");
+}
+
 function formatStudyText(s) {
-  const html = esc(s).replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>");
-  const marks = /(<strong>[\s\S]*?<\/strong>)|(Mặt trận Đoàn kết dân tộc cứu nước Campuchia|Công ước Liên hợp quốc về Luật Biển(?: năm 1982)?|Tổ chức Thương mại Thế giới|Hiệp hội các quốc gia Đông Nam Á|Diễn đàn Hợp tác Kinh tế châu Á\s*[–-]\s*Thái Bình Dương|Đảng Cộng sản Việt Nam|Nhà nước pháp quyền xã hội chủ nghĩa|Luật Biển Việt Nam|Liên hợp quốc|Pôn Pốt|Đại hội\s+(?:XIII|XII|XI|VIII|VII|VI|IX|X|V|IV|III|II|I)\b(?:\s+của Đảng)?|ASEAN|APEC|WTO|UNCLOS|\b\d{1,2}[\/-]\d{1,2}[\/-]\d{4}\b|\b\d{1,2}[\/-]\d{4}\b|\b\d{4}\s*[–-]\s*(?:\d{4}|đến nay)\b|\b(?:giữa|cuối)\s+năm\s+\d{4}\b|\b\d{4}\s+đến nay\b|\b(?:1975|1977|1978|1979|1982|1984|1986|1988|1989|1991|1994|1995|1996|1998|2006|2007|2012)\b)/giu;
+  const html = esc(s)
+    .replace(/\[\[(date|name|event)\|([\s\S]+?)\]\]/g, '<strong class="hl-$1">$2</strong>')
+    .replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>");
+  const marks = /(<strong\b[\s\S]*?<\/strong>)|(Mặt trận Đoàn kết dân tộc cứu nước Campuchia|Công ước Liên hợp quốc về Luật Biển(?: năm 1982)?|Tổ chức Thương mại Thế giới|Hiệp hội các quốc gia Đông Nam Á|Diễn đàn Hợp tác Kinh tế châu Á\s*[–-]\s*Thái Bình Dương|Đảng Cộng sản Việt Nam|Nhà nước pháp quyền xã hội chủ nghĩa|Luật Biển Việt Nam|Liên hợp quốc|Pôn Pốt|Đại hội\s+(?:XIII|XII|XI|VIII|VII|VI|IX|X|V|IV|III|II|I)\b(?:\s+của Đảng)?|ASEAN|APEC|WTO|UNCLOS|\b\d{1,2}[\/-]\d{1,2}[\/-]\d{4}\b|\b\d{1,2}[\/-]\d{4}\b|\b\d{4}\s*[–-]\s*(?:\d{4}|đến nay)\b|\b(?:giữa|cuối)\s+năm\s+\d{4}\b|\b\d{4}\s+đến nay\b|\b(?:1975|1977|1978|1979|1982|1984|1986|1988|1989|1991|1994|1995|1996|1998|2006|2007|2012)\b)/giu;
   return html.replace(marks, (match, alreadyBold) => (alreadyBold ? match : "<strong>" + match + "</strong>"));
 }
 
@@ -4935,6 +4957,8 @@ function renderLastResultBanner() {
 }
 
 const BOOK_META = {
+  6: { icon: "⭐", color: "#d64545", title: "Cách mạng tháng Tám năm 1945" },
+  7: { icon: "🔥", color: "#2b7a78", title: "Cuộc kháng chiến chống thực dân Pháp (1945–1954)" },
   8: { icon: "🚩", color: "#d65d5d", title: "Cuộc kháng chiến chống Mỹ, cứu nước (1954–1975)" },
   9: { icon: "🛡️", color: "#e09f2d", title: "Cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4-1975 đến nay" },
   10: { icon: "🌱", color: "#2f9e84", title: "Khái quát về công cuộc Đổi mới từ năm 1986 đến nay" },
@@ -5129,8 +5153,11 @@ function renderLesson() {
         </div>
       </div>` : ""}
       <div class="button-row" style="justify-content:space-between;align-items:center;margin-top:18px">
-        <span class="muted" style="font-size:11px">📝 ${Math.min(6, l.qs.length)} câu/lượt · Ngân hàng ${l.qs.length} câu · Có giải thích sau mỗi câu</span>
-        <button class="primary" id="startLessonQuiz">Bắt đầu luyện tập →</button>
+        ${l.qs.length
+          ? `<span class="muted" style="font-size:11px">📝 ${Math.min(6, l.qs.length)} câu/lượt · Ngân hàng ${l.qs.length} câu · Có giải thích sau mỗi câu</span>
+        <button class="primary" id="startLessonQuiz">Bắt đầu luyện tập →</button>`
+          : `<span class="muted" style="font-size:11px">⏳ Đang cập nhật câu hỏi luyện tập cho bài học này</span>
+        <button class="soft-btn" id="startLessonQuiz" disabled style="opacity:.6;cursor:not-allowed">Chưa có câu hỏi</button>`}
       </div>
     </div>
     <div class="footer-note">Mẹo: Bạn có thể chọn học bất kỳ bài nhỏ nào. Hoàn thành bài nào, bài đó sẽ được đánh dấu ✓ màu xanh.</div>`;
@@ -6971,7 +6998,7 @@ function renderLibrary(filter = "") {
   const grid = $("#libraryGrid");
   if (!grid) return;
   const f = normalize(filter);
-  const list = lessons.filter(l => !f || normalize([l.title, l.subtitle, l.notes.join(" "), l.keys.join(" "), l.book].join(" ")).includes(f));
+  const list = lessons.filter(l => !f || normalize([l.title, l.subtitle, l.notes.map(stripStudyMarkup).join(" "), l.keys.map(stripStudyMarkup).join(" "), l.book].join(" ")).includes(f));
   grid.innerHTML = list.length
     ? list.map(l => `
         <button class="library-item" data-library-lesson="${l.id}">
@@ -7255,7 +7282,7 @@ function answerTutor() {
       ...l.keys.map(text => ({ kind: "key", text, w: 4 })),
       ...l.cards.map(c => ({ kind: "card", text: c.join(" "), w: 2 })),
       ...l.qs.map(q => ({ kind: "question", text: (q.prompt || "") + " " + (q.explain || ""), w: 1 }))
-    ].map(f => ({ ...f, n: normalize(f.text) }));
+    ].map(f => ({ ...f, n: normalize(stripStudyMarkup(f.text)) }));
 
     let found = 0;
     let score = 0;
