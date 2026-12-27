@@ -3515,6 +3515,481 @@ body.winter-theme-active .conflict-card {
 @media (max-width: 640px) {
   .conflict-grid { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   BẢNG XẾP HẠNG (LEADERBOARD - VIEW RANK)
+   ========================================================================== */
+.rank-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.rank-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rank-season-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #edf3ff;
+  border: 1px solid #d5e2fb;
+  color: #2f54a3;
+  font-size: 12px;
+  font-weight: 800;
+}
+.rank-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.rank-tabs {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 14px;
+  background: #eef3fc;
+  border: 1px solid #dae4f7;
+}
+.rank-tab-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 8px 16px;
+  border-radius: 10px;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.rank-tab-btn:hover {
+  color: var(--blue2);
+}
+.rank-tab-btn.active {
+  background: #fff;
+  color: var(--blue2);
+  box-shadow: 0 3px 10px rgba(45, 78, 160, .12);
+}
+.rank-cache-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.rank-signin-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f3f7ff 0%, #ebf2ff 100%);
+  border: 1px solid #d6e3fc;
+  margin-bottom: 16px;
+}
+.rank-signin-copy b {
+  display: block;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.rank-signin-copy span {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.rank-podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+  margin: 8px 0 18px;
+}
+.podium-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 18px 12px 16px;
+  border-radius: 22px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  box-shadow: 0 10px 26px rgba(45, 65, 115, .07);
+}
+.podium-card.pos-1 {
+  order: 2;
+  padding-top: 24px;
+  padding-bottom: 22px;
+  background: linear-gradient(180deg, #fffbe8 0%, #ffffff 68%);
+  border-color: #f0c954;
+  box-shadow: 0 14px 34px rgba(217, 155, 22, .16);
+}
+.podium-card.pos-2 {
+  order: 1;
+  background: linear-gradient(180deg, #f4f7fc 0%, #ffffff 72%);
+  border-color: #cbd5e1;
+}
+.podium-card.pos-3 {
+  order: 3;
+  background: linear-gradient(180deg, #fdf3ea 0%, #ffffff 72%);
+  border-color: #e2b48d;
+}
+.podium-card.is-me {
+  outline: 2.5px solid var(--blue);
+  outline-offset: 2px;
+}
+.podium-medal {
+  font-size: 22px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.podium-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  background: #f1f5ff;
+  border: 2px solid #dce6fb;
+  margin-bottom: 8px;
+}
+.podium-card.pos-1 .podium-avatar {
+  width: 72px;
+  height: 72px;
+  font-size: 36px;
+  border-color: #f0c954;
+  background: #fff6d6;
+}
+.podium-name {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--ink);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.podium-card.pos-1 .podium-name {
+  font-size: 16px;
+}
+.rank-title-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  background: var(--rank-bg, #edf3ff);
+  color: var(--rank-color, #315fc5);
+  border: 1px solid var(--rank-border, #d5e2fb);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.podium-score {
+  margin-top: 9px;
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--blue2);
+}
+.podium-card.pos-1 .podium-score {
+  color: #b45309;
+  font-size: 19px;
+}
+.podium-meta {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 700;
+  margin-top: 2px;
+}
+.rank-list-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(45, 65, 115, .06);
+}
+.rank-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  background: #f8faff;
+}
+.rank-row {
+  display: grid;
+  grid-template-columns: 44px 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border-bottom: 1px solid #eef2f9;
+  transition: background .15s ease;
+}
+.rank-row:last-child { border-bottom: 0; }
+.rank-row:hover { background: #f8faff; }
+.rank-row.is-me {
+  background: linear-gradient(90deg, #eef4ff 0%, #f7faff 100%);
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+.rank-num {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--muted);
+}
+.rank-row.is-me .rank-num { color: var(--blue2); }
+.rank-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  background: #f1f5ff;
+  border: 1px solid #dce6fb;
+}
+.rank-user-copy {
+  min-width: 0;
+}
+.rank-user-name-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.rank-user-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rank-me-chip {
+  font-size: 10px;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.rank-score-col {
+  text-align: right;
+  white-space: nowrap;
+}
+.rank-score-xp {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--blue2);
+}
+.rank-score-sub {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.rank-pinned-me {
+  position: sticky;
+  bottom: 12px;
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .96);
+  border: 1.5px solid #93b4f5;
+  box-shadow: 0 12px 28px rgba(45, 78, 160, .14);
+  backdrop-filter: blur(8px);
+  display: grid;
+  grid-template-columns: auto 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+.rank-pinned-pos {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--blue2);
+  background: #eaf1ff;
+  border-radius: 10px;
+  padding: 5px 10px;
+  white-space: nowrap;
+}
+.rank-hidden-note {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #f8faff;
+  border: 1px dashed #c7d5ec;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.rank-loading {
+  padding: 34px 18px;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 700;
+}
+.profile-vis-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(99, 130, 190, .25);
+  font-size: 12.5px;
+}
+.profile-vis-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.profile-vis-copy b { font-size: 12.5px; color: var(--ink); }
+.profile-vis-copy span { font-size: 11px; color: var(--muted); }
+.profile-vis-toggle {
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #475569;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.profile-vis-toggle.on {
+  background: #e6f7f0;
+  border-color: #8fd9bc;
+  color: #0f7651;
+}
+
+/* Winter Blue Dream theme overrides for Leaderboard */
+body.winter-theme-active .rank-season-pill {
+  background: rgba(31, 90, 146, .42);
+  border-color: rgba(126, 192, 231, .34);
+  color: #d6ecff;
+}
+body.winter-theme-active .rank-tabs {
+  background: rgba(11, 38, 66, .75);
+  border-color: rgba(126, 192, 231, .28);
+}
+body.winter-theme-active .rank-tab-btn { color: #9fc0dc; }
+body.winter-theme-active .rank-tab-btn:hover { color: #fff; }
+body.winter-theme-active .rank-tab-btn.active {
+  background: linear-gradient(135deg, #1d5d96, #164470);
+  color: #f3fbff;
+  box-shadow: 0 4px 12px rgba(4, 18, 36, .35);
+}
+body.winter-theme-active .rank-signin-banner {
+  background: linear-gradient(135deg, rgba(16, 53, 90, .88), rgba(13, 41, 71, .92));
+  border-color: rgba(126, 192, 231, .32);
+}
+body.winter-theme-active .rank-signin-copy b { color: #eef8ff; }
+body.winter-theme-active .rank-signin-copy span { color: #b7d3ec; }
+body.winter-theme-active .podium-card {
+  background: linear-gradient(180deg, rgba(18, 56, 94, .9), rgba(10, 34, 59, .95));
+  border-color: rgba(126, 192, 231, .3);
+  box-shadow: 0 10px 26px rgba(4, 16, 30, .38);
+}
+body.winter-theme-active .podium-card.pos-1 {
+  background: linear-gradient(180deg, rgba(96, 74, 24, .58) 0%, rgba(12, 38, 66, .95) 68%);
+  border-color: rgba(242, 200, 96, .75);
+}
+body.winter-theme-active .podium-card.pos-2 {
+  background: linear-gradient(180deg, rgba(64, 96, 130, .46) 0%, rgba(12, 38, 66, .95) 72%);
+  border-color: rgba(186, 211, 234, .52);
+}
+body.winter-theme-active .podium-card.pos-3 {
+  background: linear-gradient(180deg, rgba(108, 68, 42, .45) 0%, rgba(12, 38, 66, .95) 72%);
+  border-color: rgba(226, 166, 120, .52);
+}
+body.winter-theme-active .podium-avatar,
+body.winter-theme-active .rank-avatar {
+  background: rgba(25, 72, 118, .55);
+  border-color: rgba(126, 192, 231, .35);
+}
+body.winter-theme-active .podium-card.pos-1 .podium-avatar {
+  background: rgba(240, 198, 92, .22);
+  border-color: rgba(245, 204, 102, .7);
+}
+body.winter-theme-active .podium-name,
+body.winter-theme-active .rank-user-name { color: #eef7ff; }
+body.winter-theme-active .podium-score,
+body.winter-theme-active .rank-score-xp { color: #8ad3ff; }
+body.winter-theme-active .podium-card.pos-1 .podium-score { color: #ffd978; }
+body.winter-theme-active .podium-meta,
+body.winter-theme-active .rank-score-sub,
+body.winter-theme-active .rank-cache-note { color: #a9c7e2; }
+body.winter-theme-active .rank-list-card {
+  background: rgba(11, 36, 62, .9);
+  border-color: rgba(126, 192, 231, .28);
+}
+body.winter-theme-active .rank-list-head {
+  background: rgba(22, 62, 102, .65);
+  border-bottom-color: rgba(126, 192, 231, .22);
+  color: #b7d3ec;
+}
+body.winter-theme-active .rank-row { border-bottom-color: rgba(126, 192, 231, .14); }
+body.winter-theme-active .rank-row:hover { background: rgba(65, 147, 202, .12); }
+body.winter-theme-active .rank-row.is-me {
+  background: linear-gradient(90deg, rgba(46, 134, 204, .28), rgba(18, 56, 94, .22));
+  box-shadow: inset 3px 0 0 #6cc4ff;
+}
+body.winter-theme-active .rank-me-chip { background: rgba(96, 165, 250, .28); color: #dbeafe; }
+body.winter-theme-active .rank-pinned-me {
+  background: rgba(11, 38, 66, .95);
+  border-color: rgba(110, 194, 245, .52);
+}
+body.winter-theme-active .rank-pinned-pos { background: rgba(46, 134, 204, .32); color: #d8efff; }
+body.winter-theme-active .rank-hidden-note {
+  background: rgba(14, 42, 72, .7);
+  border-color: rgba(126, 192, 231, .32);
+  color: #b7d3ec;
+}
+body.winter-theme-active .profile-vis-copy b { color: #eaf6ff; }
+body.winter-theme-active .profile-vis-copy span { color: #a7c5df; }
+body.winter-theme-active .profile-vis-toggle {
+  background: rgba(34, 62, 92, .75);
+  border-color: rgba(126, 192, 231, .3);
+  color: #b9d4ec;
+}
+body.winter-theme-active .profile-vis-toggle.on {
+  background: rgba(20, 120, 90, .38);
+  border-color: rgba(84, 214, 168, .55);
+  color: #a9f5d7;
+}
+@media (max-width: 720px) {
+  .rank-podium { grid-template-columns: 1fr; gap: 10px; }
+  .podium-card.pos-1 { order: 1; }
+  .podium-card.pos-2 { order: 2; }
+  .podium-card.pos-3 { order: 3; }
+  .podium-card { flex-direction: row; text-align: left; padding: 12px 14px; gap: 12px; }
+  .podium-card.pos-1 { padding: 14px; }
+  .podium-medal { margin-bottom: 0; font-size: 20px; width: 28px; text-align: center; }
+  .podium-avatar, .podium-card.pos-1 .podium-avatar { width: 46px; height: 46px; font-size: 24px; margin-bottom: 0; flex-shrink: 0; }
+  .podium-copy { flex: 1; min-width: 0; }
+  .podium-score-wrap { text-align: right; white-space: nowrap; }
+  .podium-score { margin-top: 0; font-size: 15.5px; }
+  .podium-card.pos-1 .podium-score { font-size: 16.5px; }
+  .rank-pinned-me { bottom: 72px; grid-template-columns: auto 34px minmax(0, 1fr) auto; gap: 8px; padding: 10px 12px; }
+}
 </style>
 </head>
 <body>
@@ -3537,7 +4012,7 @@ body.winter-theme-active .conflict-card {
     <aside class="sidebar">
       <nav class="nav-list" aria-label="Điều hướng chính">
         <button class="nav-btn active" data-nav="home"><span class="nav-ico">🗺️</span>Lộ trình học</button>
-        <button class="nav-btn" data-nav="library"><span class="nav-ico">📚</span>Thư viện kiến thức</button>
+        <button class="nav-btn" data-nav="rank"><span class="nav-ico">🏅</span>Xếp hạng</button>
         <button class="nav-btn" data-nav="challenges"><span class="nav-ico">🏆</span>Thử thách<span class="nav-claim-count hide" id="navClaimBadge">0</span></button>
         <button class="nav-btn" data-nav="tutor"><span class="nav-ico">💡</span>Trợ giảng</button>
         <button class="nav-btn" data-nav="mistakes"><span class="nav-ico">🔁</span>Ôn lỗi sai</button>
@@ -3552,33 +4027,25 @@ body.winter-theme-active .conflict-card {
           <button type="button" class="update-notice-trigger" id="updateNoticeToggle" aria-expanded="false" aria-controls="updateNoticeBody">
             <span class="update-notice-title">
               <span>📣 Thông báo</span>
-              <span class="update-notice-count">3</span>
+              <span class="update-notice-count">2</span>
             </span>
             <span class="update-notice-chevron" aria-hidden="true">▾</span>
           </button>
           <div class="update-notice-body" id="updateNoticeBody">
             <div class="update-notice-item">
               <div class="update-notice-item-head">
+                <span>27/12/2026</span>
+                <span class="update-notice-ver">Phiên bản cập nhật 3.3.2</span>
+              </div>
+              <p><b>Nội dung cập nhật:</b> Ra mắt chế độ <b>Xếp hạng</b> toàn server (thay cho mục Thư viện kiến thức; bạn vẫn có thể tìm nhanh kiến thức ở mục Trợ giảng)! Hệ thống gồm 2 bảng <b>Mùa hiện tại</b> (reset theo tháng, giữ nguyên XP tổng &amp; tiến độ) và <b>Tổng hợp</b>, bục vinh danh Top 3, danh sách Top 20, ghim hạng cá nhân và tùy chọn ẩn tên trong Thông tin cá nhân.</p>
+              <p>Sử Quest vẫn đang phát triển, chúc bạn học có những giờ học sử vui vẻ và hiệu quả!</p>
+            </div>
+            <div class="update-notice-item">
+              <div class="update-notice-item-head">
                 <span>24/12/2026</span>
                 <span class="update-notice-ver">Phiên bản cập nhật 3.3.2</span>
               </div>
               <p><b>Nội dung cập nhật:</b> Hoàn thành lý thuyết và câu hỏi ôn tập bài 6, bài 7. Sẵn sàng chuẩn bị cho ôn tập cuối kì 1!</p>
-              <p>Sử Quest vẫn đang phát triển, chúc bạn học có những giờ học sử vui vẻ và hiệu quả!</p>
-            </div>
-            <div class="update-notice-item">
-              <div class="update-notice-item-head">
-                <span>22/12/2026</span>
-                <span class="update-notice-ver">Phiên bản cập nhật 3.3.1</span>
-              </div>
-              <p><b>Nội dung cập nhật:</b> Bổ sung tính năng "Đăng nhập/ tạo tài khoản". Giờ đây, bạn có thể sao lưu dữ liệu học tập và học trên nhiều thiết bị. Chú ý phải ghi nhớ mật khẩu của mình nhé, vì không có nút Quên mật khẩu đâu!</p>
-              <p>Sử Quest vẫn đang phát triển, chúc bạn học có những giờ học sử vui vẻ và hiệu quả!</p>
-            </div>
-            <div class="update-notice-item">
-              <div class="update-notice-item-head">
-                <span>19/12/2026</span>
-                <span class="update-notice-ver">Phiên bản cập nhật 3.3.0</span>
-              </div>
-              <p><b>Nội dung cập nhật:</b> bổ sung bài học số 8; khởi tạo chế độ "nhiệm vụ hàng ngày", "cấp độ"; nâng cấp hệ thống thành tích.</p>
               <p>Sử Quest vẫn đang phát triển, chúc bạn học có những giờ học sử vui vẻ và hiệu quả!</p>
             </div>
           </div>
@@ -3629,16 +4096,26 @@ body.winter-theme-active .conflict-card {
       <section class="view" id="view-quiz"></section>
       <section class="view" id="view-result"></section>
 
-      <section class="view" id="view-library">
-        <div class="page-head">
+      <section class="view" id="view-rank">
+        <div class="page-head rank-head-row">
           <div>
-            <div class="eyebrow">KNOWLEDGE LIBRARY</div>
-            <h1>Thư viện kiến thức 📚</h1>
-            <p>Tìm nhanh bài học, khái niệm và mốc lịch sử đã học.</p>
+            <div class="eyebrow">GLOBAL LEADERBOARD</div>
+            <h1>Bảng xếp hạng 🏅</h1>
+            <p>Đua top học tập cùng mọi người theo tháng hoặc vinh danh tổng hợp toàn thời gian.</p>
+          </div>
+          <div class="rank-head-actions">
+            <span class="rank-season-pill" id="rankSeasonPill">⏳ Mùa hiện tại</span>
+            <button type="button" class="soft-btn small" id="rankRefreshBtn" data-rank-refresh>↻ Làm mới</button>
           </div>
         </div>
-        <input class="library-search" id="librarySearch" placeholder="🔎 Tìm: biên giới Tây Nam, Đổi mới, WTO..." autocomplete="off">
-        <div class="library-grid" id="libraryGrid"></div>
+        <div class="rank-toolbar">
+          <div class="rank-tabs" role="tablist" aria-label="Chế độ bảng xếp hạng">
+            <button type="button" class="rank-tab-btn active" role="tab" aria-selected="true" data-rank-tab="season">🏆 Mùa hiện tại</button>
+            <button type="button" class="rank-tab-btn" role="tab" aria-selected="false" data-rank-tab="all">👑 Tổng hợp</button>
+          </div>
+          <span class="rank-cache-note" id="rankCacheNote">Top 20 học viên · Tự động cập nhật</span>
+        </div>
+        <div id="rankRoot"></div>
       </section>
 
       <section class="view" id="view-challenges">
@@ -3748,7 +4225,7 @@ body.winter-theme-active .conflict-card {
 
   <nav class="mobile-nav" aria-label="Điều hướng trên điện thoại">
     <button class="active" data-nav="home"><span>🗺️</span>Lộ trình</button>
-    <button data-nav="library"><span>📚</span>Kiến thức</button>
+    <button data-nav="rank"><span>🏅</span>Xếp hạng</button>
     <button data-nav="challenges"><span>🏆</span>Thử thách <span class="nav-claim-mobile hide" id="mobileClaimBadge"></span></button>
     <button data-nav="tutor"><span>💡</span>Trợ giảng</button>
     <button data-nav="stats"><span>📊</span>Thành tích</button>
@@ -3760,7 +4237,7 @@ body.winter-theme-active .conflict-card {
 <div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modalContent"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="su-quest-data.js?v=3.3.2"></script>
+<script src="su-quest-data.js?v=3.3.2-e3"></script>
 <script>
 "use strict";
 
@@ -3898,8 +4375,27 @@ const todayKey = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
 
+const getCurrentSeasonId = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+};
+
+function getSeasonLabel(seasonId = getCurrentSeasonId()) {
+  const m = String(seasonId || "").match(/^(\d{4})-(\d{2})$/);
+  return m ? `Mùa ${Number(m[2])}/${m[1]}` : `Mùa ${seasonId}`;
+}
+
+function getSeasonDaysLeft() {
+  const now = new Date();
+  const end = new Date(now.getFullYear(), now.getMonth() + 1, 1, 0, 0, 0, 0);
+  return Math.max(1, Math.ceil((end.getTime() - now.getTime()) / (24 * 60 * 60 * 1000)));
+}
+
 const defaultState = () => ({
   xp: 0,
+  seasonId: getCurrentSeasonId(),
+  seasonXp: 0,
+  hideFromLeaderboard: false,
   completed: [],
   studied: [],
   challengeDone: [],
@@ -4014,7 +4510,16 @@ function normalizeProgressState(raw) {
   if (!next.lessonScores || typeof next.lessonScores !== "object" || Array.isArray(next.lessonScores)) next.lessonScores = {};
   if (!next.mockExamResults || typeof next.mockExamResults !== "object" || Array.isArray(next.mockExamResults)) next.mockExamResults = {};
   if (!next.unlockedTiers || typeof next.unlockedTiers !== "object" || Array.isArray(next.unlockedTiers)) next.unlockedTiers = {};
-  next.xp = Number.isFinite(Number(next.xp)) ? Math.max(0, Math.floor(Number(next.xp))) : 0;
+  next.xp = Number.isFinite(Number(next.xp)) ? Math.max(0, Math.min(1000000, Math.floor(Number(next.xp)))) : 0;
+  const activeSeason = getCurrentSeasonId();
+  const rawSeasonId = typeof next.seasonId === "string" && /^\d{4}-\d{2}$/.test(next.seasonId) ? next.seasonId : "";
+  if (rawSeasonId !== activeSeason) {
+    next.seasonId = activeSeason;
+    next.seasonXp = 0;
+  } else {
+    next.seasonXp = Number.isFinite(Number(next.seasonXp)) ? Math.max(0, Math.min(1000000, Math.floor(Number(next.seasonXp)))) : 0;
+  }
+  next.hideFromLeaderboard = next.hideFromLeaderboard === true;
   next.attempted = Number.isFinite(Number(next.attempted)) ? Math.max(0, Math.floor(Number(next.attempted))) : 0;
   next.correct = Number.isFinite(Number(next.correct)) ? Math.max(0, Math.floor(Number(next.correct))) : 0;
   next.streak = Number.isFinite(Number(next.streak)) ? Math.max(0, Math.floor(Number(next.streak))) : 0;
@@ -4925,7 +5430,7 @@ function showView(name, opts = {}) {
 
 function nav(name) {
   if (name === "home") { renderHome(); showView("home"); }
-  else if (name === "library") { renderLibrary($("#librarySearch")?.value || ""); showView("library"); }
+  else if (name === "rank") { renderRank(); showView("rank"); }
   else if (name === "challenges") { challengeFolder = null; renderChallenges(); showView("challenges"); }
   else if (name === "tutor") { showView("tutor"); }
   else if (name === "mistakes") { renderMistakes(); showView("mistakes"); }
@@ -5493,6 +5998,21 @@ function getEquippedTitleInfo(totalXp = state.xp) {
   };
 }
 
+function resolvePublicTitleInfo(titleId, level = 1) {
+  if (typeof titleId === "string" && titleId) {
+    const rankMatch = titleId.match(/^rank_(\d+)$/);
+    if (rankMatch) {
+      const r = HISTORIAN_RANKS.find(x => String(x.tier) === rankMatch[1]);
+      if (r) return { title: r.title, icon: r.icon, tierClass: `rank-tier-${r.tier}` };
+    }
+    const ev = EVENT_TITLE_CATALOG.find(t => t.id === titleId);
+    if (ev) return { title: ev.title, icon: ev.icon, tierClass: ev.tierClass || "rank-tier-5" };
+  }
+  const lvNum = Math.max(1, Math.floor(Number(level) || 1));
+  const r = HISTORIAN_RANKS.find(x => lvNum >= x.min && lvNum <= x.max) || HISTORIAN_RANKS[HISTORIAN_RANKS.length - 1];
+  return { title: r.title, icon: r.icon, tierClass: `rank-tier-${r.tier}` };
+}
+
 const DAILY_QUEST_POOL_VERSION = 3;
 const DAILY_QUEST_POOL = {
   easy: [
@@ -5643,10 +6163,22 @@ function recordQuestEvent(kind, amount = 1) {
   return newlyCompleted;
 }
 
+function addSeasonXp(amount) {
+  const pts = Math.max(0, Math.floor(Number(amount) || 0));
+  if (!pts) return;
+  const activeSeason = getCurrentSeasonId();
+  if (state.seasonId !== activeSeason) {
+    state.seasonId = activeSeason;
+    state.seasonXp = 0;
+  }
+  state.seasonXp = Math.min(1000000, (Number(state.seasonXp) || 0) + pts);
+}
+
 function addStudyXp(amount) {
   const pts = Math.max(0, Math.floor(Number(amount) || 0));
   if (!pts) return [];
-  state.xp += pts;
+  state.xp = Math.min(1000000, (Number(state.xp) || 0) + pts);
+  addSeasonXp(pts);
   return recordQuestEvent("xpEarned", pts);
 }
 
@@ -5966,7 +6498,8 @@ function claimDailyQuest(questId) {
   const item = dq.items.find(q => q.id === questId);
   if (!item || item.claimed || item.progress < item.target) return;
   item.claimed = true;
-  state.xp += item.rewardXp;
+  state.xp = Math.min(1000000, (Number(state.xp) || 0) + item.rewardXp);
+  addSeasonXp(item.rewardXp);
   AudioManager.playSfx("completeActivity");
   toast(`+${item.rewardXp} XP từ nhiệm vụ “${item.title}”!`);
   checkProgressionUnlocks();
@@ -6001,7 +6534,8 @@ function openDailyChest() {
     const reward = rollDailyChestReward();
     dq.chestClaimed = true;
     dq.chestReward = reward;
-    state.xp += reward.xp;
+    state.xp = Math.min(1000000, (Number(state.xp) || 0) + reward.xp);
+    addSeasonXp(reward.xp);
     state.chestsOpened = (state.chestsOpened || 0) + 1;
     if (reward.candies > 0) {
       winterData.candies = (winterData.candies || 0) + reward.candies;
@@ -6918,6 +7452,13 @@ function buildProfileAccountCard() {
           <div class="account-username">@${esc(cloud.username || "hocvien")}</div>
           ${nameBlock}
           <div class="account-status-row" style="margin-top:4px"><span class="account-dot ${dotClass}"></span><span>${esc(cloud.statusText || "Đã đồng bộ")}${timeText}</span></div>
+          <div class="profile-vis-row">
+            <div class="profile-vis-copy">
+              <b>🏅 Hiển thị trên bảng xếp hạng</b>
+              <span>${state.hideFromLeaderboard ? "Đang ẩn tên của bạn khỏi bảng xếp hạng." : "Mọi người thấy tên, avatar, danh hiệu và XP của bạn."}</span>
+            </div>
+            <button type="button" class="profile-vis-toggle ${state.hideFromLeaderboard ? "" : "on"}" data-toggle-leaderboard-vis aria-pressed="${!state.hideFromLeaderboard}">${state.hideFromLeaderboard ? "Đang ẩn" : "Đang hiện"}</button>
+          </div>
         </div>
       </div>
       <div class="account-actions">
@@ -6994,19 +7535,184 @@ function openProfile(opts = {}) {
   }
 }
 
-function renderLibrary(filter = "") {
-  const grid = $("#libraryGrid");
-  if (!grid) return;
-  const f = normalize(filter);
-  const list = lessons.filter(l => !f || normalize([l.title, l.subtitle, l.notes.map(stripStudyMarkup).join(" "), l.keys.map(stripStudyMarkup).join(" "), l.book].join(" ")).includes(f));
-  grid.innerHTML = list.length
-    ? list.map(l => `
-        <button class="library-item" data-library-lesson="${l.id}">
-          <span class="tag">BÀI ${l.book} · ${unitLessons(l.unit).indexOf(l) + 1}/${unitLessons(l.unit).length}</span>
-          <h4>${l.icon} ${esc(l.title)}</h4>
-          <p>${esc(l.subtitle)} · ${state.completed.includes(l.id) ? "✓ Đã học" : "Chưa học"}</p>
-        </button>`).join("")
-    : `<div class="empty-state" style="grid-column:1/-1"><div class="big">🔎</div><b>Chưa tìm thấy nội dung phù hợp</b><p>Thử từ khóa khác nhé.</p></div>`;
+let activeRankTab = "season";
+let rankRefreshCooldownUntil = 0;
+
+function formatXpNumber(val) {
+  return Math.max(0, Math.floor(Number(val) || 0)).toLocaleString("vi-VN");
+}
+
+function renderRankHeaderMeta() {
+  const pill = $("#rankSeasonPill");
+  if (pill) {
+    if (activeRankTab === "season") {
+      pill.textContent = `⏳ ${getSeasonLabel()} · còn ${getSeasonDaysLeft()} ngày`;
+    } else {
+      pill.textContent = `👑 Vinh danh toàn thời gian`;
+    }
+  }
+  $$("[data-rank-tab]").forEach(btn => {
+    const isAct = btn.dataset.rankTab === activeRankTab;
+    btn.classList.toggle("active", isAct);
+    btn.setAttribute("aria-selected", String(isAct));
+  });
+}
+
+function renderRankMarkup(entries, meta = {}) {
+  const root = $("#rankRoot");
+  if (!root) return;
+  const cloud = window.SuQuestCloud?.getSummary?.() || { signedIn: false, uid: "" };
+  const myUid = cloud.signedIn ? cloud.uid : "";
+  const isSeason = activeRankTab === "season";
+  const cacheNote = $("#rankCacheNote");
+  if (cacheNote) {
+    const updatedLabel = meta.fetchedAt ? new Date(meta.fetchedAt).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) : "";
+    cacheNote.textContent = updatedLabel
+      ? `Top 20 học viên · Cập nhật lúc ${updatedLabel}`
+      : `Top 20 học viên · Tự động cập nhật`;
+  }
+
+  const signInBanner = !cloud.signedIn
+    ? `<div class="rank-signin-banner">
+         <div class="rank-signin-copy">
+           <b>Đăng nhập để ghi tên lên bảng xếp hạng!</b>
+           <span>Tạo tài khoản nhanh không cần email để đồng bộ tiến độ và đua top mỗi tháng.</span>
+         </div>
+         <button type="button" class="primary small" data-auth-open="login">Đăng nhập / Tạo tài khoản</button>
+       </div>`
+    : "";
+
+  if (meta.loading) {
+    root.innerHTML = `${signInBanner}<div class="panel rank-loading">⏳ Đang tải bảng xếp hạng...</div>`;
+    return;
+  }
+
+  if (meta.error) {
+    root.innerHTML = `${signInBanner}<div class="panel empty-state"><div class="big">⚠️</div><h3>Chưa tải được bảng xếp hạng</h3><p>${esc(meta.error)}</p><button type="button" class="primary small" data-rank-refresh>Thử lại</button></div>`;
+    return;
+  }
+
+  const list = Array.isArray(entries) ? entries.slice(0, 20) : [];
+  if (!list.length) {
+    const emptyText = isSeason
+      ? `Chưa có ai ghi điểm trong ${getSeasonLabel()}. Hãy hoàn thành bài học hoặc thử thách để trở thành người dẫn đầu!`
+      : `Chưa có dữ liệu xếp hạng. Hãy đăng nhập và bắt đầu học để mở màn bảng vàng nhé!`;
+    root.innerHTML = `${signInBanner}<div class="panel empty-state"><div class="big">🏅</div><h3>Bảng xếp hạng đang trống</h3><p>${esc(emptyText)}</p></div>`;
+    return;
+  }
+
+  const medals = ["👑", "🥈", "🥉"];
+  const top3 = list.slice(0, 3);
+  const rest = list.slice(3);
+
+  const podiumHtml = `<div class="rank-podium">${top3.map((u, idx) => {
+    const pos = idx + 1;
+    const isMe = !!myUid && u.ownerId === myUid;
+    const xpVal = isSeason ? u.seasonXp : u.xp;
+    const tInfo = resolvePublicTitleInfo(u.equippedTitle, u.level);
+    return `
+      <div class="podium-card pos-${pos} ${isMe ? "is-me" : ""}">
+        <div class="podium-medal" aria-label="Hạng ${pos}">${medals[idx]}</div>
+        <div class="podium-avatar">${esc(u.avatar || "🧑‍🎓")}</div>
+        <div class="podium-copy">
+          <div class="podium-name">${esc(u.displayName || "User")}${isMe ? ` <span class="rank-me-chip">Bạn</span>` : ""}</div>
+          <span class="rank-title-tag ${tInfo.tierClass}">${tInfo.icon} ${esc(tInfo.title)}</span>
+        </div>
+        <div class="podium-score-wrap">
+          <div class="podium-score">${formatXpNumber(xpVal)} XP</div>
+          <div class="podium-meta">Cấp ${u.level || 1}${!isSeason && u.streak ? ` · 🔥 ${u.streak} ngày` : ""}</div>
+        </div>
+      </div>`;
+  }).join("")}</div>`;
+
+  const restHtml = rest.length
+    ? `<div class="rank-list-card">
+         <div class="rank-list-head">
+           <span>Hạng 4 – ${list.length}</span>
+           <span>${isSeason ? "XP Mùa này" : "XP Tổng · Streak"}</span>
+         </div>
+         ${rest.map((u, idx) => {
+           const pos = idx + 4;
+           const isMe = !!myUid && u.ownerId === myUid;
+           const xpVal = isSeason ? u.seasonXp : u.xp;
+           const tInfo = resolvePublicTitleInfo(u.equippedTitle, u.level);
+           return `
+             <div class="rank-row ${isMe ? "is-me" : ""}">
+               <div class="rank-num">#${pos}</div>
+               <div class="rank-avatar">${esc(u.avatar || "🧑‍🎓")}</div>
+               <div class="rank-user-copy">
+                 <div class="rank-user-name-row">
+                   <span class="rank-user-name">${esc(u.displayName || "User")}</span>
+                   ${isMe ? `<span class="rank-me-chip">Bạn</span>` : ""}
+                 </div>
+                 <span class="rank-title-tag ${tInfo.tierClass}">${tInfo.icon} ${esc(tInfo.title)}</span>
+               </div>
+               <div class="rank-score-col">
+                 <div class="rank-score-xp">${formatXpNumber(xpVal)} XP</div>
+                 <div class="rank-score-sub">Cấp ${u.level || 1}${!isSeason && u.streak ? ` · 🔥 ${u.streak}` : ""}</div>
+               </div>
+             </div>`;
+         }).join("")}
+       </div>`
+    : "";
+
+  let myFooterHtml = "";
+  if (cloud.signedIn) {
+    if (state.hideFromLeaderboard) {
+      myFooterHtml = `
+        <div class="rank-hidden-note">
+          <span>🙈 Bạn đang bật chế độ <b>ẩn tên khỏi bảng xếp hạng</b>.</span>
+          <button type="button" class="soft-btn small" data-open-profile-btn>Mở Thông tin cá nhân</button>
+        </div>`;
+    } else {
+      const myPosIdx = list.findIndex(u => u.ownerId === myUid);
+      const myLv = getLevelInfo(state.xp);
+      const myTitle = getEquippedTitleInfo(state.xp);
+      const myXp = isSeason ? (state.seasonId === getCurrentSeasonId() ? state.seasonXp : 0) : state.xp;
+      const posBadge = myPosIdx >= 0 ? `Hạng #${myPosIdx + 1}` : "Ngoài Top 20";
+      myFooterHtml = `
+        <div class="rank-pinned-me">
+          <span class="rank-pinned-pos">${posBadge}</span>
+          <div class="rank-avatar">${esc(state.avatar || "🧑‍🎓")}</div>
+          <div class="rank-user-copy">
+            <div class="rank-user-name-row">
+              <span class="rank-user-name">${esc(normalizeDisplayName(state.displayName))}</span>
+              <span class="rank-me-chip">Bạn</span>
+            </div>
+            <span class="rank-title-tag ${myTitle.tierClass}">${myTitle.icon} ${esc(myTitle.title)}</span>
+          </div>
+          <div class="rank-score-col">
+            <div class="rank-score-xp">${formatXpNumber(myXp)} XP</div>
+            <div class="rank-score-sub">Cấp ${myLv.level}${!isSeason && state.streak ? ` · 🔥 ${state.streak}` : ""}</div>
+          </div>
+        </div>`;
+    }
+  }
+
+  root.innerHTML = `${signInBanner}${podiumHtml}${restHtml}${myFooterHtml}`;
+}
+
+async function renderRank(opts = {}) {
+  renderRankHeaderMeta();
+  if (opts.skipFetch) return;
+  const cached = window.SuQuestCloud?.getLeaderboardCache?.(activeRankTab);
+  if (cached && !opts.force) {
+    renderRankMarkup(cached.items, { fetchedAt: cached.fetchedAt });
+    return;
+  }
+  renderRankMarkup([], { loading: true });
+  if (!window.SuQuestCloud?.fetchLeaderboard) {
+    renderRankMarkup([], { error: "Đang khởi tạo kết nối dữ liệu xếp hạng. Vui lòng thử lại sau vài giây." });
+    return;
+  }
+  const requestedTab = activeRankTab;
+  const res = await window.SuQuestCloud.fetchLeaderboard(requestedTab, { force: !!opts.force });
+  if (requestedTab !== activeRankTab) return;
+  if (res.ok) {
+    renderRankMarkup(res.items, { fetchedAt: res.fetchedAt });
+  } else {
+    renderRankMarkup([], { error: res.error || "Không thể tải bảng xếp hạng lúc này." });
+  }
 }
 
 function renderMistakes() {
@@ -7254,7 +7960,7 @@ function addTutorResult(lesson, excerpt) {
     <div class="result-title">${esc(lesson.icon)} ${esc(lesson.title)}</div>
     <div class="result-path">Bài ${lesson.book} · ${esc(unit?.title || "")} · Bài nhỏ ${smallNo}/${unitLessons(lesson.unit).length}</div>
     <div class="result-excerpt">${formatStudyText(excerpt)}</div>
-    <button type="button" class="primary" data-library-lesson="${lesson.id}">Mở đúng bài này →</button>`;
+    <button type="button" class="primary" data-lesson="${lesson.id}">Mở đúng bài này →</button>`;
   box.insertBefore(el, input.parentElement);
   box.scrollTop = box.scrollHeight;
 }
@@ -8146,6 +8852,26 @@ document.addEventListener("click", e => {
     }
     return;
   }
+  if (e.target.closest("[data-toggle-leaderboard-vis]")) {
+    state.hideFromLeaderboard = !state.hideFromLeaderboard;
+    save();
+    AudioManager.playSfx("select");
+    openProfile();
+    if (state.hideFromLeaderboard) {
+      window.SuQuestCloud?.removeLeaderboardEntry?.();
+      toast("Đã ẩn tên của bạn khỏi bảng xếp hạng.");
+    } else {
+      window.SuQuestCloud?.syncNow?.({ silent: true });
+      toast("Đã bật hiển thị tên trên bảng xếp hạng!");
+    }
+    if ($("#view-rank")?.classList.contains("active")) renderRank({ force: true });
+    return;
+  }
+  if (e.target.closest("[data-open-profile-btn]")) {
+    AudioManager.playSfx("click");
+    openProfile();
+    return;
+  }
   const authOpenBtn = e.target.closest("[data-auth-open]");
   if (authOpenBtn) {
     AudioManager.playSfx("click");
@@ -8209,8 +8935,28 @@ document.addEventListener("click", e => {
   const lessonBtn = e.target.closest("[data-lesson]");
   if (lessonBtn) { AudioManager.playSfx("click"); openLesson(lessonBtn.dataset.lesson); return; }
 
-  const libraryBtn = e.target.closest("[data-library-lesson]");
-  if (libraryBtn) { AudioManager.playSfx("click"); openLesson(libraryBtn.dataset.libraryLesson); return; }
+  const rankTabBtn = e.target.closest("[data-rank-tab]");
+  if (rankTabBtn) {
+    const nextTab = rankTabBtn.dataset.rankTab === "all" ? "all" : "season";
+    if (nextTab !== activeRankTab) {
+      activeRankTab = nextTab;
+      AudioManager.playSfx("select");
+      renderRank();
+    }
+    return;
+  }
+  if (e.target.closest("[data-rank-refresh]")) {
+    const now = Date.now();
+    if (now < rankRefreshCooldownUntil) {
+      const waitSec = Math.ceil((rankRefreshCooldownUntil - now) / 1000);
+      toast(`Bạn vừa làm mới xong, chờ ${waitSec}s rồi thử lại nhé!`);
+      return;
+    }
+    rankRefreshCooldownUntil = now + 15000;
+    AudioManager.playSfx("click");
+    renderRank({ force: true });
+    return;
+  }
 
   const challengeBtn = e.target.closest("[data-challenge]");
   if (challengeBtn) { AudioManager.playSfx("click"); startChallenge(challengeBtn.dataset.challenge); return; }
@@ -8641,7 +9387,6 @@ document.addEventListener("keydown", e => {
   }
 });
 
-$("#librarySearch").addEventListener("input", e => renderLibrary(e.target.value));
 $("#importFile").addEventListener("change", e => {
   const f = e.target.files?.[0];
   if (f) importProgress(f);
@@ -8656,7 +9401,7 @@ $("#tutorSuggestions").innerHTML = [
 
 applyReducedEffectsClass();
 renderHome();
-renderLibrary();
+renderRank({ skipFetch: true });
 renderChallenges();
 renderMistakes();
 updateTop();
@@ -8683,6 +9428,12 @@ import {
   doc,
   getDoc,
   setDoc,
+  deleteDoc,
+  collection,
+  query,
+  orderBy,
+  limit,
+  getDocs,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
 
@@ -8886,7 +9637,7 @@ function applyPackageToApp(pkg) {
     winterApplyTheme();
     updateTop();
     renderHome();
-    renderLibrary($("#librarySearch")?.value || "");
+    if ($("#view-rank")?.classList.contains("active")) renderRank();
     renderChallenges();
     renderMistakes();
     renderStats();
@@ -8898,6 +9649,119 @@ function applyPackageToApp(pkg) {
 
 function getSaveDocRef(uid) {
   return doc(db, "users", uid, "saves", "main");
+}
+
+function getLeaderboardDocRef(uid) {
+  return doc(db, "leaderboard", uid);
+}
+
+const LEADERBOARD_CACHE_TTL_MS = 3 * 60 * 1000;
+const leaderboardCache = { season: null, all: null };
+
+function invalidateLeaderboardCache() {
+  leaderboardCache.season = null;
+  leaderboardCache.all = null;
+}
+
+function getLeaderboardCache(tab = "season") {
+  const key = tab === "all" ? "all" : "season";
+  const hit = leaderboardCache[key];
+  if (!hit) return null;
+  if (Date.now() - hit.fetchedAt > LEADERBOARD_CACHE_TTL_MS) return null;
+  return hit;
+}
+
+function buildLeaderboardPayload(uid, pkgState) {
+  const s = normalizeProgressState(pkgState || state);
+  const lv = getLevelInfo(s.xp);
+  const activeSeason = getCurrentSeasonId();
+  const safeName = normalizeDisplayName(s.displayName).slice(0, 20) || "User";
+  const safeAvatar = (typeof s.avatar === "string" && s.avatar.trim() ? s.avatar.trim() : "🧑‍🎓").slice(0, 16);
+  const rawTitle = typeof s.equippedTitle === "string" && s.equippedTitle.trim() ? s.equippedTitle.trim().slice(0, 40) : null;
+  return {
+    ownerId: uid,
+    displayName: safeName,
+    avatar: safeAvatar,
+    equippedTitle: rawTitle,
+    level: Math.max(1, Math.min(999, Math.floor(Number(lv.level) || 1))),
+    xp: Math.max(0, Math.min(1000000, Math.floor(Number(s.xp) || 0))),
+    seasonId: activeSeason,
+    seasonXp: s.seasonId === activeSeason ? Math.max(0, Math.min(1000000, Math.floor(Number(s.seasonXp) || 0))) : 0,
+    streak: Math.max(0, Math.min(10000, Math.floor(Number(s.streak) || 0))),
+    updatedAt: serverTimestamp()
+  };
+}
+
+async function syncLeaderboardEntry(uid, pkgState) {
+  if (!db || !uid) return false;
+  const s = normalizeProgressState(pkgState || state);
+  const path = `leaderboard/${uid}`;
+  try {
+    if (s.hideFromLeaderboard) {
+      await deleteDoc(getLeaderboardDocRef(uid));
+      invalidateLeaderboardCache();
+      return true;
+    }
+    const payload = buildLeaderboardPayload(uid, s);
+    await setDoc(getLeaderboardDocRef(uid), payload);
+    invalidateLeaderboardCache();
+    return true;
+  } catch (err) {
+    // Non-blocking: private save stays intact even if leaderboard rules aren't published yet
+    if (err?.code !== "not-found") {
+      handleFirestoreError(err, OperationType.WRITE, path);
+    }
+    return false;
+  }
+}
+
+async function removeLeaderboardEntry() {
+  if (!db || !currentUser) return false;
+  const path = `leaderboard/${currentUser.uid}`;
+  try {
+    await deleteDoc(getLeaderboardDocRef(currentUser.uid));
+    invalidateLeaderboardCache();
+    return true;
+  } catch (err) {
+    handleFirestoreError(err, OperationType.DELETE, path);
+    return false;
+  }
+}
+
+async function fetchLeaderboard(tab = "season", opts = {}) {
+  const key = tab === "all" ? "all" : "season";
+  if (!opts.force) {
+    const cached = getLeaderboardCache(key);
+    if (cached) return { ok: true, items: cached.items, fetchedAt: cached.fetchedAt };
+  }
+  if (!db || initError) {
+    return { ok: false, error: "Chưa kết nối được máy chủ bảng xếp hạng. Vui lòng kiểm tra mạng và thử lại." };
+  }
+  const path = "leaderboard";
+  try {
+    const activeSeason = getCurrentSeasonId();
+    const orderField = key === "season" ? "seasonXp" : "xp";
+    // Bounded single-field orderBy query (no manual composite index needed!)
+    const q = query(collection(db, path), orderBy(orderField, "desc"), limit(50));
+    const snap = await getDocs(q);
+    let items = snap.docs.map(d => ({ ownerId: d.id, ...d.data() }));
+    if (key === "season") {
+      items = items.filter(it => it.seasonId === activeSeason && (Number(it.seasonXp) || 0) > 0);
+      items.sort((a, b) => (Number(b.seasonXp) || 0) - (Number(a.seasonXp) || 0) || (Number(b.xp) || 0) - (Number(a.xp) || 0));
+    } else {
+      items.sort((a, b) => (Number(b.xp) || 0) - (Number(a.xp) || 0) || (Number(b.streak) || 0) - (Number(a.streak) || 0));
+    }
+    items = items.slice(0, 20);
+    const fetchedAt = Date.now();
+    leaderboardCache[key] = { items, fetchedAt };
+    return { ok: true, items, fetchedAt };
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, path);
+    if (err?.code === "permission-denied" || String(err?.message || "").includes("permission")) {
+      return { ok: false, error: "Chưa xuất bản Firestore Rules mới cho bảng xếp hạng. Hãy dán tệp firestore.rules mới vào Firebase Console rồi bấm Xuất bản." };
+    }
+    return { ok: false, error: "Không tải được bảng xếp hạng lúc này. Vui lòng kiểm tra mạng và thử lại." };
+  }
 }
 
 function mapFirebaseAuthError(err) {
@@ -8941,6 +9805,7 @@ async function pushLocalToCloud(uid, username, opts = {}) {
       updatedAt: serverTimestamp()
     };
     await setDoc(getSaveDocRef(uid), payload);
+    await syncLeaderboardEntry(uid, pkg.state);
     lastPushError = null;
     const nowMs = Date.now();
     writeMeta({
@@ -9225,17 +10090,18 @@ async function handleAuthSubmit(e) {
   }
 }
 
-async function syncNow() {
+async function syncNow(opts = {}) {
   if (!currentUser || !db || syncInFlight) return;
+  const silent = !!opts.silent;
   if (!navigator.onLine) {
     setStatus("offline", "Đang ngoại tuyến");
-    toast("Bạn đang mất mạng — dữ liệu vẫn an toàn trên máy.");
+    if (!silent) toast("Bạn đang mất mạng — dữ liệu vẫn an toàn trên máy.");
     return;
   }
   const meta = readMeta();
   const username = emailToUsername(currentUser.email);
   if (meta.pendingSync && meta.uid === currentUser.uid) {
-    await pushLocalToCloud(currentUser.uid, username, { showToast: true });
+    await pushLocalToCloud(currentUser.uid, username, { showToast: !silent });
     return;
   }
   setStatus("syncing", "Đang kiểm tra dữ liệu mới...");
@@ -9312,6 +10178,7 @@ function getSummary() {
   return {
     ready: authResolvedInitial,
     signedIn,
+    uid: signedIn ? currentUser.uid : "",
     username: signedIn ? emailToUsername(currentUser.email) : "",
     status: statusCode,
     statusText: statusMessage,
@@ -9328,7 +10195,10 @@ window.SuQuestCloud = {
   syncNow,
   confirmLogout,
   logout,
-  resolveConflict
+  resolveConflict,
+  fetchLeaderboard,
+  getLeaderboardCache,
+  removeLeaderboardEntry
 };
 
 try {
@@ -9381,6 +10251,10 @@ try {
         }
       } else {
         setStatus("synced", "Đã đồng bộ");
+      }
+      if (!readMeta().lbBootstrappedUid || readMeta().lbBootstrappedUid !== user.uid) {
+        const okLb = await syncLeaderboardEntry(user.uid, state);
+        if (okLb) writeMeta({ lbBootstrappedUid: user.uid });
       }
     } catch (err) {
       if (err?.code === "permission-denied" || String(err?.message || "").includes("permission")) {
