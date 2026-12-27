@@ -3990,6 +3990,145 @@ body.winter-theme-active .profile-vis-toggle.on {
   .podium-card.pos-1 .podium-score { font-size: 16.5px; }
   .rank-pinned-me { bottom: 72px; grid-template-columns: auto 34px minmax(0, 1fr) auto; gap: 8px; padding: 10px 12px; }
 }
+.rank-trophy-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.rank-trophy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #fff4d6;
+  color: #9a6200;
+  border: 1px solid #f0d07a;
+  white-space: nowrap;
+}
+.rank-trophy-chip.champ {
+  background: #ffe8a3;
+  color: #7c4700;
+  border-color: #e4b43e;
+}
+.season-record-banner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fffdf4 0%, #f4f8ff 100%);
+  border: 1px solid #dce6f5;
+  box-shadow: 0 8px 20px rgba(32, 60, 110, .06);
+}
+.season-record-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .72);
+  border: 1px solid rgba(196, 212, 238, .55);
+}
+.season-record-stat strong {
+  font-size: 20px;
+  font-weight: 1000;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.season-record-stat span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.season-history-list {
+  display: grid;
+  gap: 12px;
+}
+.season-history-card {
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid #dce6f5;
+  box-shadow: 0 8px 20px rgba(32, 60, 110, .06);
+  overflow: hidden;
+}
+.season-history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  background: linear-gradient(90deg, #f3f7ff, #fff9ea);
+  border-bottom: 1px solid #e4ecf8;
+}
+.season-history-head b { font-size: 14px; color: var(--ink); }
+.season-history-head span { font-size: 11px; font-weight: 700; color: var(--muted); }
+.season-winner-row {
+  display: grid;
+  grid-template-columns: 32px 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #eef3fb;
+}
+.season-winner-row:last-child { border-bottom: none; }
+.season-winner-row.is-me {
+  background: linear-gradient(90deg, #edf4ff, #f8fbff);
+  box-shadow: inset 3px 0 0 #3b82f6;
+}
+.season-winner-medal { font-size: 19px; text-align: center; }
+.season-empty-mini {
+  padding: 12px 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+body.winter-theme-active .rank-trophy-chip {
+  background: rgba(240, 194, 82, .22);
+  color: #ffe294;
+  border-color: rgba(240, 194, 82, .45);
+}
+body.winter-theme-active .rank-trophy-chip.champ {
+  background: rgba(245, 194, 66, .34);
+  color: #fff0bf;
+  border-color: rgba(250, 206, 92, .68);
+}
+body.winter-theme-active .season-record-banner {
+  background: linear-gradient(135deg, rgba(16, 52, 90, .9), rgba(12, 36, 64, .95));
+  border-color: rgba(126, 192, 231, .32);
+}
+body.winter-theme-active .season-record-stat {
+  background: rgba(9, 29, 52, .65);
+  border-color: rgba(126, 192, 231, .2);
+}
+body.winter-theme-active .season-record-stat strong { color: #f2f9ff; }
+body.winter-theme-active .season-record-stat span { color: #a7c5df; }
+body.winter-theme-active .season-history-card {
+  background: rgba(11, 36, 62, .9);
+  border-color: rgba(126, 192, 231, .28);
+}
+body.winter-theme-active .season-history-head {
+  background: linear-gradient(90deg, rgba(22, 62, 102, .72), rgba(74, 58, 22, .42));
+  border-bottom-color: rgba(126, 192, 231, .22);
+}
+body.winter-theme-active .season-history-head b { color: #eef7ff; }
+body.winter-theme-active .season-history-head span { color: #b7d3ec; }
+body.winter-theme-active .season-winner-row { border-bottom-color: rgba(126, 192, 231, .14); }
+body.winter-theme-active .season-winner-row.is-me {
+  background: linear-gradient(90deg, rgba(46, 134, 204, .28), rgba(18, 56, 94, .22));
+  box-shadow: inset 3px 0 0 #6cc4ff;
+}
+body.winter-theme-active .season-empty-mini { color: #a7c5df; }
+@media (max-width: 720px) {
+  .season-record-banner { grid-template-columns: 1fr 1fr 1fr; padding: 10px; gap: 6px; }
+  .season-record-stat strong { font-size: 17px; }
+  .season-record-stat span { font-size: 10px; }
+}
 </style>
 </head>
 <body>
@@ -4037,7 +4176,7 @@ body.winter-theme-active .profile-vis-toggle.on {
                 <span>27/12/2026</span>
                 <span class="update-notice-ver">Phiên bản cập nhật 3.3.2</span>
               </div>
-              <p><b>Nội dung cập nhật:</b> Ra mắt chế độ <b>Xếp hạng</b> toàn server (thay cho mục Thư viện kiến thức; bạn vẫn có thể tìm nhanh kiến thức ở mục Trợ giảng)! Hệ thống gồm 2 bảng <b>Mùa hiện tại</b> (reset theo tháng, giữ nguyên XP tổng &amp; tiến độ) và <b>Tổng hợp</b>, bục vinh danh Top 3, danh sách Top 20, ghim hạng cá nhân và tùy chọn ẩn tên trong Thông tin cá nhân.</p>
+              <p><b>Nội dung cập nhật:</b> Ra mắt chế độ <b>Xếp hạng</b> toàn server (thay cho mục Thư viện kiến thức; bạn vẫn có thể tìm nhanh kiến thức ở mục Trợ giảng)! Mùa giải diễn ra theo chu kỳ <b>2 tuần</b> (bắt đầu từ Mùa 1: 21/12 – 03/01), gồm 3 tab <b>Mùa hiện tại</b>, <b>Tổng hợp</b> và <b>Lịch sử mùa</b>. Hoàn thành mỗi mùa giải sẽ vinh danh <b>Top 3</b>, mở khóa <b>thành tích số lần vào Top 3 / Quán quân mùa giải</b> và danh hiệu mùa độc quyền trong Hồ sơ!</p>
               <p>Sử Quest vẫn đang phát triển, chúc bạn học có những giờ học sử vui vẻ và hiệu quả!</p>
             </div>
             <div class="update-notice-item">
@@ -4101,7 +4240,7 @@ body.winter-theme-active .profile-vis-toggle.on {
           <div>
             <div class="eyebrow">GLOBAL LEADERBOARD</div>
             <h1>Bảng xếp hạng 🏅</h1>
-            <p>Đua top học tập cùng mọi người theo tháng hoặc vinh danh tổng hợp toàn thời gian.</p>
+            <p>Đua top học tập theo mùa <b>2 tuần</b>, lưu danh <b>Lịch sử mùa</b> hoặc vinh danh tổng hợp toàn thời gian.</p>
           </div>
           <div class="rank-head-actions">
             <span class="rank-season-pill" id="rankSeasonPill">⏳ Mùa hiện tại</span>
@@ -4112,6 +4251,7 @@ body.winter-theme-active .profile-vis-toggle.on {
           <div class="rank-tabs" role="tablist" aria-label="Chế độ bảng xếp hạng">
             <button type="button" class="rank-tab-btn active" role="tab" aria-selected="true" data-rank-tab="season">🏆 Mùa hiện tại</button>
             <button type="button" class="rank-tab-btn" role="tab" aria-selected="false" data-rank-tab="all">👑 Tổng hợp</button>
+            <button type="button" class="rank-tab-btn" role="tab" aria-selected="false" data-rank-tab="history">📜 Lịch sử mùa</button>
           </div>
           <span class="rank-cache-note" id="rankCacheNote">Top 20 học viên · Tự động cập nhật</span>
         </div>
@@ -4367,7 +4507,11 @@ const WINTER_AVATARS = [
 ];
 
 // Danh hiệu sự kiện giới hạn (sẵn sàng bổ sung cho các event sắp tới)
-const EVENT_TITLE_CATALOG = [];
+const EVENT_TITLE_CATALOG = [
+  { id: "season_podium", title: "Tinh anh Mùa giải", icon: "🏅", tierClass: "rank-tier-4", desc: "Lọt Top 3 bảng xếp hạng mùa 2 tuần ít nhất 1 lần." },
+  { id: "season_champ", title: "Quán quân Mùa giải", icon: "👑", tierClass: "rank-tier-5", desc: "Đạt Hạng 1 bảng xếp hạng mùa 2 tuần ít nhất 1 lần." },
+  { id: "season_legend", title: "Huyền thoại Sử Quest", icon: "💎", tierClass: "rank-tier-6", desc: "Lọt Top 3 bảng xếp hạng mùa 2 tuần từ 3 lần trở lên." }
+];
 const DISPLAY_NAME_MAX_LEN = 20;
 
 const todayKey = () => {
@@ -4375,26 +4519,91 @@ const todayKey = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
 
-const getCurrentSeasonId = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-};
+// Anchor: Season 1 starts Mon 21/12/2026 00:00+07:00 = 2026-12-20T17:00:00Z (14 days per season)
+const SEASON_EPOCH_MS = Date.parse("2026-12-20T17:00:00Z");
+const SEASON_DURATION_DAYS = 14;
+const SEASON_DURATION_MS = SEASON_DURATION_DAYS * 24 * 60 * 60 * 1000;
+const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
 
-function getSeasonLabel(seasonId = getCurrentSeasonId()) {
-  const m = String(seasonId || "").match(/^(\d{4})-(\d{2})$/);
-  return m ? `Mùa ${Number(m[2])}/${m[1]}` : `Mùa ${seasonId}`;
+function getSeasonIdForNum(num) {
+  const n = Math.max(1, Math.floor(Number(num) || 1));
+  return n < 10 ? `S00${n}` : (n < 100 ? `S0${n}` : `S${n}`);
 }
 
-function getSeasonDaysLeft() {
-  const now = new Date();
-  const end = new Date(now.getFullYear(), now.getMonth() + 1, 1, 0, 0, 0, 0);
-  return Math.max(1, Math.ceil((end.getTime() - now.getTime()) / (24 * 60 * 60 * 1000)));
+function parseSeasonNum(seasonId) {
+  const m = String(seasonId || "").match(/^S(\d{3,4})$/);
+  return m ? Math.max(1, parseInt(m[1], 10)) : 0;
+}
+
+function getCurrentSeasonNum(nowMs = Date.now()) {
+  const diff = nowMs - SEASON_EPOCH_MS;
+  if (diff < 0) return 1;
+  return Math.floor(diff / SEASON_DURATION_MS) + 1;
+}
+
+const getCurrentSeasonId = () => getSeasonIdForNum(getCurrentSeasonNum());
+
+function getSeasonDateRange(seasonId = getCurrentSeasonId()) {
+  const num = parseSeasonNum(seasonId) || getCurrentSeasonNum();
+  const startUtcMs = SEASON_EPOCH_MS + (num - 1) * SEASON_DURATION_MS;
+  const endUtcMs = startUtcMs + SEASON_DURATION_MS - 1;
+  const fmt = (ms) => {
+    const d = new Date(ms + VN_OFFSET_MS);
+    return `${String(d.getUTCDate()).padStart(2, "0")}/${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+  };
+  return `${fmt(startUtcMs)} – ${fmt(endUtcMs)}`;
+}
+
+function getSeasonLabel(seasonId = getCurrentSeasonId(), includeDates = true) {
+  const num = parseSeasonNum(seasonId);
+  if (!num) return `Mùa ${seasonId}`;
+  return includeDates ? `Mùa ${num} (${getSeasonDateRange(seasonId)})` : `Mùa ${num}`;
+}
+
+function getSeasonDaysLeft(nowMs = Date.now()) {
+  const num = getCurrentSeasonNum(nowMs);
+  const endMs = SEASON_EPOCH_MS + num * SEASON_DURATION_MS;
+  return Math.max(1, Math.ceil((endMs - nowMs) / (24 * 60 * 60 * 1000)));
+}
+
+function normalizeSeasonHistory(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  Object.entries(raw).forEach(([k, v]) => {
+    if (!/^S\d{3,4}$/.test(k) || !v || typeof v !== "object") return;
+    const rank = Math.floor(Number(v.rank) || 0);
+    if (rank < 1 || rank > 3) return;
+    const xp = Math.max(0, Math.min(1000000, Math.floor(Number(v.xp) || 0)));
+    out[k] = {
+      rank,
+      xp,
+      label: typeof v.label === "string" && v.label.trim() ? v.label.trim().slice(0, 60) : getSeasonLabel(k)
+    };
+  });
+  return out;
+}
+
+function getSeasonStats(targetState = state) {
+  const hist = normalizeSeasonHistory(targetState?.seasonHistory);
+  const entries = Object.values(hist);
+  let top1Count = 0;
+  let top3Count = 0;
+  let bestRank = null;
+  entries.forEach(e => {
+    if (e.rank === 1) top1Count++;
+    if (e.rank >= 1 && e.rank <= 3) top3Count++;
+    if (bestRank === null || e.rank < bestRank) bestRank = e.rank;
+  });
+  return { top1Count, top3Count, bestRank, seasonsCount: entries.length, history: hist };
 }
 
 const defaultState = () => ({
   xp: 0,
   seasonId: getCurrentSeasonId(),
   seasonXp: 0,
+  lastSeasonId: null,
+  lastSeasonXp: 0,
+  seasonHistory: {},
   hideFromLeaderboard: false,
   completed: [],
   studied: [],
@@ -4512,13 +4721,25 @@ function normalizeProgressState(raw) {
   if (!next.unlockedTiers || typeof next.unlockedTiers !== "object" || Array.isArray(next.unlockedTiers)) next.unlockedTiers = {};
   next.xp = Number.isFinite(Number(next.xp)) ? Math.max(0, Math.min(1000000, Math.floor(Number(next.xp)))) : 0;
   const activeSeason = getCurrentSeasonId();
-  const rawSeasonId = typeof next.seasonId === "string" && /^\d{4}-\d{2}$/.test(next.seasonId) ? next.seasonId : "";
-  if (rawSeasonId !== activeSeason) {
+  const prevSeasonXpRaw = Number.isFinite(Number(next.seasonXp)) ? Math.max(0, Math.min(1000000, Math.floor(Number(next.seasonXp)))) : 0;
+  const rawSeasonId = typeof next.seasonId === "string" ? next.seasonId.trim() : "";
+  next.lastSeasonId = typeof next.lastSeasonId === "string" && /^S\d{3,4}$/.test(next.lastSeasonId) ? next.lastSeasonId : null;
+  next.lastSeasonXp = Number.isFinite(Number(next.lastSeasonXp)) ? Math.max(0, Math.min(1000000, Math.floor(Number(next.lastSeasonXp)))) : 0;
+  if (rawSeasonId === "2026-12" && activeSeason === "S001") {
+    // Carry over freshly earned 27/12 monthly-format XP into biweekly Season 1
+    next.seasonId = activeSeason;
+    next.seasonXp = prevSeasonXpRaw;
+  } else if (rawSeasonId !== activeSeason) {
+    if (/^S\d{3,4}$/.test(rawSeasonId) && prevSeasonXpRaw > 0) {
+      next.lastSeasonId = rawSeasonId;
+      next.lastSeasonXp = prevSeasonXpRaw;
+    }
     next.seasonId = activeSeason;
     next.seasonXp = 0;
   } else {
-    next.seasonXp = Number.isFinite(Number(next.seasonXp)) ? Math.max(0, Math.min(1000000, Math.floor(Number(next.seasonXp)))) : 0;
+    next.seasonXp = prevSeasonXpRaw;
   }
+  next.seasonHistory = normalizeSeasonHistory(next.seasonHistory);
   next.hideFromLeaderboard = next.hideFromLeaderboard === true;
   next.attempted = Number.isFinite(Number(next.attempted)) ? Math.max(0, Math.floor(Number(next.attempted))) : 0;
   next.correct = Number.isFinite(Number(next.correct)) ? Math.max(0, Math.floor(Number(next.correct))) : 0;
@@ -6168,6 +6389,10 @@ function addSeasonXp(amount) {
   if (!pts) return;
   const activeSeason = getCurrentSeasonId();
   if (state.seasonId !== activeSeason) {
+    if (/^S\d{3,4}$/.test(state.seasonId || "") && (Number(state.seasonXp) || 0) > 0) {
+      state.lastSeasonId = state.seasonId;
+      state.lastSeasonXp = Math.max(0, Math.min(1000000, Math.floor(Number(state.seasonXp) || 0)));
+    }
     state.seasonId = activeSeason;
     state.seasonXp = 0;
   }
@@ -6370,6 +6595,32 @@ function getAchievementGroups() {
         { level: 1, label: "Đồng", target: 1, desc: "Hoàn thành 1 đề thi thử" },
         { level: 2, label: "Bạc", target: 2, desc: "Đạt từ 8,0đ ở 1 đề thi thử" },
         { level: 3, label: "Vàng", target: 3, desc: "Đạt từ 9,0đ ở 1 đề thi thử" }
+      ]
+    },
+    {
+      id: "seasonTop3",
+      category: "season",
+      icon: "🏅",
+      name: "Vinh danh Top 3 mùa",
+      value: getSeasonStats(state).top3Count,
+      displayValue: `Đã lọt Top 3: ${getSeasonStats(state).top3Count} lần`,
+      tiers: [
+        { level: 1, label: "Đồng", target: 1, desc: "Lọt Top 3 bảng xếp hạng mùa giải 1 lần" },
+        { level: 2, label: "Bạc", target: 3, desc: "Lọt Top 3 bảng xếp hạng mùa giải 3 lần" },
+        { level: 3, label: "Vàng", target: 5, desc: "Lọt Top 3 bảng xếp hạng mùa giải 5 lần" }
+      ]
+    },
+    {
+      id: "seasonTop1",
+      category: "season",
+      icon: "👑",
+      name: "Quán quân mùa giải",
+      value: getSeasonStats(state).top1Count,
+      displayValue: `Đã vô địch: ${getSeasonStats(state).top1Count} lần`,
+      tiers: [
+        { level: 1, label: "Đồng", target: 1, desc: "Đạt Hạng 1 bảng xếp hạng mùa giải 1 lần" },
+        { level: 2, label: "Bạc", target: 2, desc: "Đạt Hạng 1 bảng xếp hạng mùa giải 2 lần" },
+        { level: 3, label: "Vàng", target: 5, desc: "Đạt Hạng 1 bảng xếp hạng mùa giải 5 lần" }
       ]
     }
   ];
@@ -7542,11 +7793,68 @@ function formatXpNumber(val) {
   return Math.max(0, Math.floor(Number(val) || 0)).toLocaleString("vi-VN");
 }
 
+function buildTrophyChipsHtml(top1, top3) {
+  const c1 = Math.max(0, Math.floor(Number(top1) || 0));
+  const c3 = Math.max(0, Math.floor(Number(top3) || 0));
+  if (!c1 && !c3) return "";
+  const parts = [];
+  if (c1 > 0) parts.push(`<span class="rank-trophy-chip champ" title="Quán quân mùa giải ${c1} lần">👑×${c1}</span>`);
+  if (c3 > 0) parts.push(`<span class="rank-trophy-chip" title="Lọt Top 3 mùa giải ${c3} lần">🏅×${c3}</span>`);
+  return `<span class="rank-trophy-chips">${parts.join("")}</span>`;
+}
+
+function recordSeasonPodiumReward(seasonResult) {
+  const cloud = window.SuQuestCloud?.getSummary?.() || { signedIn: false, uid: "" };
+  if (!cloud.signedIn || !seasonResult?.seasonId) return false;
+  const sId = seasonResult.seasonId;
+  if (state.seasonHistory?.[sId]) return false;
+  const winners = [
+    { rank: 1, data: seasonResult.winner1 },
+    { rank: 2, data: seasonResult.winner2 },
+    { rank: 3, data: seasonResult.winner3 }
+  ];
+  const hit = winners.find(w => w.data && w.data.ownerId === cloud.uid);
+  if (!hit) return false;
+  if (!state.seasonHistory || typeof state.seasonHistory !== "object") state.seasonHistory = {};
+  state.seasonHistory[sId] = {
+    rank: hit.rank,
+    xp: Math.max(0, Math.floor(Number(hit.data.xp) || 0)),
+    label: seasonResult.label || getSeasonLabel(sId)
+  };
+  const sStats = getSeasonStats(state);
+  if (!Array.isArray(state.ownedTitles)) state.ownedTitles = [];
+  if (sStats.top3Count >= 1 && !state.ownedTitles.includes("season_podium")) state.ownedTitles.push("season_podium");
+  if (sStats.top1Count >= 1 && !state.ownedTitles.includes("season_champ")) state.ownedTitles.push("season_champ");
+  if (sStats.top3Count >= 3 && !state.ownedTitles.includes("season_legend")) state.ownedTitles.push("season_legend");
+
+  const rankIcon = hit.rank === 1 ? "👑" : hit.rank === 2 ? "🥈" : "🥉";
+  const rankName = hit.rank === 1 ? "Quán quân" : hit.rank === 2 ? "Á quân" : "Hạng 3";
+  enqueueRewardPopup({
+    modalTitle: `Tổng kết ${seasonResult.label || getSeasonLabel(sId, false)}`,
+    icon: rankIcon,
+    kicker: `TOP ${hit.rank} MÙA GIẢI`,
+    title: `${rankName} ${getSeasonLabel(sId, false)}!`,
+    desc: `Chúc mừng bạn đã cán đích ở vị trí #${hit.rank} với ${formatXpNumber(hit.data.xp)} XP trong mùa 2 tuần vừa qua.`,
+    bonusText: `Tổng thành tích: ${sStats.top3Count} lần Top 3 · ${sStats.top1Count} lần Vô địch`,
+    variant: hit.rank === 1 ? "gold" : (hit.rank === 2 ? "silver" : "bronze"),
+    sfx: "achievement",
+    burst: hit.rank === 1 ? "great" : "standard",
+    ctaTarget: "stats"
+  });
+  checkProgressionUnlocks();
+  save();
+  if ($("#view-stats")?.classList.contains("active")) renderStats();
+  return true;
+}
+window.SuQuestRecordSeasonReward = recordSeasonPodiumReward;
+
 function renderRankHeaderMeta() {
   const pill = $("#rankSeasonPill");
   if (pill) {
     if (activeRankTab === "season") {
       pill.textContent = `⏳ ${getSeasonLabel()} · còn ${getSeasonDaysLeft()} ngày`;
+    } else if (activeRankTab === "history") {
+      pill.textContent = `📜 Bảng vàng các mùa 2 tuần`;
     } else {
       pill.textContent = `👑 Vinh danh toàn thời gian`;
     }
@@ -7558,7 +7866,104 @@ function renderRankHeaderMeta() {
   });
 }
 
+function renderSeasonHistoryMarkup(seasons, meta = {}) {
+  const root = $("#rankRoot");
+  if (!root) return;
+  const cloud = window.SuQuestCloud?.getSummary?.() || { signedIn: false, uid: "" };
+  const myUid = cloud.signedIn ? cloud.uid : "";
+  const sStats = getSeasonStats(state);
+  const cacheNote = $("#rankCacheNote");
+  if (cacheNote) {
+    const updatedLabel = meta.fetchedAt ? new Date(meta.fetchedAt).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) : "";
+    cacheNote.textContent = updatedLabel ? `Lưu danh Top 3 từng mùa · Cập nhật ${updatedLabel}` : `Lưu danh Top 3 mỗi mùa 2 tuần`;
+  }
+
+  const recordBanner = cloud.signedIn
+    ? `<div class="season-record-banner">
+         <div class="season-record-stat">
+           <strong>👑 ${sStats.top1Count}</strong>
+           <span>Lần vô địch mùa</span>
+         </div>
+         <div class="season-record-stat">
+           <strong>🏅 ${sStats.top3Count}</strong>
+           <span>Lần vào Top 3</span>
+         </div>
+         <div class="season-record-stat">
+           <strong>${sStats.bestRank ? `#${sStats.bestRank}` : "—"}</strong>
+           <span>Hạng mùa cao nhất</span>
+         </div>
+       </div>`
+    : `<div class="rank-signin-banner">
+         <div class="rank-signin-copy">
+           <b>Đăng nhập để lưu huy chương Top 3 mùa giải!</b>
+           <span>Mỗi mùa kéo dài 2 tuần. Kết thúc mùa, Top 3 sẽ được vinh danh vĩnh viễn tại đây.</span>
+         </div>
+         <button type="button" class="primary small" data-auth-open="login">Đăng nhập / Tạo tài khoản</button>
+       </div>`;
+
+  if (meta.loading) {
+    root.innerHTML = `${recordBanner}<div class="panel rank-loading">⏳ Đang tải lịch sử mùa giải...</div>`;
+    return;
+  }
+  if (meta.error) {
+    root.innerHTML = `${recordBanner}<div class="panel empty-state"><div class="big">⚠️</div><h3>Chưa tải được lịch sử mùa</h3><p>${esc(meta.error)}</p><button type="button" class="primary small" data-rank-refresh>Thử lại</button></div>`;
+    return;
+  }
+
+  const list = Array.isArray(seasons) ? seasons : [];
+  if (!list.length) {
+    root.innerHTML = `${recordBanner}
+      <div class="panel empty-state">
+        <div class="big">📜</div>
+        <h3>Chưa có mùa giải nào khép lại</h3>
+        <p>${esc(getSeasonLabel())} đang diễn ra (còn ${getSeasonDaysLeft()} ngày). Top 3 chung cuộc sẽ tự động được lưu danh tại đây khi mùa kết thúc!</p>
+      </div>`;
+    return;
+  }
+
+  const medals = ["👑", "🥈", "🥉"];
+  const cardsHtml = list.map(s => {
+    const winners = [s.winner1, s.winner2, s.winner3].filter(Boolean);
+    const body = winners.length
+      ? winners.map((w, idx) => {
+          const isMe = !!myUid && w.ownerId === myUid;
+          const tInfo = resolvePublicTitleInfo(w.equippedTitle, w.level);
+          return `
+            <div class="season-winner-row ${isMe ? "is-me" : ""}">
+              <span class="season-winner-medal">${medals[idx] || "🏅"}</span>
+              <div class="rank-avatar">${esc(w.avatar || "🧑‍🎓")}</div>
+              <div class="rank-user-copy">
+                <div class="rank-user-name-row">
+                  <span class="rank-user-name">${esc(w.displayName || "User")}</span>
+                  ${isMe ? `<span class="rank-me-chip">Bạn</span>` : ""}
+                </div>
+                <span class="rank-title-tag ${tInfo.tierClass}">${tInfo.icon} ${esc(tInfo.title)}</span>
+              </div>
+              <div class="rank-score-col">
+                <div class="rank-score-xp">${formatXpNumber(w.xp)} XP</div>
+                <div class="rank-score-sub">Cấp ${w.level || 1}</div>
+              </div>
+            </div>`;
+        }).join("")
+      : `<div class="season-empty-mini">Không có học viên nào ghi điểm trong mùa này.</div>`;
+    return `
+      <div class="season-history-card">
+        <div class="season-history-head">
+          <b>🏆 ${esc(s.label || getSeasonLabel(s.seasonId))}</b>
+          <span>${winners.length ? `Top ${winners.length} mùa giải` : "Đã kết thúc"}</span>
+        </div>
+        ${body}
+      </div>`;
+  }).join("");
+
+  root.innerHTML = `${recordBanner}<div class="season-history-list">${cardsHtml}</div>`;
+}
+
 function renderRankMarkup(entries, meta = {}) {
+  if (activeRankTab === "history") {
+    renderSeasonHistoryMarkup(entries, meta);
+    return;
+  }
   const root = $("#rankRoot");
   if (!root) return;
   const cloud = window.SuQuestCloud?.getSummary?.() || { signedIn: false, uid: "" };
@@ -7576,7 +7981,7 @@ function renderRankMarkup(entries, meta = {}) {
     ? `<div class="rank-signin-banner">
          <div class="rank-signin-copy">
            <b>Đăng nhập để ghi tên lên bảng xếp hạng!</b>
-           <span>Tạo tài khoản nhanh không cần email để đồng bộ tiến độ và đua top mỗi tháng.</span>
+           <span>Tạo tài khoản nhanh không cần email để đồng bộ tiến độ và đua Top 3 mỗi 2 tuần.</span>
          </div>
          <button type="button" class="primary small" data-auth-open="login">Đăng nhập / Tạo tài khoản</button>
        </div>`
@@ -7595,7 +8000,7 @@ function renderRankMarkup(entries, meta = {}) {
   const list = Array.isArray(entries) ? entries.slice(0, 20) : [];
   if (!list.length) {
     const emptyText = isSeason
-      ? `Chưa có ai ghi điểm trong ${getSeasonLabel()}. Hãy hoàn thành bài học hoặc thử thách để trở thành người dẫn đầu!`
+      ? `${getSeasonLabel()} đang diễn ra (còn ${getSeasonDaysLeft()} ngày). Hãy hoàn thành bài học, thử thách hoặc nhiệm vụ ngày để mở màn Top 3 mùa giải!`
       : `Chưa có dữ liệu xếp hạng. Hãy đăng nhập và bắt đầu học để mở màn bảng vàng nhé!`;
     root.innerHTML = `${signInBanner}<div class="panel empty-state"><div class="big">🏅</div><h3>Bảng xếp hạng đang trống</h3><p>${esc(emptyText)}</p></div>`;
     return;
@@ -7610,6 +8015,7 @@ function renderRankMarkup(entries, meta = {}) {
     const isMe = !!myUid && u.ownerId === myUid;
     const xpVal = isSeason ? u.seasonXp : u.xp;
     const tInfo = resolvePublicTitleInfo(u.equippedTitle, u.level);
+    const trophyHtml = buildTrophyChipsHtml(u.seasonTop1, u.seasonTop3);
     return `
       <div class="podium-card pos-${pos} ${isMe ? "is-me" : ""}">
         <div class="podium-medal" aria-label="Hạng ${pos}">${medals[idx]}</div>
@@ -7617,6 +8023,7 @@ function renderRankMarkup(entries, meta = {}) {
         <div class="podium-copy">
           <div class="podium-name">${esc(u.displayName || "User")}${isMe ? ` <span class="rank-me-chip">Bạn</span>` : ""}</div>
           <span class="rank-title-tag ${tInfo.tierClass}">${tInfo.icon} ${esc(tInfo.title)}</span>
+          ${trophyHtml ? `<div style="margin-top:4px">${trophyHtml}</div>` : ""}
         </div>
         <div class="podium-score-wrap">
           <div class="podium-score">${formatXpNumber(xpVal)} XP</div>
@@ -7636,6 +8043,7 @@ function renderRankMarkup(entries, meta = {}) {
            const isMe = !!myUid && u.ownerId === myUid;
            const xpVal = isSeason ? u.seasonXp : u.xp;
            const tInfo = resolvePublicTitleInfo(u.equippedTitle, u.level);
+           const trophyHtml = buildTrophyChipsHtml(u.seasonTop1, u.seasonTop3);
            return `
              <div class="rank-row ${isMe ? "is-me" : ""}">
                <div class="rank-num">#${pos}</div>
@@ -7644,6 +8052,7 @@ function renderRankMarkup(entries, meta = {}) {
                  <div class="rank-user-name-row">
                    <span class="rank-user-name">${esc(u.displayName || "User")}</span>
                    ${isMe ? `<span class="rank-me-chip">Bạn</span>` : ""}
+                   ${trophyHtml}
                  </div>
                  <span class="rank-title-tag ${tInfo.tierClass}">${tInfo.icon} ${esc(tInfo.title)}</span>
                </div>
@@ -7669,6 +8078,8 @@ function renderRankMarkup(entries, meta = {}) {
       const myLv = getLevelInfo(state.xp);
       const myTitle = getEquippedTitleInfo(state.xp);
       const myXp = isSeason ? (state.seasonId === getCurrentSeasonId() ? state.seasonXp : 0) : state.xp;
+      const myStats = getSeasonStats(state);
+      const myTrophyHtml = buildTrophyChipsHtml(myStats.top1Count, myStats.top3Count);
       const posBadge = myPosIdx >= 0 ? `Hạng #${myPosIdx + 1}` : "Ngoài Top 20";
       myFooterHtml = `
         <div class="rank-pinned-me">
@@ -7678,6 +8089,7 @@ function renderRankMarkup(entries, meta = {}) {
             <div class="rank-user-name-row">
               <span class="rank-user-name">${esc(normalizeDisplayName(state.displayName))}</span>
               <span class="rank-me-chip">Bạn</span>
+              ${myTrophyHtml}
             </div>
             <span class="rank-title-tag ${myTitle.tierClass}">${myTitle.icon} ${esc(myTitle.title)}</span>
           </div>
@@ -7695,7 +8107,28 @@ function renderRankMarkup(entries, meta = {}) {
 async function renderRank(opts = {}) {
   renderRankHeaderMeta();
   if (opts.skipFetch) return;
-  const cached = window.SuQuestCloud?.getLeaderboardCache?.(activeRankTab);
+  if (window.SuQuestCloud?.settlePreviousSeasonIfNeeded) {
+    window.SuQuestCloud.settlePreviousSeasonIfNeeded().catch(() => {});
+  }
+  const requestedTab = activeRankTab;
+  if (requestedTab === "history") {
+    const cachedHist = window.SuQuestCloud?.getLeaderboardCache?.("history");
+    if (cachedHist && !opts.force) {
+      renderSeasonHistoryMarkup(cachedHist.items, { fetchedAt: cachedHist.fetchedAt });
+      return;
+    }
+    renderSeasonHistoryMarkup([], { loading: true });
+    if (!window.SuQuestCloud?.fetchSeasonHistory) {
+      renderSeasonHistoryMarkup([], { error: "Đang khởi tạo kết nối lịch sử mùa giải. Vui lòng thử lại sau vài giây." });
+      return;
+    }
+    const res = await window.SuQuestCloud.fetchSeasonHistory({ force: !!opts.force });
+    if (requestedTab !== activeRankTab) return;
+    if (res.ok) renderSeasonHistoryMarkup(res.items, { fetchedAt: res.fetchedAt });
+    else renderSeasonHistoryMarkup([], { error: res.error || "Không thể tải lịch sử mùa giải lúc này." });
+    return;
+  }
+  const cached = window.SuQuestCloud?.getLeaderboardCache?.(requestedTab);
   if (cached && !opts.force) {
     renderRankMarkup(cached.items, { fetchedAt: cached.fetchedAt });
     return;
@@ -7705,7 +8138,6 @@ async function renderRank(opts = {}) {
     renderRankMarkup([], { error: "Đang khởi tạo kết nối dữ liệu xếp hạng. Vui lòng thử lại sau vài giây." });
     return;
   }
-  const requestedTab = activeRankTab;
   const res = await window.SuQuestCloud.fetchLeaderboard(requestedTab, { force: !!opts.force });
   if (requestedTab !== activeRankTab) return;
   if (res.ok) {
@@ -7875,6 +8307,7 @@ function renderStats() {
     { id: "study", label: "Học tập" },
     { id: "habit", label: "Kỷ luật" },
     { id: "exam", label: "Đề thi" },
+    { id: "season", label: "Mùa giải" },
     { id: "unlocked", label: "Đã mở" }
   ];
   const achFiltersEl = $("#achFilters");
@@ -8937,7 +9370,8 @@ document.addEventListener("click", e => {
 
   const rankTabBtn = e.target.closest("[data-rank-tab]");
   if (rankTabBtn) {
-    const nextTab = rankTabBtn.dataset.rankTab === "all" ? "all" : "season";
+    const raw = rankTabBtn.dataset.rankTab;
+    const nextTab = raw === "all" ? "all" : (raw === "history" ? "history" : "season");
     if (nextTab !== activeRankTab) {
       activeRankTab = nextTab;
       AudioManager.playSfx("select");
@@ -9656,7 +10090,8 @@ function getLeaderboardDocRef(uid) {
 }
 
 const LEADERBOARD_CACHE_TTL_MS = 3 * 60 * 1000;
-const leaderboardCache = { season: null, all: null };
+const leaderboardCache = { season: null, all: null, history: null };
+let settleInFlight = false;
 
 function invalidateLeaderboardCache() {
   leaderboardCache.season = null;
@@ -9664,11 +10099,15 @@ function invalidateLeaderboardCache() {
 }
 
 function getLeaderboardCache(tab = "season") {
-  const key = tab === "all" ? "all" : "season";
+  const key = tab === "all" ? "all" : (tab === "history" ? "history" : "season");
   const hit = leaderboardCache[key];
   if (!hit) return null;
   if (Date.now() - hit.fetchedAt > LEADERBOARD_CACHE_TTL_MS) return null;
   return hit;
+}
+
+function getSeasonResultDocRef(seasonId) {
+  return doc(db, "season_results", seasonId);
 }
 
 function buildLeaderboardPayload(uid, pkgState) {
@@ -9678,6 +10117,7 @@ function buildLeaderboardPayload(uid, pkgState) {
   const safeName = normalizeDisplayName(s.displayName).slice(0, 20) || "User";
   const safeAvatar = (typeof s.avatar === "string" && s.avatar.trim() ? s.avatar.trim() : "🧑‍🎓").slice(0, 16);
   const rawTitle = typeof s.equippedTitle === "string" && s.equippedTitle.trim() ? s.equippedTitle.trim().slice(0, 40) : null;
+  const sStats = getSeasonStats(s);
   return {
     ownerId: uid,
     displayName: safeName,
@@ -9687,6 +10127,10 @@ function buildLeaderboardPayload(uid, pkgState) {
     xp: Math.max(0, Math.min(1000000, Math.floor(Number(s.xp) || 0))),
     seasonId: activeSeason,
     seasonXp: s.seasonId === activeSeason ? Math.max(0, Math.min(1000000, Math.floor(Number(s.seasonXp) || 0))) : 0,
+    lastSeasonId: s.lastSeasonId && /^S\d{3,4}$/.test(s.lastSeasonId) ? s.lastSeasonId : null,
+    lastSeasonXp: Math.max(0, Math.min(1000000, Math.floor(Number(s.lastSeasonXp) || 0))),
+    seasonTop1: Math.max(0, Math.min(999, sStats.top1Count)),
+    seasonTop3: Math.max(0, Math.min(999, sStats.top3Count)),
     streak: Math.max(0, Math.min(10000, Math.floor(Number(s.streak) || 0))),
     updatedAt: serverTimestamp()
   };
@@ -9761,6 +10205,120 @@ async function fetchLeaderboard(tab = "season", opts = {}) {
       return { ok: false, error: "Chưa xuất bản Firestore Rules mới cho bảng xếp hạng. Hãy dán tệp firestore.rules mới vào Firebase Console rồi bấm Xuất bản." };
     }
     return { ok: false, error: "Không tải được bảng xếp hạng lúc này. Vui lòng kiểm tra mạng và thử lại." };
+  }
+}
+
+async function fetchSeasonHistory(opts = {}) {
+  if (!opts.force) {
+    const cached = getLeaderboardCache("history");
+    if (cached) return { ok: true, items: cached.items, fetchedAt: cached.fetchedAt };
+  }
+  if (!db || initError) {
+    return { ok: false, error: "Chưa kết nối được máy chủ lịch sử mùa giải. Vui lòng kiểm tra mạng và thử lại." };
+  }
+  const path = "season_results";
+  try {
+    const q = query(collection(db, path), orderBy("seasonNum", "desc"), limit(30));
+    const snap = await getDocs(q);
+    const items = snap.docs.map(d => ({ seasonId: d.id, ...d.data() }));
+    const fetchedAt = Date.now();
+    leaderboardCache.history = { items, fetchedAt };
+    return { ok: true, items, fetchedAt };
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, path);
+    if (err?.code === "permission-denied" || String(err?.message || "").includes("permission")) {
+      return { ok: false, error: "Chưa xuất bản Firestore Rules mới cho Lịch sử mùa giải. Hãy dán tệp firestore.rules mới vào Firebase Console rồi bấm Xuất bản." };
+    }
+    return { ok: false, error: "Không tải được lịch sử mùa giải lúc này. Vui lòng thử lại sau." };
+  }
+}
+
+function toWinnerSnapshot(entry, seasonXpVal) {
+  if (!entry || seasonXpVal < 1) return null;
+  const safeName = normalizeDisplayName(entry.displayName).slice(0, 20) || "User";
+  const safeAvatar = (typeof entry.avatar === "string" && entry.avatar.trim() ? entry.avatar.trim() : "🧑‍🎓").slice(0, 16);
+  const rawTitle = typeof entry.equippedTitle === "string" && entry.equippedTitle.trim() ? entry.equippedTitle.trim().slice(0, 40) : null;
+  return {
+    ownerId: String(entry.ownerId || "").slice(0, 128),
+    displayName: safeName,
+    avatar: safeAvatar,
+    equippedTitle: rawTitle,
+    xp: Math.max(1, Math.min(1000000, Math.floor(Number(seasonXpVal) || 0))),
+    level: Math.max(1, Math.min(999, Math.floor(Number(entry.level) || 1)))
+  };
+}
+
+async function settlePreviousSeasonIfNeeded() {
+  if (!db || !currentUser || initError || settleInFlight) return;
+  const currentNum = getCurrentSeasonNum();
+  if (currentNum <= 1) return; // Season 1 is still active, nothing to settle yet
+  const prevNum = currentNum - 1;
+  const prevId = getSeasonIdForNum(prevNum);
+  const meta = readMeta();
+  if (meta.settledSeasonId === prevId) return;
+
+  settleInFlight = true;
+  try {
+    const resRef = getSeasonResultDocRef(prevId);
+    const snap = await getDoc(resRef);
+    let resultData = null;
+
+    if (snap.exists()) {
+      resultData = { seasonId: snap.id, ...snap.data() };
+    } else {
+      // First signed-in player after season ends archives Top 3 into write-once season_results/{prevId}
+      const [byXp, bySeasonXp] = await Promise.all([
+        getDocs(query(collection(db, "leaderboard"), orderBy("xp", "desc"), limit(50))),
+        getDocs(query(collection(db, "leaderboard"), orderBy("seasonXp", "desc"), limit(50)))
+      ]);
+      const merged = new Map();
+      [byXp, bySeasonXp].forEach(s => s.docs.forEach(d => merged.set(d.id, { ownerId: d.id, ...d.data() })));
+
+      const ranked = [];
+      merged.forEach(entry => {
+        const sXp = entry.seasonId === prevId
+          ? (Number(entry.seasonXp) || 0)
+          : (entry.lastSeasonId === prevId ? (Number(entry.lastSeasonXp) || 0) : 0);
+        if (sXp > 0) ranked.push({ entry, sXp });
+      });
+      ranked.sort((a, b) => b.sXp - a.sXp || (Number(b.entry.xp) || 0) - (Number(a.entry.xp) || 0) || (Number(b.entry.streak) || 0) - (Number(a.entry.streak) || 0));
+
+      const payload = {
+        seasonId: prevId,
+        seasonNum: prevNum,
+        label: getSeasonLabel(prevId).slice(0, 60),
+        winner1: ranked[0] ? toWinnerSnapshot(ranked[0].entry, ranked[0].sXp) : null,
+        winner2: ranked[1] ? toWinnerSnapshot(ranked[1].entry, ranked[1].sXp) : null,
+        winner3: ranked[2] ? toWinnerSnapshot(ranked[2].entry, ranked[2].sXp) : null,
+        finalizedBy: currentUser.uid,
+        finalizedAt: serverTimestamp()
+      };
+
+      try {
+        await setDoc(resRef, payload);
+        leaderboardCache.history = null;
+        resultData = payload;
+      } catch (writeErr) {
+        // Another user may have written the immutable snapshot first
+        const retrySnap = await getDoc(resRef).catch(() => null);
+        if (retrySnap && retrySnap.exists()) {
+          resultData = { seasonId: retrySnap.id, ...retrySnap.data() };
+        }
+      }
+    }
+
+    if (resultData) {
+      writeMeta({ settledSeasonId: prevId });
+      const rewarded = window.SuQuestRecordSeasonReward?.(resultData);
+      if (rewarded) {
+        scheduleCloudSync();
+      }
+    }
+  } catch (err) {
+    // Non-blocking: will retry next time user opens Xếp hạng (e.g. after publishing new rules)
+    console.warn("Chưa chốt được mùa giải trước:", err?.code || err?.message);
+  } finally {
+    settleInFlight = false;
   }
 }
 
@@ -10197,6 +10755,8 @@ window.SuQuestCloud = {
   logout,
   resolveConflict,
   fetchLeaderboard,
+  fetchSeasonHistory,
+  settlePreviousSeasonIfNeeded,
   getLeaderboardCache,
   removeLeaderboardEntry
 };
