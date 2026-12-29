@@ -4377,7 +4377,7 @@ body.winter-theme-active .season-empty-mini { color: #a7c5df; }
 <div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modalContent"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="su-quest-data.js?v=3.3.2-e3"></script>
+<script src="su-quest-data.js?v=3.3.2-e5"></script>
 <script>
 "use strict";
 
@@ -7999,10 +7999,25 @@ function renderRankMarkup(entries, meta = {}) {
 
   const list = Array.isArray(entries) ? entries.slice(0, 20) : [];
   if (!list.length) {
-    const emptyText = isSeason
-      ? `${getSeasonLabel()} đang diễn ra (còn ${getSeasonDaysLeft()} ngày). Hãy hoàn thành bài học, thử thách hoặc nhiệm vụ ngày để mở màn Top 3 mùa giải!`
-      : `Chưa có dữ liệu xếp hạng. Hãy đăng nhập và bắt đầu học để mở màn bảng vàng nhé!`;
-    root.innerHTML = `${signInBanner}<div class="panel empty-state"><div class="big">🏅</div><h3>Bảng xếp hạng đang trống</h3><p>${esc(emptyText)}</p></div>`;
+    const mySeasonXp = state.seasonId === getCurrentSeasonId() ? Math.max(0, Math.floor(Number(state.seasonXp) || 0)) : 0;
+    const writeErr = window.SuQuestCloud?.getLastLeaderboardWriteError?.() || "";
+    if (isSeason && cloud.signedIn && writeErr === "permission-denied") {
+      root.innerHTML = `${signInBanner}<div class="panel empty-state"><div class="big">🔒</div><h3>Chưa thể ghi điểm lên bảng mùa mới</h3><p>Firestore Rules trên Firebase Console chưa được cập nhật cho định dạng mùa 2 tuần mới (${esc(getCurrentSeasonId())}). Hãy dán tệp <b>firestore.rules</b> mới vào Firebase Console rồi bấm <b>Xuất bản (Publish)</b>, sau đó bấm <b>Làm mới</b>.</p><button type="button" class="primary small" data-rank-refresh>↻ Đồng bộ &amp; Làm mới</button></div>`;
+      return;
+    }
+    let emptyHtml = "";
+    if (isSeason) {
+      if (cloud.signedIn && mySeasonXp > 0) {
+        emptyHtml = `<div class="panel empty-state"><div class="big">⏳</div><h3>Điểm mùa của bạn chưa đồng bộ xong</h3><p>Bạn đang có <b>${formatXpNumber(mySeasonXp)} XP</b> trong ${esc(getSeasonLabel())}. Bấm nút dưới đây để đồng bộ ngay lên bảng xếp hạng nhé!</p><button type="button" class="primary small" data-rank-refresh>↻ Đồng bộ &amp; Làm mới</button></div>`;
+      } else if (cloud.signedIn && mySeasonXp === 0) {
+        emptyHtml = `<div class="panel empty-state"><div class="big">🏅</div><h3>Chưa có ai ghi điểm trong ${esc(getSeasonLabel(getCurrentSeasonId(), false))}</h3><p>Bạn hiện có <b>0 XP mùa này</b> (XP tổng cũ <b>${formatXpNumber(state.xp)} XP</b> chỉ tính ở tab Tổng hợp). Còn ${getSeasonDaysLeft()} ngày — hoàn thành 1 bài học hoặc thử thách để mở màn Top 3 ngay!</p><button type="button" class="primary small" data-back="home">Vào lộ trình học →</button></div>`;
+      } else {
+        emptyHtml = `<div class="panel empty-state"><div class="big">🏅</div><h3>Bảng xếp hạng đang trống</h3><p>${esc(`${getSeasonLabel()} đang diễn ra (còn ${getSeasonDaysLeft()} ngày). Hãy hoàn thành bài học, thử thách hoặc nhiệm vụ ngày để mở màn Top 3 mùa giải!`)}</p></div>`;
+      }
+    } else {
+      emptyHtml = `<div class="panel empty-state"><div class="big">🏅</div><h3>Bảng xếp hạng đang trống</h3><p>Chưa có dữ liệu xếp hạng. Hãy đăng nhập và bắt đầu học để mở màn bảng vàng nhé!</p></div>`;
+    }
+    root.innerHTML = `${signInBanner}${emptyHtml}`;
     return;
   }
 
@@ -8137,6 +8152,9 @@ async function renderRank(opts = {}) {
   if (!window.SuQuestCloud?.fetchLeaderboard) {
     renderRankMarkup([], { error: "Đang khởi tạo kết nối dữ liệu xếp hạng. Vui lòng thử lại sau vài giây." });
     return;
+  }
+  if (opts.force && window.SuQuestCloud?.syncLeaderboardNow) {
+    await window.SuQuestCloud.syncLeaderboardNow();
   }
   const res = await window.SuQuestCloud.fetchLeaderboard(requestedTab, { force: !!opts.force });
   if (requestedTab !== activeRankTab) return;
@@ -10136,6 +10154,8 @@ function buildLeaderboardPayload(uid, pkgState) {
   };
 }
 
+let lastLeaderboardWriteError = null;
+
 async function syncLeaderboardEntry(uid, pkgState) {
   if (!db || !uid) return false;
   const s = normalizeProgressState(pkgState || state);
@@ -10143,20 +10163,32 @@ async function syncLeaderboardEntry(uid, pkgState) {
   try {
     if (s.hideFromLeaderboard) {
       await deleteDoc(getLeaderboardDocRef(uid));
+      lastLeaderboardWriteError = null;
       invalidateLeaderboardCache();
       return true;
     }
     const payload = buildLeaderboardPayload(uid, s);
     await setDoc(getLeaderboardDocRef(uid), payload);
+    lastLeaderboardWriteError = null;
     invalidateLeaderboardCache();
     return true;
   } catch (err) {
+    lastLeaderboardWriteError = err?.code || String(err?.message || "write-failed");
     // Non-blocking: private save stays intact even if leaderboard rules aren't published yet
     if (err?.code !== "not-found") {
       handleFirestoreError(err, OperationType.WRITE, path);
     }
     return false;
   }
+}
+
+async function syncLeaderboardNow() {
+  if (!db || !currentUser || initError) return false;
+  return syncLeaderboardEntry(currentUser.uid, state);
+}
+
+function getLastLeaderboardWriteError() {
+  return lastLeaderboardWriteError;
 }
 
 async function removeLeaderboardEntry() {
@@ -10757,6 +10789,8 @@ window.SuQuestCloud = {
   fetchLeaderboard,
   fetchSeasonHistory,
   settlePreviousSeasonIfNeeded,
+  syncLeaderboardNow,
+  getLastLeaderboardWriteError,
   getLeaderboardCache,
   removeLeaderboardEntry
 };
@@ -10812,9 +10846,10 @@ try {
       } else {
         setStatus("synced", "Đã đồng bộ");
       }
-      if (!readMeta().lbBootstrappedUid || readMeta().lbBootstrappedUid !== user.uid) {
+      const expectedBootstrapKey = `${user.uid}:${getCurrentSeasonId()}`;
+      if (readMeta().lbBootstrappedKey !== expectedBootstrapKey) {
         const okLb = await syncLeaderboardEntry(user.uid, state);
-        if (okLb) writeMeta({ lbBootstrappedUid: user.uid });
+        if (okLb) writeMeta({ lbBootstrappedKey: expectedBootstrapKey });
       }
     } catch (err) {
       if (err?.code === "permission-denied" || String(err?.message || "").includes("permission")) {
