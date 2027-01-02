@@ -4463,7 +4463,7 @@ body.winter-event-ended.home-view:not(.winter-theme-active) #winterSnow { displa
 .ny-milestone.ready .ny-milestone-number { background: #f4dfac; color: #7f5119; }
 .ny-milestone.claimed { border-color: #c2dec9; background: #f4fbf6; }
 .ny-milestone.claimed .ny-milestone-number { background: #d8f0de; color: #2d6f47; }
-.ny-star-guide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ny-star-guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .ny-star-source { border: 1px solid #ead8c2; background: #fdf8f0; border-radius: 15px; padding: 13px; text-align: center; }
 .ny-star-source b { display: block; color: #7c303a; font-size: 17px; margin-bottom: 3px; }
 .ny-star-source strong { display: block; font-size: 12.5px; color: #4b1d29; }
@@ -6150,6 +6150,36 @@ const AudioManager = (() => {
       bassGain: 0.04,
       bellOvertone: true
     },
+    tet: {
+      stepSec: 0.28,
+      chords: [
+        [261.63, 329.63, 392.00],
+        [196.00, 293.66, 392.00],
+        [220.00, 261.63, 329.63],
+        [174.61, 220.00, 261.63],
+        [261.63, 329.63, 392.00],
+        [164.81, 246.94, 329.63],
+        [146.83, 220.00, 293.66],
+        [196.00, 246.94, 392.00]
+      ],
+      bass: [130.81, 98.00, 110.00, 87.31, 130.81, 82.41, 73.42, 98.00],
+      melody: [
+        523.25, 587.33, 659.25, 783.99,
+        659.25, 587.33, 523.25, null,
+        783.99, 880.00, 783.99, 659.25,
+        587.33, null, 659.25, null,
+        523.25, 659.25, 783.99, 1046.50,
+        880.00, 783.99, 659.25, null,
+        587.33, 659.25, 783.99, 659.25,
+        587.33, 523.25, 523.25, null
+      ],
+      type: "triangle",
+      padGain: 0.026,
+      melGain: 0.056,
+      bassGain: 0.042,
+      bellOvertone: true,
+      tetPerc: true
+    },
     victory: {
       stepSec: 0.31,
       chords: [
@@ -6254,7 +6284,7 @@ const AudioManager = (() => {
   function scheduleBgmStep(trackName, bus, step, when) {
     const spec = TRACKS[trackName];
     if (!spec || !ctx || !bus) return;
-    const chordIdx = Math.floor((step % 16) / 4);
+    const chordIdx = Math.floor(step / 4) % spec.chords.length;
     const dur = spec.stepSec;
 
     if (step % 4 === 0) {
@@ -6307,6 +6337,32 @@ const AudioManager = (() => {
         attack: 0.004,
         endFreq: 720
       });
+    }
+    if (spec.tetPerc) {
+      if (step % 8 === 0) {
+        tone(bus, 118, when, 0.16, {
+          type: "sine",
+          gain: 0.048,
+          attack: 0.006,
+          endFreq: 56
+        });
+      }
+      if (step % 4 === 2) {
+        tone(bus, 880, when, 0.042, {
+          type: "triangle",
+          gain: 0.015,
+          attack: 0.003,
+          endFreq: 640,
+          filterFreq: 1900
+        });
+      }
+      if (step % 16 === 14) {
+        tone(bus, 1174.66, when, 0.065, {
+          type: "sine",
+          gain: 0.014,
+          attack: 0.003
+        });
+      }
     }
   }
 
@@ -6388,15 +6444,22 @@ const AudioManager = (() => {
     if (typeof opts.celebrating === "boolean") resultCelebrating = opts.celebrating;
     else if (viewName !== "result") resultCelebrating = false;
 
-    if (viewName === "event") return "noel";
+    const hasNyTheme = !!(nyThemePreview || (state.newYearData?.equippedTheme && state.newYearData.equippedTheme !== "default" && state.newYearData.ownedThemes?.includes(state.newYearData.equippedTheme)));
+    const hasWinterTheme = !!(winterPreviewOpen || (winterData?.themeOwned && winterData?.themeEquipped));
+
+    if (viewName === "event") {
+      return winterIsOpen() ? "noel" : "tet";
+    }
     if (viewName === "lesson") return "none";
     if (viewName === "library") return "study";
     if (viewName === "quiz") return "challenge";
     if (viewName === "result") {
       if (resultCelebrating) return "victory";
-      return (winterData.themeEquipped || winterPreviewOpen) ? "noel" : "default";
+      if (hasNyTheme) return "tet";
+      return hasWinterTheme ? "noel" : "default";
     }
-    return (winterData.themeEquipped || winterPreviewOpen) ? "noel" : "default";
+    if (hasNyTheme) return "tet";
+    return hasWinterTheme ? "noel" : "default";
   }
 
   function syncBgmForView(viewName, opts = {}) {
@@ -8652,13 +8715,19 @@ function submitMockExam(autoSubmitted = false) {
     lastAt: new Date().toISOString(),
     attempts: (prev?.attempts || 0) + 1
   };
-  const xpBonus = Math.max(10, Math.round(totalPoints * 4));
+  const xpBonus = Math.round(totalPoints * 10);
   const questHints = [
     ...addStudyXp(xpBonus),
     ...recordQuestEvent("challengeOrMock", 1)
   ];
+  recordStudy();
   checkProgressionUnlocks();
-  save();
+  let earnedSparkles = 0;
+  if (typeof isNewYearEventActive === "function" && isNewYearEventActive() && xpBonus > 0) {
+    earnedSparkles = awardStarPoints("mock", xpBonus);
+  } else {
+    save();
+  }
   updateTop();
   if (questHints.length) {
     toast(`Xong nhiệm vụ ngày: ${questHints[0]}! Vào Thử thách để nhận thưởng.`);
@@ -8675,6 +8744,7 @@ function submitMockExam(autoSubmitted = false) {
     totalPoints,
     elapsedSec,
     xpBonus,
+    earnedSparkles,
     bestScore: state.mockExamResults[st.exam.id].bestScore
   };
   mockExamReviewFilter = "all";
@@ -8757,7 +8827,7 @@ function renderMockExamResult() {
     <div class="exam-score-hero">
       <div class="eyebrow">${esc(rep.exam.code || "ĐỀ THI THỬ")} · KẾT QUẢ BÀI THI</div>
       <div class="exam-score-big">${formatScoreVn(rep.totalPoints)} <small>/ 10 điểm</small></div>
-      <p class="muted" style="margin:6px 0 0">${rep.autoSubmitted ? "Hết giờ làm bài · " : ""}Hoàn thành trong <b>${formatExamTimer(rep.elapsedSec)}</b> · Thưởng <b>+${rep.xpBonus} XP</b></p>
+      <p class="muted" style="margin:6px 0 0">${rep.autoSubmitted ? "Hết giờ làm bài · " : ""}Hoàn thành trong <b>${formatExamTimer(rep.elapsedSec)}</b> · Thưởng <b>+${rep.xpBonus} XP</b>${rep.earnedSparkles > 0 ? ` · <b>+${formatSparkleCount(rep.earnedSparkles)} ✦ Sao pháo hoa</b>` : ""}</p>
       <div class="exam-breakdown-grid">
         <div class="exam-stat-tile"><strong>${rep.p1Correct}/${rep.p1Details.length} câu · ${formatScoreVn(rep.p1Points)}đ</strong><span>Phần I (0,25đ/câu)</span></div>
         <div class="exam-stat-tile"><strong>${formatScoreVn(rep.p2Points)} / 4đ</strong><span>Phần II (Đúng/Sai 4 ý)</span></div>
@@ -8869,6 +8939,10 @@ function syncAudioUI() {
   const winterMusicBtn = $("[data-winter-action='music']");
   if (winterMusicBtn) {
     winterMusicBtn.textContent = audioSettings.bgmEnabled ? "🔇 Tắt nhạc nền" : "🎵 Bật nhạc Noel";
+  }
+  const nyMusicBtn = $("[data-ny-action='music']");
+  if (nyMusicBtn) {
+    nyMusicBtn.textContent = audioSettings.bgmEnabled ? "🔇 Tắt nhạc Tết" : "🎵 Bật nhạc Tết";
   }
 }
 
@@ -10117,6 +10191,7 @@ function previewNewYearTheme(key) {
   syncNewYearPreviewBanner();
   renderHome();
   showView("home");
+  AudioManager.syncCurrentViewTrack();
   toast("Đang xem thử giao diện. Nhấn \"Kết thúc xem thử\" để quay lại sự kiện!");
 }
 
@@ -10133,6 +10208,7 @@ function cancelNewYearThemePreview() {
     renderHome();
     showView("home");
   }
+  AudioManager.syncCurrentViewTrack();
   toast("Đã kết thúc xem thử và trở về giao diện sự kiện.");
 }
 
@@ -10401,12 +10477,15 @@ function renderNewYearHome() {
   root.innerHTML = `<div class="ny-page">
     <div class="ny-topline">
       <button type="button" class="soft-btn small" data-ny-action="back">← Trở về lộ trình</button>
-      <div class="ny-currency"><span class="ny-firework-star">✦</span> <b>${formatSparkleCount(ny.sparkles)}</b> Sao pháo hoa</div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <button type="button" class="soft-btn small" data-ny-action="music">${audioSettings.bgmEnabled ? "🔇 Tắt nhạc Tết" : "🎵 Bật nhạc Tết"}</button>
+        <div class="ny-currency"><span class="ny-firework-star">✦</span> <b>${formatSparkleCount(ny.sparkles)}</b> Sao pháo hoa</div>
+      </div>
     </div>
     <section class="ny-hero">
       <div class="ny-kicker">✦ THÀNH PHỐ SỬ QUEST · TẾT ĐINH MÙI 2027</div>
       <h1>Lễ Hội Ánh Sáng<br>Thành Phố Sử Quest ✨</h1>
-      <p>Khi màn đêm giao thừa buông xuống, ${totalCount} công trình biểu tượng của <b>Thành phố Sử Quest</b> đang chờ từng tia sáng tri thức. Hoàn thành bài học, ôn lỗi sai hoặc luyện 10 câu ngẫu nhiên để gom đủ <b>${maxCost} Sao pháo hoa</b> và thắp sáng cả thành phố!</p>
+      <p>Khi màn đêm giao thừa buông xuống, ${totalCount} công trình biểu tượng của <b>Thành phố Sử Quest</b> đang chờ từng tia sáng tri thức. Hoàn thành bài học, làm đề thi thử, ôn lỗi sai hoặc luyện 10 câu ngẫu nhiên để gom đủ <b>${maxCost} Sao pháo hoa</b> và thắp sáng cả thành phố!</p>
       <div class="ny-countdown">⏳ Còn lại <b data-ny-countdown>${newYearCountdownText()}</b></div>
     </section>
     <div class="ny-metrics">
@@ -10430,13 +10509,14 @@ function renderNewYearHome() {
         <h3><span class="ny-firework-star">✦</span> Cách thu thập Sao pháo hoa</h3>
         <span class="ny-event-badge">KHÔNG GIỚI HẠN LƯỢT</span>
       </div>
-      <p class="ny-panel-intro">Sao pháo hoa được cộng tự động sau mỗi lượt học hoàn thành hợp lệ (theo công thức XP nhận được ÷ 10).</p>
+      <p class="ny-panel-intro">Sao pháo hoa được cộng tự động sau mỗi lượt học và đề thi hoàn thành hợp lệ (theo công thức XP nhận được ÷ 10).</p>
       <div class="ny-star-guide">
         <div class="ny-star-source"><b>XP ÷ 10 <span class="ny-firework-star">✦</span></b><strong>📖 Bài học</strong><span>Hoàn thành bài học đạt ≥ 65%</span></div>
+        <div class="ny-star-source"><b>XP ÷ 10 <span class="ny-firework-star">✦</span></b><strong>📝 Đề thi thử</strong><span>100 XP cho bài 10 điểm (10 ✦)</span></div>
         <div class="ny-star-source"><b>XP ÷ 10 <span class="ny-firework-star">✦</span></b><strong>🔁 Ôn lỗi sai</strong><span>Hoàn thành một lượt ôn lỗi sai</span></div>
         <div class="ny-star-source"><b>XP ÷ 10 <span class="ny-firework-star">✦</span></b><strong>🎲 Ngẫu nhiên 10 câu</strong><span>Hoàn thành lượt ôn tập tổng hợp</span></div>
       </div>
-      <p class="ny-reward-note" style="margin-top:10px">Ví dụ: nhận được 60 XP trong lượt học → bạn nhận thêm <b>6 Sao pháo hoa</b>.</p>
+      <p class="ny-reward-note" style="margin-top:10px">Ví dụ: đạt 8 điểm ở đề thi thử → nhận <b>80 XP</b> và thêm <b>8 Sao pháo hoa</b>.</p>
     </div>
     <div class="ny-panel">
       <div class="ny-section-head">
@@ -11049,6 +11129,15 @@ document.addEventListener("click", e => {
     AudioManager.playSfx("click");
     if (nyAction.dataset.nyAction === "back") nav("home");
     else if (nyAction.dataset.nyAction === "home") openNewYearEvent();
+    else if (nyAction.dataset.nyAction === "music") {
+      audioSettings.bgmEnabled = !audioSettings.bgmEnabled;
+      saveAudioSettings();
+      AudioManager.unlock().then(() => {
+        AudioManager.applySettingsUpdate();
+        syncAudioUI();
+        toast(audioSettings.bgmEnabled ? "Đã bật giai điệu Xuân năm mới 🎵" : "Đã tắt nhạc nền Tết.");
+      });
+    }
     return;
   }
   const nyLight = e.target.closest("[data-ny-light]");
