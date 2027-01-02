@@ -4129,9 +4129,1072 @@ body.winter-theme-active .season-empty-mini { color: #a7c5df; }
   .season-record-stat strong { font-size: 17px; }
   .season-record-stat span { font-size: 10px; }
 }
+
+/* ==========================================================================
+   POST-WINTER TRANSITION: hide event promo/hat/default snow after WINTER_END
+   (owned Winter avatars & Winter Blue Dream theme remain usable permanently)
+   ========================================================================== */
+body.winter-event-ended .winter-poster,
+body.winter-event-ended .brand-hat { display: none !important; }
+body.winter-event-ended.home-view:not(.winter-theme-active) #winterSnow { display: none !important; }
+
+/* ==========================================================================
+   NEW YEAR FESTIVAL 2027: THÀNH PHỐ SỬ QUEST (POSTER + STARLIGHT CITY)
+   ========================================================================== */
+.ny-poster {
+  cursor: pointer;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 248px;
+  gap: 18px;
+  align-items: center;
+  min-height: 232px;
+  margin: 0 0 22px;
+  padding: 26px 30px;
+  border: 1px solid rgba(247, 214, 152, .48);
+  border-radius: 26px;
+  color: #fff8ef;
+  background:
+    radial-gradient(circle at 84% 22%, rgba(245, 206, 128, .28), transparent 30%),
+    radial-gradient(circle at 10% 95%, rgba(196, 86, 88, .24), transparent 36%),
+    linear-gradient(124deg, #3c1020 0%, #681c31 38%, #8b2e3d 72%, #a25b49 100%);
+  box-shadow: 0 16px 36px rgba(56, 14, 28, .22), inset 0 1px 0 rgba(255, 232, 182, .25);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.ny-poster:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 42px rgba(56, 14, 28, .28), inset 0 1px 0 rgba(255, 232, 182, .35);
+}
+.ny-poster:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 9px;
+  border-radius: 19px;
+  border: 1px solid rgba(245, 216, 160, .18);
+  pointer-events: none;
+}
+.ny-poster:after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  opacity: .22;
+  background-image:
+    radial-gradient(#ffe6b8 1.1px, transparent 1.8px),
+    radial-gradient(#fff6e2 1px, transparent 1.6px);
+  background-size: 46px 46px, 74px 74px;
+  background-position: 0 0, 22px 17px;
+  pointer-events: none;
+}
+.ny-poster-copy { position: relative; z-index: 2; max-width: 660px; }
+.ny-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 950;
+  letter-spacing: 1.7px;
+  color: #f4d695;
+  text-transform: uppercase;
+}
+.ny-poster h2 {
+  font-size: clamp(25px, 3.6vw, 37px);
+  line-height: 1.1;
+  letter-spacing: -.8px;
+  margin: 8px 0 10px;
+  color: #fffaf2;
+  text-shadow: 0 2px 16px rgba(32, 6, 16, .28);
+}
+.ny-poster p {
+  margin: 0 0 14px;
+  color: #f2dfd5;
+  font-size: 13.5px;
+  line-height: 1.5;
+  max-width: 530px;
+}
+.ny-poster-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.ny-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 1px solid rgba(246, 214, 152, .32);
+  border-radius: 12px;
+  background: rgba(255, 244, 224, .11);
+  backdrop-filter: blur(4px);
+  font-size: 11.5px;
+  font-weight: 850;
+  color: #fff2d8;
+}
+.ny-poster-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  min-height: 40px;
+  border-radius: 13px;
+  font-size: 13px;
+  font-weight: 950;
+  color: #4f1727;
+  background: linear-gradient(135deg, #fbe8be, #e9be71);
+  box-shadow: 0 4px 0 #946331, 0 8px 20px rgba(24, 6, 14, .22);
+  transition: filter .15s, transform .15s;
+}
+.ny-poster:hover .ny-poster-cta { filter: brightness(1.04); }
+.ny-poster-art {
+  position: relative;
+  min-height: 174px;
+  display: grid;
+  place-items: center;
+}
+.ny-poster-orb {
+  position: relative;
+  width: 142px;
+  height: 142px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 35% 24%, #fff8e3 0%, #f1ca7e 44%, #a85046 88%);
+  border: 2px solid rgba(255, 238, 198, .78);
+  box-shadow:
+    0 0 0 12px rgba(246, 212, 148, .1),
+    0 0 0 24px rgba(246, 212, 148, .05),
+    0 12px 34px rgba(32, 6, 14, .32);
+  color: #5a1a2a;
+}
+.ny-poster-orb b {
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 1000;
+  letter-spacing: -1.5px;
+}
+.ny-poster-orb span {
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 2px;
+  color: #6b2535;
+}
+.ny-poster-burst {
+  position: absolute;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 4deg, rgba(255, 236, 184, .9) 0 1.8deg, transparent 2.4deg 16deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 8px, #000 10px 32px, transparent 41px);
+  mask: radial-gradient(circle, transparent 0 8px, #000 10px 32px, transparent 41px);
+  animation: nyRotate 22s linear infinite;
+  opacity: .72;
+}
+.ny-poster-burst.one { top: 2px; right: 2px; }
+.ny-poster-burst.two { bottom: 2px; left: 2px; width: 58px; height: 58px; opacity: .56; animation-direction: reverse; }
+.ny-poster-skyline {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  opacity: .42;
+  pointer-events: none;
+}
+.ny-poster-skyline i {
+  display: block;
+  width: 10px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, #f6d390, #7e2b3b);
+}
+@keyframes nyRotate { to { transform: rotate(360deg); } }
+
+/* Event Page Shell */
+.ny-page { max-width: 1000px; margin: 0 auto; }
+.ny-topline { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.ny-currency {
+  display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 14px; padding: 9px 14px;
+  background: #fdf3dc; border: 1px solid #ead19a;
+  color: #70481a; font-size: 13px; font-weight: 950;
+}
+.ny-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  border-radius: 25px; padding: 26px 28px; color: #fff8ef;
+  background:
+    radial-gradient(circle at 86% 18%, rgba(246, 206, 130, .26), transparent 30%),
+    linear-gradient(125deg, #3e1121, #752236 52%, #a65c4a);
+  box-shadow: 0 14px 30px rgba(68, 20, 34, .18);
+  border: 1px solid rgba(246, 214, 152, .35);
+}
+.ny-hero:after {
+  content: "2027";
+  position: absolute; right: 2%; bottom: -40px; z-index: -1;
+  font-size: clamp(84px, 16vw, 156px); font-weight: 1000; letter-spacing: -7px;
+  color: rgba(255, 229, 178, .09);
+}
+.ny-hero h1 { position: relative; z-index: 1; font-size: clamp(24px, 3.6vw, 35px); line-height: 1.15; margin: 7px 0 9px; color: #fffaf2; }
+.ny-hero p { position: relative; z-index: 1; color: #f3dfd5; font-size: 13.5px; line-height: 1.55; max-width: 710px; margin: 0; }
+.ny-hero .ny-countdown { margin-top: 13px; }
+.ny-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+.ny-metric { border: 1px solid #eadcd3; background: #fffdf9; border-radius: 17px; padding: 13px; text-align: center; box-shadow: 0 4px 12px rgba(68, 24, 34, .04); }
+.ny-metric .metric-icon { font-size: 22px; }
+.ny-metric b { display: block; font-size: 20px; margin: 3px 0; color: #6f2234; font-variant-numeric: tabular-nums; }
+.ny-metric span { font-size: 10px; color: #84696d; font-weight: 850; letter-spacing: .4px; }
+.ny-panel {
+  background: #fffdf9; border: 1px solid #eadcd3; border-radius: 22px;
+  padding: 20px; margin: 14px 0;
+  box-shadow: 0 6px 20px rgba(72, 28, 38, .05);
+}
+.ny-panel h3 { margin: 0; font-size: 17px; color: #4a1c28; }
+.ny-panel-intro { font-size: 12.5px; color: #75585e; margin: 6px 0 13px; line-height: 1.5; }
+.ny-section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.ny-event-badge {
+  display: inline-flex; align-items: center; border-radius: 20px;
+  padding: 5px 10px; background: #fbedcc; color: #734b19;
+  border: 1px solid #ead19a; font-size: 10px; font-weight: 950; letter-spacing: .4px;
+}
+.ny-event-progress { height: 11px; background: #eee3dc; border-radius: 30px; overflow: hidden; margin-top: 8px; }
+.ny-event-progress span { height: 100%; display: block; background: linear-gradient(90deg, #a63448, #e6b85c); border-radius: 30px; transition: width .35s; }
+.ny-reward-note { font-size: 12px; color: #745b5f; line-height: 1.5; margin: 8px 0 0; }
+.ny-firework-star { font-family: Georgia, serif; font-weight: 1000; color: #d89b32; text-shadow: 0 0 8px rgba(232, 180, 76, .42); display: inline-block; line-height: 1; }
+
+/* Starlight City Panorama */
+.ny-city-frame { border: 1px solid rgba(242, 206, 138, .48); border-radius: 24px; overflow: hidden; background: #2d0e1e; box-shadow: 0 14px 32px rgba(20, 6, 18, .28); margin-top: 14px; }
+.ny-city-viewport {
+  width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scroll-behavior: auto !important;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y;
+}
+.ny-city-viewport::-webkit-scrollbar { display: none; }
+.ny-city-panorama {
+  position: relative; width: 1220px; height: 420px; overflow: hidden; isolation: isolate; color: #fff2d8;
+  background: linear-gradient(180deg, #280a1c 0%, #571936 42%, #8e3546 74%, #c6855c 100%);
+}
+.ny-city-panorama.style-midnight {
+  background: linear-gradient(180deg, #070d24 0%, #171d46 42%, #3f2b62 76%, #74507a 100%);
+}
+.ny-panorama-sky { position: absolute; inset: 0; background: radial-gradient(ellipse at 52% 88%, rgba(248, 210, 140, .28), transparent 42%), radial-gradient(circle at 18% 48%, rgba(235, 168, 128, .1), transparent 28%); pointer-events: none; }
+.ny-panorama-stars { position: absolute; inset: 0; opacity: .62; background-image: radial-gradient(#ffe8bf 1.5px, transparent 2.5px), radial-gradient(rgba(255,255,255,.72) 1.1px, transparent 2.2px); background-size: 149px 117px, 91px 83px; background-position: 14px 20px, 53px 9px; pointer-events: none; }
+.ny-panorama-title { position: absolute; top: 24px; left: 36px; z-index: 3; font-size: 24px; letter-spacing: 3px; font-weight: 1000; color: #fbe6be; text-shadow: 0 2px 12px rgba(24, 6, 14, .35); }
+.ny-panorama-subtitle { position: absolute; top: 60px; left: 38px; z-index: 3; font-size: 11px; letter-spacing: 1.2px; color: rgba(255, 238, 214, .78); font-weight: 850; text-transform: uppercase; }
+.ny-panorama-firework { position: absolute; z-index: 1; font-size: 52px; line-height: 1; color: #f6d796; opacity: .36; text-shadow: 0 0 12px rgba(246, 198, 108, .65); animation: nyPanoramaTwinkle 4.4s ease-in-out infinite; pointer-events: none; }
+.ny-panorama-firework.fw1 { left: 210px; top: 96px; }
+.ny-panorama-firework.fw2 { left: 500px; top: 132px; font-size: 40px; animation-delay: -1.4s; }
+.ny-panorama-firework.fw3 { left: 950px; top: 86px; font-size: 56px; animation-delay: -2.2s; }
+.ny-panorama-firework.fw4 { left: 1270px; top: 150px; font-size: 36px; animation-delay: -.7s; }
+@keyframes nyPanoramaTwinkle { 0%, 100% { transform: scale(.8) rotate(0); opacity: .24; } 50% { transform: scale(1.08) rotate(18deg); opacity: .62; } }
+.ny-panorama-platform { position: absolute; z-index: 2; left: 22px; right: 22px; bottom: 56px; height: 24px; border: 1px solid rgba(250, 224, 170, .58); background: linear-gradient(90deg, #d7a164, #f3d293 50%, #ba7c5d); box-shadow: 0 5px 16px rgba(242, 198, 118, .24); }
+.ny-panorama-waterfront { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 55px; background: linear-gradient(180deg, rgba(64, 24, 38, .18), rgba(44, 16, 28, .55)); border-top: 1px solid rgba(248, 218, 164, .22); }
+.ny-panorama-buildings { position: absolute; z-index: 4; left: 32px; right: 32px; bottom: 82px; height: 305px; display: flex; align-items: flex-end; gap: 28px; justify-content: flex-start; }
+.ny-panorama-building { position: relative; flex: 0 0 108px; height: 100%; border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 3px 0 !important; min-height: 0 !important; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; color: #fff0d0; cursor: pointer; isolation: isolate; }
+.ny-tower-number { position: absolute; top: calc(100% - var(--tower-h, 150px) + 12px); left: 50%; transform: translateX(-50%); z-index: 7; background: rgba(34, 14, 28, .72); border: 1px solid rgba(248, 216, 158, .34); color: #f8dfa9; border-radius: 30px; padding: 2px 7px; font-size: 9px; font-weight: 950; letter-spacing: .8px; }
+.ny-tower-structure { position: relative; display: block; width: var(--tower-w); height: var(--tower-h); flex: 0 0 auto; border: 2px solid rgba(246, 212, 156, .42); border-bottom: 0; border-radius: 14px 14px 2px 2px; background: linear-gradient(90deg, #28152e 0%, #3d1e36 50%, #28152e 100%); transition: background .8s, box-shadow .8s, border-color .8s; }
+.ny-panorama-building:before { content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: var(--tower-h, 150px); width: 0; height: 0; border-left: 30px solid transparent; border-right: 30px solid transparent; border-bottom: 40px solid #d5a668; z-index: 2; transition: filter .7s, border-bottom-color .7s; }
+.ny-panorama-building.tower-style-1:before { border-left-width: 44px; border-right-width: 44px; border-bottom-width: 22px; border-bottom-color: #c5915f; }
+.ny-panorama-building.tower-style-2:before { border: 0; width: 62px; height: 24px; bottom: var(--tower-h, 150px); border-radius: 50% 50% 0 0; background: #c9945f; }
+.ny-panorama-building.tower-style-3:before { border-left-width: 20px; border-right-width: 20px; border-bottom-width: 34px; border-bottom-color: #dfb776; }
+.ny-panorama-building.tower-style-4:before { border: 0; width: 58px; height: 18px; bottom: var(--tower-h, 150px); border-radius: 8px 8px 0 0; background: #c9945f; }
+.ny-tower-windows { position: absolute; inset: 18px 11px 14px; display: grid; grid-template-columns: repeat(3, 11px); grid-auto-rows: 15px; justify-content: space-around; align-content: start; gap: 12px 8px; }
+.ny-tower-window { display: block; border-radius: 5px 5px 3px 3px; background: rgba(248, 214, 156, .14); transition: background .75s, box-shadow .75s; }
+.ny-tower-door { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 22px; height: 24px; border-radius: 8px 8px 0 0; background: rgba(20, 12, 30, .5); border: 1px solid rgba(248, 216, 160, .2); border-bottom: 0; }
+.ny-tower-lit-mark { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 13px; color: #ffecbe; text-shadow: 0 0 8px #f2be5d; z-index: 8; }
+.ny-tower-ground-label { position: absolute; bottom: -24px; left: 50%; transform: translateX(-50%); height: 16px; width: 100%; font-size: 14px; font-weight: 1000; text-align: center; color: rgba(255, 236, 198, .75); z-index: 5; }
+.ny-panorama-building.lit .ny-tower-structure { background: linear-gradient(90deg, #5d2b40 0%, #8b4c47 50%, #5d2b40 100%); border-color: #f6d594; box-shadow: 0 0 22px rgba(245, 206, 118, .55), inset 0 0 16px rgba(255, 226, 162, .14); }
+.ny-panorama-building.lit .ny-tower-window { background: #fbe19c; box-shadow: 0 0 10px 1px rgba(246, 202, 102, .7); }
+.ny-panorama-building.lit:before { filter: drop-shadow(0 0 8px #f2c96e); border-bottom-color: #f7da9a; }
+.ny-panorama-building.lit .ny-tower-ground-label { color: #ffecb2; text-shadow: 0 0 8px #e9be5e; }
+.ny-panorama-building.lighting .ny-tower-structure { animation: nyTowerLightUp 1.15s ease both; }
+.ny-panorama-building.lighting:after { content: "✦ ✧ ✦"; position: absolute; top: 36px; left: 0; right: 0; text-align: center; color: #ffefc2; font-size: 24px; text-shadow: 0 0 12px #f2be5b; z-index: 9; animation: nyPanoramaPop 1.45s ease-out both; pointer-events: none; }
+@keyframes nyTowerLightUp { 0% { filter: brightness(.6); transform: translateY(8px) scale(.96); } 45% { filter: brightness(1.9); transform: translateY(-4px) scale(1.03); } 100% { filter: brightness(1.1); transform: none; } }
+@keyframes nyPanoramaPop { 0% { opacity: 0; transform: scale(.25) translateY(14px); } 35% { opacity: 1; transform: scale(1.15) translateY(-6px); } 100% { opacity: 0; transform: scale(.8) translateY(-30px); } }
+.ny-city-scrollbar-note { display: flex; justify-content: space-between; gap: 12px; padding: 10px 15px 6px; background: linear-gradient(180deg, #2d0e1e, #260b19); color: #f6dfb5; font-size: 10px; font-weight: 900; letter-spacing: .7px; }
+.ny-city-slider-wrap { display: flex; align-items: center; gap: 12px; padding: 4px 15px 14px; background: #260b19; color: #f6dfb5; font-size: 10.5px; font-weight: 950; letter-spacing: 1px; user-select: none; }
+.ny-city-range {
+  -webkit-appearance: none; appearance: none; display: block; flex: 1; width: 100%; height: 30px;
+  margin: 0; background: transparent; cursor: pointer; touch-action: none;
+}
+.ny-city-range::-webkit-slider-runnable-track { height: 7px; border-radius: 99px; background: linear-gradient(90deg, rgba(245, 206, 128, .28), rgba(245, 206, 128, .55)); border: 1px solid rgba(255, 232, 186, .24); }
+.ny-city-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 50%; margin-top: -9.5px;
+  background: radial-gradient(circle at 35% 30%, #fff7df, #f2c872); border: 2px solid #72362a;
+  box-shadow: 0 2px 10px rgba(245, 202, 112, .55); transition: transform .12s ease;
+}
+.ny-city-range:active::-webkit-slider-thumb { transform: scale(1.14); }
+.ny-city-range::-moz-range-track { height: 7px; border-radius: 99px; background: linear-gradient(90deg, rgba(245, 206, 128, .28), rgba(245, 206, 128, .55)); border: 1px solid rgba(255, 232, 186, .24); }
+.ny-city-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff7df, #f2c872); border: 2px solid #72362a; box-shadow: 0 2px 10px rgba(245, 202, 112, .55); }
+
+/* Milestones & Guides */
+.ny-milestones-section { margin-top: 18px; padding: 17px; border-radius: 20px; background: #fffdf9; border: 1px solid #eadcd2; }
+.ny-milestones-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.ny-milestones-heading h3 { margin: 2px 0 0; color: #4a1c28; font-size: 17px; }
+.ny-milestones-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.ny-milestone {
+  display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  border: 1px solid #eaded6; border-radius: 15px; padding: 11px 12px;
+  background: linear-gradient(135deg, #fffefb, #fcf5ed); min-width: 0;
+}
+.ny-milestone-number { width: 30px; height: 30px; border-radius: 10px; background: #f1e3d8; color: #7c3f3b; display: grid; place-items: center; font-size: 11px; font-weight: 950; }
+.ny-milestone-title { font-size: 12.5px; color: #471c28; font-weight: 950; line-height: 1.3; }
+.ny-milestone-gift { font-size: 11px; color: #845a28; font-weight: 850; margin-top: 3px; }
+.ny-milestone-state { font-size: 10.5px; color: #7b6668; margin-top: 4px; font-weight: 750; line-height: 1.35; }
+.ny-milestone-unlock { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.ny-milestone-unlock b { color: #7d3632; font-size: 14px; white-space: nowrap; }
+.ny-milestone-unlock b span { color: #d89b32; font-family: Georgia, serif; }
+.ny-milestone-unlock small { font-size: 9px; color: #8a726d; margin-top: -3px; }
+.ny-milestone-btns { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+.ny-milestone-unlock button {
+  border: 0; border-radius: 9px; padding: 6px 10px; min-height: 28px;
+  background: #84283c; color: #fffaf3; font-size: 10.5px; font-weight: 900; white-space: nowrap;
+}
+.ny-milestone-unlock button:disabled { background: #e6ebe7; color: #4f775d; cursor: default; }
+.ny-milestone-unlock .ny-preview-btn { background: #f4e6d8; color: #6e3638; border: 1px solid #e2c9b3; }
+.ny-milestone.ready { border-color: #e2be76; background: linear-gradient(135deg, #fffaf0, #fdf0d8); }
+.ny-milestone.ready .ny-milestone-number { background: #f4dfac; color: #7f5119; }
+.ny-milestone.claimed { border-color: #c2dec9; background: #f4fbf6; }
+.ny-milestone.claimed .ny-milestone-number { background: #d8f0de; color: #2d6f47; }
+.ny-star-guide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ny-star-source { border: 1px solid #ead8c2; background: #fdf8f0; border-radius: 15px; padding: 13px; text-align: center; }
+.ny-star-source b { display: block; color: #7c303a; font-size: 17px; margin-bottom: 3px; }
+.ny-star-source strong { display: block; font-size: 12.5px; color: #4b1d29; }
+.ny-star-source span { font-size: 11px; color: #775d60; display: block; margin-top: 3px; }
+.ny-scroll-hint { font-size: 11px; color: #7e676a; margin: 7px 0 0; text-align: center; }
+.ny-no-shop-note { font-size: 11.5px; color: #6f565b; line-height: 1.5; background: #f8f0e6; border: 1px solid #ead9c5; border-radius: 12px; padding: 10px 12px; }
+.ny-gift-overlay { position: fixed; inset: 0; background: rgba(20, 12, 26, .68); z-index: 120; display: grid; place-items: center; padding: 18px; animation: fadeIn .2s; backdrop-filter: blur(3px); }
+.ny-gift-box { width: min(420px, 100%); background: linear-gradient(155deg, #fffbf4, #fff); border: 2px solid #e2be76; border-radius: 24px; padding: 24px; text-align: center; box-shadow: 0 24px 72px rgba(0, 0, 0, .3); color: #491d28; }
+.ny-gift-box .gift-icon { font-size: 58px; animation: nyGiftBounce 1.2s ease-in-out infinite; }
+@keyframes nyGiftBounce { 50% { transform: translateY(-6px) rotate(3deg); } }
+.ny-gift-box h3 { font-size: 21px; margin: 8px 0; color: #491d28; }
+.ny-gift-box p { font-size: 13px; color: #73565b; margin: 0 0 12px; }
+.ny-building-reward { font-size: 12.5px; font-weight: 850; background: #fdf3dc; border: 1px solid #ebd29d; border-radius: 12px; padding: 10px; color: #734c1a; margin-bottom: 14px; }
+.ny-avatar-preview-art { width: 126px; height: 126px; margin: 12px auto 10px; border-radius: 34px; display: grid; place-items: center; font-size: 68px; background: radial-gradient(circle at 35% 25%, #fff8dc, #efd196 58%, #cf9160); border: 3px solid #f2d38a; box-shadow: 0 0 0 7px rgba(235, 195, 112, .16), 0 12px 26px rgba(102, 54, 42, .18); }
+.ny-avatar-preview-note { font-size: 11.5px; line-height: 1.5; color: #6e5256; background: #faf3e8; border: 1px solid #ead8c0; border-radius: 12px; padding: 10px; margin: 10px 0 14px; }
+
+/* Profile Frame & Firework Effect */
+.profile-rank-card.frame-mai-vang,
+.avatar.frame-mai-vang {
+  box-shadow: 0 0 0 2.5px #f0c869, 0 0 14px rgba(240, 200, 105, .42) !important;
+}
+.profile-rank-card.effect-firework-profile { position: relative; overflow: hidden; }
+.profile-rank-card.effect-firework-profile::after {
+  content: "✦ ✧ ✦";
+  position: absolute; right: 12px; top: 8px;
+  font-size: 13px; color: #f6d586; opacity: .75;
+  animation: nyPanoramaTwinkle 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Global Theme Preview Banner (compact flush-top bar, never overlaps .topbar) */
+.ny-global-preview {
+  position: fixed; z-index: 95; top: 0; left: 0; right: 0;
+  display: none; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 14px; border-radius: 0 0 14px 14px;
+  background: linear-gradient(105deg, rgba(50, 12, 26, .97), rgba(102, 28, 48, .97));
+  color: #fff6ea; box-shadow: 0 8px 24px rgba(14, 4, 14, .42);
+  border-bottom: 1px solid rgba(246, 214, 152, .48);
+  font: 700 11.5px/1.25 system-ui, sans-serif;
+  backdrop-filter: blur(10px);
+}
+.ny-global-preview.visible { display: flex; }
+.ny-global-preview > div { min-width: 0; flex: 1; }
+.ny-global-preview b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ny-global-preview span { display: block; font-size: 10px; font-weight: 500; opacity: .86; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ny-global-preview button {
+  flex: 0 0 auto; border: 0; border-radius: 10px; padding: 7px 12px;
+  background: linear-gradient(135deg, #fce7b4, #ebb966); color: #471422;
+  font-weight: 900; font-size: 11px; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+}
+body.ny-preview-active .topbar { top: var(--ny-preview-h, 50px) !important; }
+body.ny-preview-active .sidebar { top: calc(68px + var(--ny-preview-h, 50px)) !important; height: calc(100vh - 68px - var(--ny-preview-h, 50px)) !important; }
+body.ny-preview-active .main { padding-top: calc(var(--ny-preview-h, 50px) + 14px) !important; }
+
+/* Vibrant galaxy starfield & multi-burst ambient fireworks for the 2 New Year themes */
+.ny-global-fireworks { display: none; position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: .78; }
+body.ny-theme-champagne .ny-global-fireworks,
+body.ny-theme-midnight .ny-global-fireworks { display: block; }
+.ny-global-fireworks::before {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    radial-gradient(1.6px 1.6px at 8% 12%, rgba(255, 244, 214, .92) 0, transparent 65%),
+    radial-gradient(1.2px 1.2px at 22% 28%, rgba(255, 255, 255, .82) 0, transparent 65%),
+    radial-gradient(1.8px 1.8px at 38% 14%, rgba(255, 224, 158, .88) 0, transparent 65%),
+    radial-gradient(1.3px 1.3px at 56% 24%, rgba(232, 220, 255, .85) 0, transparent 65%),
+    radial-gradient(1.7px 1.7px at 74% 11%, rgba(255, 242, 200, .92) 0, transparent 65%),
+    radial-gradient(1.2px 1.2px at 89% 32%, rgba(255, 255, 255, .8) 0, transparent 65%),
+    radial-gradient(1.5px 1.5px at 14% 58%, rgba(255, 228, 178, .82) 0, transparent 65%),
+    radial-gradient(1.3px 1.3px at 44% 66%, rgba(255, 255, 255, .75) 0, transparent 65%),
+    radial-gradient(1.6px 1.6px at 82% 72%, rgba(255, 222, 168, .85) 0, transparent 65%),
+    radial-gradient(1.4px 1.4px at 66% 84%, rgba(224, 240, 255, .8) 0, transparent 65%);
+  background-size: 420px 360px;
+  animation: nyStarDrift 7.5s ease-in-out infinite alternate;
+  opacity: .72;
+}
+@keyframes nyStarDrift { 0% { opacity: .48; transform: scale(1); } 100% { opacity: .9; transform: scale(1.02); } }
+.ny-global-fireworks .ny-fw {
+  position: absolute; width: clamp(130px, 19vw, 260px); aspect-ratio: 1; border-radius: 50%;
+  background:
+    repeating-conic-gradient(from 0deg, var(--ray-a) 0deg 1.4deg, transparent 2.1deg 8.5deg, var(--ray-b) 8.7deg 9.9deg, transparent 10.6deg 15deg),
+    radial-gradient(circle, rgba(255,255,255,.32) 0%, transparent 48%);
+  -webkit-mask: radial-gradient(circle, transparent 0 4%, #000 10% 58%, transparent 74%);
+  mask: radial-gradient(circle, transparent 0 4%, #000 10% 58%, transparent 74%);
+  filter: drop-shadow(0 0 11px var(--glow)) drop-shadow(0 0 22px var(--glow));
+  animation: nyFireworkBloom 5.4s ease-in-out infinite;
+  opacity: 0;
+}
+.ny-global-fireworks .ny-fw:before {
+  content: ""; position: absolute; inset: 42%; border-radius: 50%;
+  background: radial-gradient(circle, #fffdf4 0 26%, var(--core) 52%, transparent 82%);
+  box-shadow: 0 0 18px var(--glow);
+}
+.ny-global-fireworks .ny-fw:after {
+  content: ""; position: absolute; inset: 14%; border-radius: 50%;
+  background: repeating-conic-gradient(from 7deg, #fff6de 0deg 1.2deg, transparent 2deg 20deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 58%, #000 66% 74%, transparent 80%);
+  mask: radial-gradient(circle, transparent 0 58%, #000 66% 74%, transparent 80%);
+  opacity: .85;
+}
+.ny-global-fireworks .fw-gold { --ray-a: #fff0b8; --ray-b: #f3b34c; --core: #ffe18f; --glow: rgba(252, 194, 88, .78); }
+.ny-global-fireworks .fw-rose { --ray-a: #ffe0e4; --ray-b: #f27c96; --core: #ffc4d0; --glow: rgba(244, 126, 152, .72); }
+.ny-global-fireworks .fw-amber { --ray-a: #ffecc4; --ray-b: #f28e54; --core: #ffd09a; --glow: rgba(248, 152, 86, .72); }
+.ny-global-fireworks .fw-cyan { --ray-a: #daf7ff; --ray-b: #5bc6f2; --core: #b5ecff; --glow: rgba(92, 198, 244, .76); }
+.ny-global-fireworks .fw-violet { --ray-a: #f0e2ff; --ray-b: #b378f5; --core: #e0b8ff; --glow: rgba(182, 120, 245, .78); }
+.ny-global-fireworks .f1 { top: 2%; left: 3%; animation-delay: -.4s; }
+.ny-global-fireworks .f2 { top: 6%; right: 4%; width: clamp(140px, 21vw, 280px); animation-delay: -2.1s; }
+.ny-global-fireworks .f3 { top: 26%; left: 16%; width: clamp(105px, 14vw, 190px); animation-delay: -3.5s; }
+.ny-global-fireworks .f4 { top: 34%; right: 12%; width: clamp(120px, 16vw, 220px); animation-delay: -1.3s; }
+.ny-global-fireworks .f5 { top: 62%; left: 6%; width: clamp(115px, 16vw, 210px); animation-delay: -2.8s; }
+.ny-global-fireworks .f6 { top: 56%; right: 4%; width: clamp(110px, 15vw, 200px); animation-delay: -4.1s; }
+.ny-global-fireworks .f7 { top: 14%; left: 48%; width: clamp(105px, 15vw, 200px); animation-delay: -.9s; }
+.ny-global-fireworks .f8 { top: 76%; left: 42%; width: clamp(125px, 17vw, 230px); animation-delay: -3.1s; }
+.ny-global-fireworks .f9 { top: 44%; left: -2%; width: clamp(100px, 14vw, 185px); animation-delay: -4.7s; }
+@keyframes nyFireworkBloom {
+  0%, 100% { transform: scale(.42) rotate(-8deg); opacity: 0; }
+  16% { opacity: .96; }
+  46% { transform: scale(1.06) rotate(6deg); opacity: .78; }
+  78% { transform: scale(1.18) rotate(14deg); opacity: 0; }
+}
+body.ny-theme-champagne .ny-global-fireworks .fw-cyan { opacity: 0 !important; }
+body.ny-theme-midnight .ny-global-fireworks .fw-amber { opacity: 0 !important; }
+
+/* Ensure app stays cleanly above fireworks */
+body.ny-theme-champagne .app,
+body.ny-theme-midnight .app { position: relative; z-index: 1; background: transparent; }
+
+/* ==========================================================================
+   THEME 1: XUÂN PHÚ QUÝ (CHAMPAGNE) — galaxy velvet wine-rose & champagne gold
+   ========================================================================== */
+body.ny-theme-champagne {
+  --ink: #fff3e4;
+  --muted: #e2c6be;
+  --line: rgba(244, 208, 144, .22);
+  --bg: #2a0a18;
+  --paper: rgba(74, 20, 38, .86);
+  --blue: #f3c874;
+  --blue2: #d69848;
+  background-color: #260917 !important;
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(246, 178, 92, .34) 0, transparent 36%),
+    radial-gradient(ellipse at 88% 16%, rgba(214, 72, 118, .36) 0, transparent 38%),
+    radial-gradient(ellipse at 52% 48%, rgba(152, 42, 112, .26) 0, transparent 44%),
+    radial-gradient(ellipse at 20% 88%, rgba(218, 126, 76, .28) 0, transparent 40%),
+    radial-gradient(ellipse at 82% 84%, rgba(132, 34, 98, .32) 0, transparent 40%),
+    linear-gradient(140deg, #240818 0%, #4d132e 30%, #761f38 56%, #52183a 80%, #2a0b1d 100%) !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+  color: var(--ink) !important;
+}
+body.ny-theme-champagne .topbar {
+  background: linear-gradient(105deg, rgba(42, 10, 24, .92), rgba(78, 18, 38, .9) 60%, rgba(92, 26, 48, .9)) !important;
+  border-bottom: 1px solid rgba(246, 208, 144, .32) !important;
+  color: #fcf4e8 !important;
+  box-shadow: 0 6px 24px rgba(18, 4, 12, .36);
+  backdrop-filter: blur(12px);
+}
+body.ny-theme-champagne .brand,
+body.ny-theme-champagne .topbar .brand { color: #fcf4e8 !important; }
+body.ny-theme-champagne .brand small { color: #f0cf95 !important; }
+body.ny-theme-champagne .brand-mark { background: linear-gradient(145deg, #f6da9b, #d2834c, #9a243d) !important; box-shadow: 0 4px 0 #3f0e1e !important; }
+body.ny-theme-champagne .stat-pill { background: rgba(255, 232, 196, .13) !important; border-color: rgba(246, 210, 148, .3) !important; color: #fff6e8 !important; }
+body.ny-theme-champagne .audio-quick-btn { background: rgba(255, 232, 196, .14) !important; border-color: rgba(246, 210, 148, .32) !important; color: #fff6e8 !important; }
+body.ny-theme-champagne .avatar { background: linear-gradient(145deg, #f7e4be, #dda85c) !important; border-color: #f3d395 !important; }
+body.ny-theme-champagne .sidebar {
+  background: linear-gradient(180deg, rgba(42, 10, 26, .92), rgba(66, 16, 36, .9), rgba(44, 12, 28, .92)) !important;
+  border-right: 1px solid rgba(242, 206, 142, .22) !important;
+  backdrop-filter: blur(10px);
+}
+body.ny-theme-champagne .nav-btn { color: #f0d7ce !important; }
+body.ny-theme-champagne .nav-btn:hover { background: rgba(246, 212, 152, .14) !important; color: #fffaf2 !important; }
+body.ny-theme-champagne .nav-btn.active {
+  background: linear-gradient(110deg, #f6d99c, #e2ac5f) !important;
+  color: #461221 !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 226, .6), 0 4px 14px rgba(24, 6, 16, .28) !important;
+}
+body.ny-theme-champagne .side-tip {
+  background: rgba(255, 228, 192, .09) !important;
+  border: 1px solid rgba(246, 208, 144, .26) !important;
+  color: #f4e2d5 !important;
+}
+body.ny-theme-champagne .side-tip strong { color: #fae0a2 !important; }
+body.ny-theme-champagne .main { background: transparent !important; }
+body.ny-theme-champagne .eyebrow,
+body.ny-theme-champagne .section-label { color: #f5d69b !important; }
+body.ny-theme-champagne .page-head h1,
+body.ny-theme-champagne .page-head h2,
+body.ny-theme-champagne .section-card h2,
+body.ny-theme-champagne .section-card h3,
+body.ny-theme-champagne .panel h3,
+body.ny-theme-champagne .modal h3,
+body.ny-theme-champagne .book-acc-title-row h3,
+body.ny-theme-champagne .book-acc-title,
+body.ny-theme-champagne .folder-card h3,
+body.ny-theme-champagne .mock-card h3,
+body.ny-theme-champagne .quick-card b,
+body.ny-theme-champagne .stat-box strong,
+body.ny-theme-champagne .ny-panel h3,
+body.ny-theme-champagne .ny-milestones-heading h3,
+body.ny-theme-champagne .ny-metric b,
+body.ny-theme-champagne .ny-milestone-title,
+body.ny-theme-champagne .rank-user-name,
+body.ny-theme-champagne .podium-name,
+body.ny-theme-champagne .season-record-stat strong,
+body.ny-theme-champagne .season-history-head b,
+body.ny-theme-champagne .last-result-copy b { color: #fff4e4 !important; text-shadow: 0 1px 6px rgba(24, 6, 16, .28); }
+body.ny-theme-champagne .page-head p,
+body.ny-theme-champagne .muted,
+body.ny-theme-champagne .panel p,
+body.ny-theme-champagne .modal p,
+body.ny-theme-champagne .quick-card span,
+body.ny-theme-champagne .stat-box span,
+body.ny-theme-champagne .book-acc-meta,
+body.ny-theme-champagne .lesson-row-sub,
+body.ny-theme-champagne .rank-score-sub,
+body.ny-theme-champagne .podium-meta,
+body.ny-theme-champagne .season-record-stat span,
+body.ny-theme-champagne .season-history-head span,
+body.ny-theme-champagne .last-result-copy span,
+body.ny-theme-champagne .ny-panel-intro,
+body.ny-theme-champagne .ny-milestone-state,
+body.ny-theme-champagne .ny-reward-note,
+body.ny-theme-champagne .ny-scroll-hint,
+body.ny-theme-champagne .footer-note,
+body.ny-theme-champagne .rank-cache-note { color: #e8cbc2 !important; }
+body.ny-theme-champagne .update-notice,
+body.ny-theme-champagne .last-result-banner,
+body.ny-theme-champagne .section-card,
+body.ny-theme-champagne .panel,
+body.ny-theme-champagne .quick-card,
+body.ny-theme-champagne .challenge-card,
+body.ny-theme-champagne .folder-card,
+body.ny-theme-champagne .mock-card,
+body.ny-theme-champagne .stat-box,
+body.ny-theme-champagne .question-card,
+body.ny-theme-champagne .achievement,
+body.ny-theme-champagne .modal,
+body.ny-theme-champagne .book-accordion,
+body.ny-theme-champagne .rank-list-card,
+body.ny-theme-champagne .season-history-card,
+body.ny-theme-champagne .season-record-banner,
+body.ny-theme-champagne .ny-panel,
+body.ny-theme-champagne .ny-metric,
+body.ny-theme-champagne .ny-milestones-section,
+body.ny-theme-champagne .quest-row,
+body.ny-theme-champagne .chest-card {
+  background: linear-gradient(155deg, rgba(84, 22, 42, .84), rgba(54, 14, 30, .88)) !important;
+  border-color: rgba(244, 206, 138, .28) !important;
+  color: #fff3e4 !important;
+  box-shadow: 0 10px 28px rgba(18, 4, 12, .32) !important;
+  backdrop-filter: blur(10px);
+}
+body.ny-theme-champagne .book-accordion {
+  background: linear-gradient(155deg, rgba(84, 22, 42, .46), rgba(54, 14, 30, .52)) !important;
+  backdrop-filter: blur(2px) !important;
+}
+body.ny-theme-champagne .book-accordion.open { border-color: rgba(246, 214, 148, .5) !important; }
+body.ny-theme-champagne .book-acc-head,
+body.ny-theme-champagne .book-acc-head:active,
+body.ny-theme-champagne .book-acc-head:focus { background: transparent !important; color: #fff4e4 !important; }
+body.ny-theme-champagne .book-acc-head:hover { background: rgba(246, 210, 146, .09) !important; }
+body.ny-theme-champagne .book-acc-bar { background: rgba(255, 226, 188, .18) !important; }
+body.ny-theme-champagne .book-acc-bar > span { background: linear-gradient(90deg, #f4c872, #ec8e6c) !important; }
+body.ny-theme-champagne .book-acc-count { color: #f9db9e !important; }
+body.ny-theme-champagne .book-acc-chevron { background: rgba(255, 228, 190, .14) !important; color: #fae2b0 !important; }
+body.ny-theme-champagne .book-accordion.open .book-acc-chevron { background: rgba(246, 206, 134, .28) !important; color: #fff6e6 !important; }
+body.ny-theme-champagne .book-acc-body { background: rgba(42, 10, 24, .3) !important; border-top-color: rgba(244, 206, 138, .22) !important; }
+body.ny-theme-champagne #view-lesson .panel,
+body.ny-theme-champagne #view-lesson .section-card,
+body.ny-theme-champagne #view-quiz .question-card,
+body.ny-theme-champagne #view-quiz .panel,
+body.ny-theme-champagne #view-mock-exam .panel,
+body.ny-theme-champagne #view-mock-exam .question-card,
+body.ny-theme-champagne #view-mock-result .panel {
+  background: linear-gradient(155deg, rgba(68, 18, 36, .96), rgba(46, 11, 24, .98)) !important;
+  backdrop-filter: none !important;
+}
+body.ny-theme-champagne .book-unit-title { color: #fbead0 !important; }
+body.ny-theme-champagne .book-unit-stat { color: #e2c0b6 !important; }
+body.ny-theme-champagne .path-grid:before { background: repeating-linear-gradient(to bottom, rgba(244, 204, 134, .34) 0 10px, transparent 10px 20px) !important; z-index: 0 !important; }
+body.ny-theme-champagne .node-card { color: #fff3e4 !important; position: relative; z-index: 1; }
+body.ny-theme-champagne .node-title { color: #fff5e8 !important; text-shadow: 0 1px 8px rgba(24, 4, 14, .88); }
+body.ny-theme-champagne .node-sub,
+body.ny-theme-champagne .node-status { color: #e5c6bc !important; text-shadow: 0 1px 6px rgba(24, 4, 14, .75); }
+body.ny-theme-champagne .node-status em { color: #9de8be !important; }
+body.ny-theme-champagne .node-card.done .node-circle { background: linear-gradient(145deg, #32c08e, #198768) !important; }
+body.ny-theme-champagne .node-card.challenge .node-circle { background: linear-gradient(145deg, #f2be62, #b85b3a) !important; }
+body.ny-theme-champagne .lesson-row-list::before { background: rgba(244, 206, 138, .26) !important; }
+body.ny-theme-champagne .lesson-row-btn { background: rgba(94, 26, 48, .8) !important; border-color: rgba(244, 206, 138, .24) !important; color: #fff3e4 !important; }
+body.ny-theme-champagne .lesson-row-btn:hover { background: rgba(114, 34, 58, .88) !important; }
+body.ny-theme-champagne .lesson-row-btn::before { border-color: #360e20 !important; background: #d4a66a !important; }
+body.ny-theme-champagne .lesson-row-btn.done { background: rgba(28, 76, 58, .66) !important; border-color: rgba(122, 224, 178, .38) !important; }
+body.ny-theme-champagne .lesson-row-btn.done .lesson-row-status { color: #96ecc4 !important; }
+body.ny-theme-champagne .lesson-row-title { color: #fff4e4 !important; }
+body.ny-theme-champagne .lesson-row-status { color: #e2c2b6 !important; }
+body.ny-theme-champagne .primary {
+  background: linear-gradient(125deg, #f0c26b, #d88346) !important;
+  color: #3d0f1d !important;
+  border: 1px solid rgba(255, 240, 204, .58) !important;
+  box-shadow: 0 4px 0 #6f2e22 !important;
+}
+body.ny-theme-champagne .secondary {
+  background: rgba(244, 204, 138, .18) !important;
+  color: #fff2dc !important;
+  border: 1px solid rgba(244, 206, 138, .34) !important;
+}
+body.ny-theme-champagne .soft-btn {
+  background: rgba(255, 232, 202, .12) !important;
+  color: #fae8d4 !important;
+  border: 1px solid rgba(244, 206, 138, .26) !important;
+}
+body.ny-theme-champagne .update-notice-trigger,
+body.ny-theme-champagne .update-notice-item p { color: #fae9d8 !important; }
+body.ny-theme-champagne .update-notice-count { background: #f2c472 !important; color: #471322 !important; }
+body.ny-theme-champagne .update-notice-ver { background: rgba(244, 206, 138, .16) !important; color: #fae0a4 !important; border-color: rgba(244, 206, 138, .3) !important; }
+body.ny-theme-champagne .update-notice-item { border-top-color: rgba(244, 206, 138, .18) !important; }
+body.ny-theme-champagne .update-notice-chevron { background: rgba(255, 232, 202, .14) !important; color: #fae0a4 !important; }
+body.ny-theme-champagne .tip-inline { background: rgba(94, 28, 46, .88) !important; color: #f6e2d0 !important; border: 1px solid rgba(244, 206, 138, .3) !important; }
+body.ny-theme-champagne .note-item,
+body.ny-theme-champagne .bubble.bot { background: rgba(88, 24, 44, .88) !important; border-color: rgba(244, 206, 138, .24) !important; color: #f8e8dc !important; }
+body.ny-theme-champagne .keybox { background: rgba(112, 62, 34, .78) !important; border-color: rgba(246, 208, 128, .42) !important; color: #fff2dc !important; }
+body.ny-theme-champagne .keybox > strong { color: #fbe09c !important; }
+body.ny-theme-champagne .keybox ul { color: #f8e6c8 !important; }
+body.ny-theme-champagne .flash-shell { background: rgba(42, 10, 24, .72) !important; }
+body.ny-theme-champagne .flash-card { background: linear-gradient(145deg, #681c36, #421226) !important; border-color: rgba(244, 206, 138, .32) !important; color: #fff4e4 !important; box-shadow: none !important; }
+body.ny-theme-champagne .answer-option { background: rgba(88, 24, 44, .84) !important; border-color: rgba(244, 206, 138, .26) !important; color: #fff2e4 !important; }
+body.ny-theme-champagne .answer-option.selected { background: rgba(214, 138, 72, .34) !important; border-color: #f6cc7a !important; color: #fff !important; }
+body.ny-theme-champagne .answer-option.correct { background: rgba(34, 108, 84, .48) !important; border-color: #5cd4a6 !important; color: #dcfff0 !important; }
+body.ny-theme-champagne .answer-option.wrong { background: rgba(162, 42, 68, .48) !important; border-color: #ff98aa !important; color: #ffe8ec !important; }
+body.ny-theme-champagne .text-answer,
+body.ny-theme-champagne .tutor-input input,
+body.ny-theme-champagne .match-row select,
+body.ny-theme-champagne .profile-name-editor input,
+body.ny-theme-champagne .auth-input { background: rgba(42, 10, 24, .88) !important; border-color: rgba(244, 206, 138, .3) !important; color: #fff4e4 !important; }
+body.ny-theme-champagne .profile-theme-card,
+body.ny-theme-champagne .account-card { background: rgba(94, 26, 48, .8) !important; border-color: rgba(244, 206, 138, .26) !important; color: #fff3e4 !important; }
+body.ny-theme-champagne .account-username { color: #f8d48c !important; }
+body.ny-theme-champagne .account-sub,
+body.ny-theme-champagne .profile-theme-copy span,
+body.ny-theme-champagne .profile-vis-copy span,
+body.ny-theme-champagne .title-picker-hint,
+body.ny-theme-champagne .profile-displayname-label { color: #e2c2ba !important; }
+body.ny-theme-champagne .profile-displayname-val,
+body.ny-theme-champagne .title-picker-head,
+body.ny-theme-champagne .account-title,
+body.ny-theme-champagne .profile-vis-copy b { color: #fff4e4 !important; }
+body.ny-theme-champagne .avatar-option { background: rgba(88, 24, 44, .88) !important; border-color: rgba(244, 206, 138, .24) !important; }
+body.ny-theme-champagne .avatar-option.selected { background: rgba(224, 152, 78, .36) !important; border-color: #f6d080 !important; }
+body.ny-theme-champagne .ny-currency { background: rgba(244, 200, 118, .18) !important; border-color: rgba(244, 206, 138, .4) !important; color: #fae4b2 !important; }
+body.ny-theme-champagne .ny-event-badge { background: rgba(244, 200, 118, .18) !important; color: #fae2ad !important; border-color: rgba(244, 206, 138, .38) !important; }
+body.ny-theme-champagne .ny-milestone { background: rgba(94, 26, 48, .82) !important; border-color: rgba(244, 206, 138, .24) !important; }
+body.ny-theme-champagne .ny-milestone.ready { border-color: rgba(248, 210, 126, .62) !important; background: rgba(118, 42, 46, .9) !important; }
+body.ny-theme-champagne .ny-milestone.claimed { border-color: rgba(116, 214, 168, .44) !important; background: rgba(32, 68, 58, .86) !important; }
+body.ny-theme-champagne .ny-milestone-number { background: rgba(244, 206, 138, .18) !important; color: #fae2b2 !important; }
+body.ny-theme-champagne .ny-milestone-gift { color: #f6d48a !important; }
+body.ny-theme-champagne .ny-milestone-unlock b { color: #fae2ad !important; }
+body.ny-theme-champagne .ny-milestone-unlock small { color: #e2c2ba !important; }
+body.ny-theme-champagne .ny-milestone-unlock button { background: linear-gradient(125deg, #f0c26b, #d88346) !important; color: #3d0f1d !important; }
+body.ny-theme-champagne .ny-milestone-unlock button:disabled { background: rgba(94, 162, 124, .28) !important; color: #bcecd0 !important; }
+body.ny-theme-champagne .ny-milestone-unlock .ny-preview-btn { background: rgba(255, 232, 202, .14) !important; color: #fae8d4 !important; border: 1px solid rgba(244, 206, 138, .32) !important; }
+body.ny-theme-champagne .ny-star-source,
+body.ny-theme-champagne .ny-no-shop-note { background: rgba(94, 26, 48, .8) !important; border-color: rgba(244, 206, 138, .24) !important; color: #f4dfd6 !important; }
+body.ny-theme-champagne .ny-star-source b { color: #f6d48a !important; }
+body.ny-theme-champagne .ny-star-source strong { color: #fff4e4 !important; }
+body.ny-theme-champagne .ny-star-source span { color: #e2c2ba !important; }
+body.ny-theme-champagne .ny-gift-box { background: linear-gradient(160deg, #4b1428, #2d0b1a) !important; border-color: rgba(246, 208, 132, .56) !important; color: #fff3e4 !important; }
+body.ny-theme-champagne .ny-gift-box h3 { color: #fff4e4 !important; }
+body.ny-theme-champagne .ny-gift-box p,
+body.ny-theme-champagne .ny-avatar-preview-note { color: #e4c6be !important; }
+body.ny-theme-champagne .ny-avatar-preview-note { background: rgba(88, 24, 44, .88) !important; border-color: rgba(244, 206, 138, .26) !important; }
+body.ny-theme-champagne .ny-building-reward { background: rgba(244, 200, 118, .18) !important; border-color: rgba(244, 206, 138, .36) !important; color: #fae2ad !important; }
+body.ny-theme-champagne .ny-global-preview { background: linear-gradient(105deg, rgba(50, 12, 26, .97), rgba(112, 30, 48, .97)) !important; border-bottom-color: rgba(246, 214, 152, .5) !important; }
+body.ny-theme-champagne .rank-tabs { background: rgba(42, 10, 24, .72) !important; border-color: rgba(244, 206, 138, .28) !important; }
+body.ny-theme-champagne .rank-tab-btn { color: #efd4c8 !important; }
+body.ny-theme-champagne .rank-tab-btn.active { background: #f5d393 !important; color: #461221 !important; }
+body.ny-theme-champagne .rank-season-pill { background: rgba(255, 232, 198, .14) !important; border-color: rgba(244, 206, 138, .36) !important; color: #fff2d8 !important; }
+body.ny-theme-champagne .rank-signin-banner { background: linear-gradient(155deg, rgba(84, 22, 42, .88), rgba(54, 14, 30, .9)) !important; border-color: rgba(244, 206, 138, .3) !important; color: #fff3e4 !important; }
+body.ny-theme-champagne .podium-card { background: linear-gradient(155deg, rgba(88, 24, 44, .88), rgba(56, 14, 30, .9)) !important; border-color: rgba(244, 206, 138, .28) !important; color: #fff3e4 !important; }
+body.ny-theme-champagne .podium-card.pos-1 { background: linear-gradient(160deg, rgba(134, 72, 36, .9), rgba(74, 20, 38, .92)) !important; border-color: rgba(248, 212, 128, .6) !important; }
+body.ny-theme-champagne .podium-score,
+body.ny-theme-champagne .rank-score-xp { color: #f8d48c !important; }
+body.ny-theme-champagne .rank-list-head { background: rgba(42, 10, 24, .72) !important; color: #e2c0b6 !important; border-bottom-color: rgba(244, 206, 138, .16) !important; }
+body.ny-theme-champagne .rank-row { border-bottom-color: rgba(244, 206, 138, .12) !important; }
+body.ny-theme-champagne .rank-row.is-me { background: rgba(214, 138, 72, .22) !important; }
+body.ny-theme-champagne .rank-pinned-me { background: rgba(88, 24, 44, .92) !important; border-color: rgba(246, 208, 132, .45) !important; color: #fff3e4 !important; }
+body.ny-theme-champagne .season-record-stat { background: rgba(42, 10, 24, .58) !important; border-color: rgba(244, 206, 138, .2) !important; }
+body.ny-theme-champagne .season-history-head { background: rgba(112, 38, 48, .68) !important; border-bottom-color: rgba(244, 206, 138, .2) !important; }
+body.ny-theme-champagne .season-winner-row.is-me { background: rgba(214, 138, 72, .22) !important; }
+body.ny-theme-champagne .mobile-nav { background: rgba(42, 10, 24, .94) !important; border-top-color: rgba(244, 206, 138, .3) !important; backdrop-filter: blur(12px); }
+body.ny-theme-champagne .mobile-nav button { color: #e8cbc2 !important; }
+body.ny-theme-champagne .mobile-nav button.active { color: #461221 !important; background: linear-gradient(135deg, #f7daa0, #e6b262) !important; }
+body.ny-theme-champagne .toast { background: linear-gradient(110deg, #5d1629, #9a2a44) !important; color: #fff6e8 !important; border: 1px solid #f0c878 !important; }
+body.ny-theme-champagne .path-toolbar-label { color: #f6e4d2 !important; }
+body.ny-theme-champagne .path-toolbar-btn { background: rgba(255, 232, 198, .14) !important; color: #fff4e4 !important; border-color: rgba(244, 206, 138, .32) !important; }
+body.ny-theme-champagne .last-result-btn { background: rgba(244, 200, 118, .2) !important; color: #fff3dc !important; border: 1px solid rgba(244, 206, 138, .38) !important; }
+body.ny-theme-champagne .last-result-close { background: rgba(255, 232, 198, .1) !important; color: #f0d0c6 !important; border-color: rgba(244, 206, 138, .24) !important; }
+body.ny-theme-champagne .last-result-ico { background: rgba(244, 200, 118, .16) !important; }
+
+/* ==========================================================================
+   THEME 2: DẠ HỘI NGÂN HÀ (MIDNIGHT) — deep cosmic galaxy indigo-violet
+   ========================================================================== */
+body.ny-theme-midnight {
+  --ink: #f4effd;
+  --muted: #c6bce0;
+  --line: rgba(196, 184, 240, .2);
+  --bg: #080d22;
+  --paper: rgba(22, 26, 56, .86);
+  --blue: #e9c782;
+  --blue2: #c99d57;
+  background-color: #070c20 !important;
+  background-image:
+    radial-gradient(ellipse at 10% 8%, rgba(76, 146, 232, .34) 0, transparent 36%),
+    radial-gradient(ellipse at 88% 14%, rgba(164, 88, 224, .34) 0, transparent 38%),
+    radial-gradient(ellipse at 52% 46%, rgba(88, 62, 174, .26) 0, transparent 44%),
+    radial-gradient(ellipse at 18% 86%, rgba(62, 174, 198, .22) 0, transparent 40%),
+    radial-gradient(ellipse at 84% 82%, rgba(204, 88, 162, .24) 0, transparent 38%),
+    linear-gradient(140deg, #060a1e 0%, #121840 30%, #2a1d54 58%, #1e2256 80%, #090e26 100%) !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+  color: var(--ink) !important;
+}
+body.ny-theme-midnight .topbar {
+  background: linear-gradient(105deg, rgba(8, 12, 32, .92), rgba(22, 24, 62, .9) 60%, rgba(44, 28, 76, .9)) !important;
+  border-bottom: 1px solid rgba(196, 184, 238, .28) !important;
+  color: #f4effa !important;
+  box-shadow: 0 6px 24px rgba(4, 6, 22, .4);
+  backdrop-filter: blur(12px);
+}
+body.ny-theme-midnight .brand,
+body.ny-theme-midnight .topbar .brand { color: #f6ecd7 !important; }
+body.ny-theme-midnight .brand small { color: #cbbfeb !important; }
+body.ny-theme-midnight .brand-mark { background: linear-gradient(145deg, #8fdcf8, #7e72d8, #c474c8) !important; box-shadow: 0 4px 0 #1e1944 !important; }
+body.ny-theme-midnight .stat-pill { background: rgba(255, 255, 255, .1) !important; border-color: rgba(202, 190, 240, .26) !important; color: #f4effa !important; }
+body.ny-theme-midnight .audio-quick-btn { background: rgba(255, 255, 255, .1) !important; border-color: rgba(202, 190, 240, .26) !important; color: #f4effa !important; }
+body.ny-theme-midnight .avatar { background: linear-gradient(145deg, #323166, #7456a6) !important; border-color: #c8b4f0 !important; }
+body.ny-theme-midnight .sidebar {
+  background: linear-gradient(180deg, rgba(9, 13, 34, .92), rgba(20, 22, 58, .9), rgba(32, 24, 64, .92)) !important;
+  border-right: 1px solid rgba(196, 184, 238, .2) !important;
+  backdrop-filter: blur(10px);
+}
+body.ny-theme-midnight .nav-btn { color: #cbc2e4 !important; }
+body.ny-theme-midnight .nav-btn:hover { background: rgba(154, 138, 220, .16) !important; color: #f8f5fc !important; }
+body.ny-theme-midnight .nav-btn.active {
+  background: linear-gradient(110deg, rgba(92, 152, 226, .34), rgba(156, 108, 212, .36)) !important;
+  color: #faedd2 !important;
+  box-shadow: inset 0 0 0 1px rgba(208, 194, 246, .44) !important;
+}
+body.ny-theme-midnight .side-tip {
+  background: rgba(255, 255, 255, .07) !important;
+  border: 1px solid rgba(198, 184, 240, .2) !important;
+  color: #e0daf2 !important;
+}
+body.ny-theme-midnight .side-tip strong { color: #f0d290 !important; }
+body.ny-theme-midnight .main { background: transparent !important; }
+body.ny-theme-midnight .eyebrow,
+body.ny-theme-midnight .section-label { color: #e8c988 !important; }
+body.ny-theme-midnight .page-head h1,
+body.ny-theme-midnight .page-head h2,
+body.ny-theme-midnight .section-card h2,
+body.ny-theme-midnight .section-card h3,
+body.ny-theme-midnight .panel h3,
+body.ny-theme-midnight .modal h3,
+body.ny-theme-midnight .book-acc-title-row h3,
+body.ny-theme-midnight .book-acc-title,
+body.ny-theme-midnight .folder-card h3,
+body.ny-theme-midnight .mock-card h3,
+body.ny-theme-midnight .quick-card b,
+body.ny-theme-midnight .stat-box strong,
+body.ny-theme-midnight .ny-panel h3,
+body.ny-theme-midnight .ny-milestones-heading h3,
+body.ny-theme-midnight .ny-metric b,
+body.ny-theme-midnight .ny-milestone-title,
+body.ny-theme-midnight .rank-user-name,
+body.ny-theme-midnight .podium-name,
+body.ny-theme-midnight .season-record-stat strong,
+body.ny-theme-midnight .season-history-head b,
+body.ny-theme-midnight .last-result-copy b { color: #f7f1ff !important; text-shadow: 0 1px 8px rgba(6, 8, 28, .35); }
+body.ny-theme-midnight .page-head p,
+body.ny-theme-midnight .muted,
+body.ny-theme-midnight .panel p,
+body.ny-theme-midnight .modal p,
+body.ny-theme-midnight .quick-card span,
+body.ny-theme-midnight .stat-box span,
+body.ny-theme-midnight .book-acc-meta,
+body.ny-theme-midnight .lesson-row-sub,
+body.ny-theme-midnight .rank-score-sub,
+body.ny-theme-midnight .podium-meta,
+body.ny-theme-midnight .season-record-stat span,
+body.ny-theme-midnight .season-history-head span,
+body.ny-theme-midnight .last-result-copy span,
+body.ny-theme-midnight .ny-panel-intro,
+body.ny-theme-midnight .ny-milestone-state,
+body.ny-theme-midnight .ny-reward-note,
+body.ny-theme-midnight .ny-scroll-hint,
+body.ny-theme-midnight .footer-note,
+body.ny-theme-midnight .rank-cache-note { color: #c7bede !important; }
+body.ny-theme-midnight .update-notice,
+body.ny-theme-midnight .last-result-banner,
+body.ny-theme-midnight .section-card,
+body.ny-theme-midnight .panel,
+body.ny-theme-midnight .quick-card,
+body.ny-theme-midnight .challenge-card,
+body.ny-theme-midnight .folder-card,
+body.ny-theme-midnight .mock-card,
+body.ny-theme-midnight .stat-box,
+body.ny-theme-midnight .question-card,
+body.ny-theme-midnight .achievement,
+body.ny-theme-midnight .modal,
+body.ny-theme-midnight .book-accordion,
+body.ny-theme-midnight .rank-list-card,
+body.ny-theme-midnight .season-history-card,
+body.ny-theme-midnight .season-record-banner,
+body.ny-theme-midnight .ny-panel,
+body.ny-theme-midnight .ny-metric,
+body.ny-theme-midnight .ny-milestones-section,
+body.ny-theme-midnight .quest-row,
+body.ny-theme-midnight .chest-card {
+  background: linear-gradient(155deg, rgba(24, 28, 62, .84), rgba(14, 18, 44, .88)) !important;
+  border-color: rgba(196, 184, 240, .24) !important;
+  color: #f4effd !important;
+  box-shadow: 0 10px 28px rgba(4, 6, 22, .36) !important;
+  backdrop-filter: blur(10px);
+}
+body.ny-theme-midnight .book-accordion {
+  background: linear-gradient(155deg, rgba(24, 28, 62, .44), rgba(14, 18, 44, .52)) !important;
+  backdrop-filter: blur(2px) !important;
+}
+body.ny-theme-midnight .book-accordion.open { border-color: rgba(182, 168, 242, .48) !important; }
+body.ny-theme-midnight .book-acc-head,
+body.ny-theme-midnight .book-acc-head:active,
+body.ny-theme-midnight .book-acc-head:focus { background: transparent !important; color: #f7f1ff !important; }
+body.ny-theme-midnight .book-acc-head:hover { background: rgba(154, 142, 226, .1) !important; }
+body.ny-theme-midnight .book-acc-bar { background: rgba(196, 184, 240, .18) !important; }
+body.ny-theme-midnight .book-acc-bar > span { background: linear-gradient(90deg, #74b9f8, #c482f2) !important; }
+body.ny-theme-midnight .book-acc-count { color: #9ed4ff !important; }
+body.ny-theme-midnight .book-acc-chevron { background: rgba(196, 184, 240, .14) !important; color: #e2daf8 !important; }
+body.ny-theme-midnight .book-accordion.open .book-acc-chevron { background: rgba(132, 118, 214, .32) !important; color: #fff !important; }
+body.ny-theme-midnight .book-acc-body { background: rgba(12, 16, 40, .3) !important; border-top-color: rgba(196, 184, 240, .2) !important; }
+body.ny-theme-midnight #view-lesson .panel,
+body.ny-theme-midnight #view-lesson .section-card,
+body.ny-theme-midnight #view-quiz .question-card,
+body.ny-theme-midnight #view-quiz .panel,
+body.ny-theme-midnight #view-mock-exam .panel,
+body.ny-theme-midnight #view-mock-exam .question-card,
+body.ny-theme-midnight #view-mock-result .panel {
+  background: linear-gradient(155deg, rgba(18, 22, 52, .96), rgba(12, 16, 40, .98)) !important;
+  backdrop-filter: none !important;
+}
+body.ny-theme-midnight .book-unit-title { color: #ede6fc !important; }
+body.ny-theme-midnight .book-unit-stat { color: #bdb4da !important; }
+body.ny-theme-midnight .path-grid:before { background: repeating-linear-gradient(to bottom, rgba(164, 180, 248, .32) 0 10px, transparent 10px 20px) !important; z-index: 0 !important; }
+body.ny-theme-midnight .node-card { color: #f4effd !important; position: relative; z-index: 1; }
+body.ny-theme-midnight .node-title { color: #f7f2ff !important; text-shadow: 0 1px 8px rgba(6, 8, 28, .9); }
+body.ny-theme-midnight .node-sub,
+body.ny-theme-midnight .node-status { color: #bfb6da !important; text-shadow: 0 1px 6px rgba(6, 8, 28, .8); }
+body.ny-theme-midnight .node-status em { color: #7ee8be !important; }
+body.ny-theme-midnight .node-card.done .node-circle { background: linear-gradient(145deg, #2cb8a6, #187a84) !important; }
+body.ny-theme-midnight .node-card.challenge .node-circle { background: linear-gradient(145deg, #a27cf2, #5e44b4) !important; }
+body.ny-theme-midnight .lesson-row-list::before { background: rgba(196, 184, 240, .24) !important; }
+body.ny-theme-midnight .lesson-row-btn { background: rgba(34, 38, 76, .84) !important; border-color: rgba(196, 184, 240, .22) !important; color: #f2eefc !important; }
+body.ny-theme-midnight .lesson-row-btn:hover { background: rgba(46, 52, 96, .9) !important; }
+body.ny-theme-midnight .lesson-row-btn::before { border-color: #0e122c !important; background: #98a2e0 !important; }
+body.ny-theme-midnight .lesson-row-btn.done { background: rgba(24, 72, 66, .6) !important; border-color: rgba(102, 212, 174, .38) !important; }
+body.ny-theme-midnight .lesson-row-title { color: #f7f1ff !important; }
+body.ny-theme-midnight .lesson-row-status { color: #c0b7dc !important; }
+body.ny-theme-midnight .lesson-row-btn.done .lesson-row-status { color: #8ee6c2 !important; }
+body.ny-theme-midnight .primary {
+  background: linear-gradient(120deg, #5670cc, #8656ba) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(214, 200, 248, .44) !important;
+  box-shadow: 0 4px 0 #262552 !important;
+}
+body.ny-theme-midnight .secondary {
+  background: rgba(132, 122, 208, .24) !important;
+  color: #f4ecda !important;
+  border: 1px solid rgba(198, 184, 240, .32) !important;
+}
+body.ny-theme-midnight .soft-btn {
+  background: rgba(255, 255, 255, .09) !important;
+  color: #eae2f8 !important;
+  border: 1px solid rgba(198, 184, 240, .24) !important;
+}
+body.ny-theme-midnight .update-notice-trigger,
+body.ny-theme-midnight .update-notice-item p { color: #f0eaf8 !important; }
+body.ny-theme-midnight .update-notice-count { background: #8e7ee4 !important; color: #ffffff !important; }
+body.ny-theme-midnight .update-notice-ver { background: rgba(132, 122, 208, .22) !important; color: #e6dcf8 !important; border-color: rgba(196, 184, 240, .3) !important; }
+body.ny-theme-midnight .update-notice-item { border-top-color: rgba(196, 184, 240, .18) !important; }
+body.ny-theme-midnight .update-notice-chevron { background: rgba(255, 255, 255, .1) !important; color: #e6dcf8 !important; }
+body.ny-theme-midnight .tip-inline { background: rgba(30, 34, 70, .9) !important; color: #e2daf2 !important; border: 1px solid rgba(196, 184, 240, .24) !important; }
+body.ny-theme-midnight .note-item,
+body.ny-theme-midnight .bubble.bot { background: rgba(38, 42, 82, .9) !important; border-color: rgba(196, 184, 240, .22) !important; color: #efe8f8 !important; }
+body.ny-theme-midnight .keybox { background: rgba(68, 54, 42, .86) !important; border-color: rgba(226, 186, 112, .38) !important; color: #f7ead0 !important; }
+body.ny-theme-midnight .keybox > strong { color: #f3d28e !important; }
+body.ny-theme-midnight .keybox ul { color: #efe3ca !important; }
+body.ny-theme-midnight .flash-shell { background: rgba(16, 20, 44, .78) !important; }
+body.ny-theme-midnight .flash-card { background: linear-gradient(145deg, #2d2c5e, #1a1f44) !important; border-color: rgba(196, 184, 240, .28) !important; color: #f5ecd8 !important; box-shadow: none !important; }
+body.ny-theme-midnight .answer-option { background: rgba(34, 38, 76, .86) !important; border-color: rgba(196, 184, 240, .24) !important; color: #f2eefc !important; }
+body.ny-theme-midnight .answer-option.selected { background: rgba(84, 102, 186, .38) !important; border-color: #a6b8f6 !important; color: #fff !important; }
+body.ny-theme-midnight .answer-option.correct { background: rgba(34, 108, 84, .42) !important; border-color: #5cd4a6 !important; color: #dcfff0 !important; }
+body.ny-theme-midnight .answer-option.wrong { background: rgba(146, 54, 72, .42) !important; border-color: #f08a9b !important; color: #ffe4e9 !important; }
+body.ny-theme-midnight .text-answer,
+body.ny-theme-midnight .tutor-input input,
+body.ny-theme-midnight .match-row select,
+body.ny-theme-midnight .profile-name-editor input,
+body.ny-theme-midnight .auth-input {
+  background: rgba(16, 20, 44, .9) !important; border-color: rgba(196, 184, 240, .28) !important; color: #f4effa !important;
+}
+body.ny-theme-midnight .profile-theme-card,
+body.ny-theme-midnight .account-card { background: rgba(34, 38, 76, .86) !important; border-color: rgba(196, 184, 240, .24) !important; color: #f4effd !important; }
+body.ny-theme-midnight .account-username { color: #e8c780 !important; }
+body.ny-theme-midnight .account-sub,
+body.ny-theme-midnight .profile-theme-copy span,
+body.ny-theme-midnight .profile-vis-copy span,
+body.ny-theme-midnight .title-picker-hint,
+body.ny-theme-midnight .profile-displayname-label { color: #c0b6d8 !important; }
+body.ny-theme-midnight .profile-displayname-val,
+body.ny-theme-midnight .title-picker-head,
+body.ny-theme-midnight .account-title,
+body.ny-theme-midnight .profile-vis-copy b { color: #f6eedb !important; }
+body.ny-theme-midnight .avatar-option { background: rgba(36, 40, 78, .88) !important; border-color: rgba(196, 184, 240, .24) !important; }
+body.ny-theme-midnight .avatar-option.selected { background: rgba(96, 108, 198, .38) !important; border-color: #e6c47e !important; }
+body.ny-theme-midnight .ny-currency { background: rgba(232, 194, 118, .18) !important; border-color: rgba(232, 194, 118, .4) !important; color: #f6dfad !important; }
+body.ny-theme-midnight .ny-event-badge { background: rgba(232, 194, 118, .18) !important; color: #f6dfad !important; border-color: rgba(232, 194, 118, .38) !important; }
+body.ny-theme-midnight .ny-milestone { background: rgba(34, 38, 76, .84) !important; border-color: rgba(196, 184, 240, .22) !important; }
+body.ny-theme-midnight .ny-milestone.ready { border-color: rgba(232, 196, 118, .6) !important; background: rgba(54, 46, 86, .9) !important; }
+body.ny-theme-midnight .ny-milestone.claimed { border-color: rgba(102, 200, 160, .44) !important; background: rgba(28, 56, 62, .86) !important; }
+body.ny-theme-midnight .ny-milestone-number { background: rgba(196, 184, 240, .16) !important; color: #f0dfbd !important; }
+body.ny-theme-midnight .ny-milestone-gift { color: #ebd090 !important; }
+body.ny-theme-midnight .ny-milestone-unlock b { color: #f6dfad !important; }
+body.ny-theme-midnight .ny-milestone-unlock small { color: #c0b6d8 !important; }
+body.ny-theme-midnight .ny-milestone-unlock .ny-preview-btn { background: rgba(132, 122, 208, .24) !important; color: #f2e8d4 !important; border-color: rgba(198, 184, 240, .32) !important; }
+body.ny-theme-midnight .ny-star-source,
+body.ny-theme-midnight .ny-no-shop-note { background: rgba(34, 38, 76, .84) !important; border-color: rgba(196, 184, 240, .22) !important; color: #e2daf2 !important; }
+body.ny-theme-midnight .ny-city-frame { border-color: rgba(196, 184, 240, .42) !important; background: #0d1230 !important; }
+body.ny-theme-midnight .ny-city-scrollbar-note { background: linear-gradient(180deg, #0f1436, #0b102c) !important; color: #e8dff8 !important; }
+body.ny-theme-midnight .ny-city-slider-wrap { background: #0b102c !important; color: #e8dff8 !important; }
+body.ny-theme-midnight .ny-star-source b { color: #f1ce86 !important; }
+body.ny-theme-midnight .ny-star-source strong { color: #f6eedb !important; }
+body.ny-theme-midnight .ny-star-source span { color: #c0b6d8 !important; }
+body.ny-theme-midnight .ny-gift-box { background: linear-gradient(160deg, #1b2048, #0e122c) !important; border-color: rgba(232, 196, 118, .54) !important; color: #f4effd !important; }
+body.ny-theme-midnight .ny-gift-box h3 { color: #f7eedb !important; }
+body.ny-theme-midnight .ny-gift-box p,
+body.ny-theme-midnight .ny-avatar-preview-note { color: #c6bce0 !important; }
+body.ny-theme-midnight .ny-avatar-preview-note { background: rgba(34, 38, 76, .88) !important; border-color: rgba(196, 184, 240, .24) !important; }
+body.ny-theme-midnight .ny-building-reward { background: rgba(232, 194, 118, .16) !important; border-color: rgba(232, 194, 118, .36) !important; color: #f6dfad !important; }
+body.ny-theme-midnight .ny-global-preview { background: linear-gradient(105deg, rgba(16, 20, 50, .97), rgba(58, 34, 92, .97)) !important; border-bottom-color: rgba(206, 192, 242, .48) !important; }
+body.ny-theme-midnight .rank-tabs { background: rgba(14, 18, 42, .74) !important; border-color: rgba(196, 184, 240, .24) !important; }
+body.ny-theme-midnight .rank-tab-btn { color: #c0b6da !important; }
+body.ny-theme-midnight .rank-tab-btn.active { background: rgba(112, 128, 220, .38) !important; color: #fff6e6 !important; }
+body.ny-theme-midnight .rank-season-pill { background: rgba(255, 255, 255, .1) !important; border-color: rgba(202, 190, 240, .28) !important; color: #f4ecdc !important; }
+body.ny-theme-midnight .rank-signin-banner { background: linear-gradient(155deg, rgba(24, 28, 62, .88), rgba(14, 18, 44, .92)) !important; border-color: rgba(196, 184, 240, .26) !important; color: #f4effd !important; }
+body.ny-theme-midnight .podium-card { background: linear-gradient(155deg, rgba(26, 30, 66, .88), rgba(14, 18, 44, .92)) !important; border-color: rgba(196, 184, 240, .24) !important; color: #f4effd !important; }
+body.ny-theme-midnight .podium-card.pos-1 { background: linear-gradient(160deg, rgba(68, 52, 46, .9), rgba(34, 30, 72, .94)) !important; border-color: rgba(235, 198, 118, .58) !important; }
+body.ny-theme-midnight .podium-score,
+body.ny-theme-midnight .rank-score-xp { color: #e8c780 !important; }
+body.ny-theme-midnight .rank-list-head { background: rgba(14, 18, 40, .74) !important; color: #bbb2d4 !important; border-bottom-color: rgba(196, 184, 240, .16) !important; }
+body.ny-theme-midnight .rank-row { border-bottom-color: rgba(196, 184, 240, .12) !important; }
+body.ny-theme-midnight .rank-row.is-me { background: rgba(96, 116, 212, .22) !important; }
+body.ny-theme-midnight .rank-pinned-me { background: rgba(34, 38, 76, .92) !important; border-color: rgba(232, 196, 118, .42) !important; color: #f4effd !important; }
+body.ny-theme-midnight .season-record-stat { background: rgba(14, 18, 42, .64) !important; border-color: rgba(196, 184, 240, .18) !important; }
+body.ny-theme-midnight .season-history-head { background: rgba(46, 40, 82, .7) !important; border-bottom-color: rgba(196, 184, 240, .18) !important; }
+body.ny-theme-midnight .season-winner-row.is-me { background: rgba(96, 116, 212, .22) !important; }
+body.ny-theme-midnight .mobile-nav { background: rgba(9, 13, 34, .94) !important; border-top-color: rgba(196, 184, 240, .24) !important; backdrop-filter: blur(12px); }
+body.ny-theme-midnight .mobile-nav button { color: #c0b6da !important; }
+body.ny-theme-midnight .mobile-nav button.active { color: #f6eedb !important; background: rgba(112, 128, 220, .32) !important; }
+body.ny-theme-midnight .toast { background: linear-gradient(110deg, #1d234a, #543478) !important; color: #fff6e6 !important; border: 1px solid #cdb8f0 !important; }
+body.ny-theme-midnight .path-toolbar-label { color: #e6def4 !important; }
+body.ny-theme-midnight .path-toolbar-btn { background: rgba(255, 255, 255, .1) !important; color: #f2eefc !important; border-color: rgba(196, 184, 240, .26) !important; }
+body.ny-theme-midnight .last-result-btn { background: rgba(132, 122, 208, .24) !important; color: #f4ecda !important; border: 1px solid rgba(198, 184, 240, .34) !important; }
+body.ny-theme-midnight .last-result-close { background: rgba(255, 255, 255, .09) !important; color: #c7bede !important; border-color: rgba(196, 184, 240, .22) !important; }
+body.ny-theme-midnight .last-result-ico { background: rgba(132, 122, 208, .2) !important; }
+
+/* Responsive tweaks */
+@media (max-width: 800px) {
+  .ny-city-panorama { width: 1120px; height: 390px; }
+  .ny-panorama-buildings { height: 270px; bottom: 78px; gap: 22px; left: 24px; }
+  .ny-panorama-building { flex-basis: 104px; }
+  .ny-panorama-building:before { bottom: calc(var(--tower-h) * .9) !important; }
+  .ny-tower-structure { height: calc(var(--tower-h) * .9) !important; width: calc(var(--tower-w) * .92) !important; }
+  .ny-tower-number { top: calc(100% - var(--tower-h) * .9 + 10px); }
+  .ny-panorama-title { font-size: 21px; left: 24px; }
+  .ny-panorama-subtitle { left: 26px; }
+}
+@media (max-width: 650px) {
+  .ny-poster { grid-template-columns: minmax(0, 1fr) 108px; padding: 20px 18px; min-height: 196px; border-radius: 22px; gap: 10px; }
+  .ny-poster-art { min-height: 120px; }
+  .ny-poster-orb { width: 92px; height: 92px; }
+  .ny-poster-orb b { font-size: 28px; }
+  .ny-poster-orb span { font-size: 7px; letter-spacing: 1.2px; }
+  .ny-poster-burst { width: 58px; height: 58px; }
+  .ny-poster-burst.two { display: none; }
+  .ny-poster-skyline { display: none; }
+  .ny-poster h2 { font-size: 22px; }
+  .ny-poster p { font-size: 11.5px; }
+  .ny-poster-cta { font-size: 11.5px; padding: 8px 12px; min-height: 36px; }
+  .ny-star-guide { grid-template-columns: 1fr; }
+  .ny-milestones-grid { grid-template-columns: 1fr; }
+  .ny-global-fireworks { opacity: .6; }
+  .ny-global-fireworks .f6 { display: none; }
+  .ny-global-preview { padding: 7px 10px; font-size: 11px; gap: 8px; }
+  .ny-global-preview button { padding: 6px 9px; font-size: 10.5px; }
+  .ny-city-panorama { width: 1060px; height: 355px; }
+  .ny-panorama-buildings { height: 235px; bottom: 74px; gap: 18px; left: 18px; }
+  .ny-panorama-building:before { bottom: calc(var(--tower-h) * .82) !important; }
+  .ny-tower-structure { height: calc(var(--tower-h) * .82) !important; width: calc(var(--tower-w) * .88) !important; }
+  .ny-tower-number { top: calc(100% - var(--tower-h) * .82 + 8px); }
+  .ny-panorama-title { top: 18px; font-size: 18px; letter-spacing: 2px; left: 18px; }
+  .ny-panorama-subtitle { top: 46px; left: 20px; font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny-global-fireworks .ny-fw,
+  .ny-global-fireworks::before,
+  .ny-poster-burst,
+  .ny-panorama-firework,
+  .ny-gift-box .gift-icon { animation: none !important; }
+  .ny-global-fireworks .ny-fw { opacity: .36; transform: scale(.86); }
+}
 </style>
 </head>
 <body>
+<div class="ny-global-fireworks" aria-hidden="true">
+  <span class="ny-fw fw-gold f1"></span>
+  <span class="ny-fw fw-rose f2"></span>
+  <span class="ny-fw fw-amber f3"></span>
+  <span class="ny-fw fw-cyan f4"></span>
+  <span class="ny-fw fw-violet f5"></span>
+  <span class="ny-fw fw-gold f6"></span>
+  <span class="ny-fw fw-rose f7"></span>
+  <span class="ny-fw fw-cyan f8"></span>
+  <span class="ny-fw fw-violet f9"></span>
+</div>
 <div class="app">
   <header class="topbar">
     <div class="brand" id="brandHomeBtn" role="button" tabindex="0" aria-label="Sử Quest — Về trang chủ Lộ trình học">
@@ -4166,11 +5229,19 @@ body.winter-theme-active .season-empty-mini { color: #a7c5df; }
           <button type="button" class="update-notice-trigger" id="updateNoticeToggle" aria-expanded="false" aria-controls="updateNoticeBody">
             <span class="update-notice-title">
               <span>📣 Thông báo</span>
-              <span class="update-notice-count">2</span>
+              <span class="update-notice-count">3</span>
             </span>
             <span class="update-notice-chevron" aria-hidden="true">▾</span>
           </button>
           <div class="update-notice-body" id="updateNoticeBody">
+            <div class="update-notice-item">
+              <div class="update-notice-item-head">
+                <span>1/1/2027</span>
+                <span class="update-notice-ver">Phiên bản cập nhật 3.4.0</span>
+              </div>
+              <p><b>Nội dung cập nhật:</b> Chính thức khai mạc sự kiện năm mới <b>Thành phố Sử Quest 2027</b> (từ <b>00:00 ngày 01/01/2027</b> đến hết <b>31/01/2027</b>)! Hoàn thành bài học, ôn lỗi sai hoặc luyện 10 câu ngẫu nhiên để tích lũy <b>Sao pháo hoa</b> (XP ÷ 10), cùng thắp sáng <b>8 công trình biểu tượng</b> (270 ✦) và nhận vĩnh viễn 4 avatar mới (🐐, 🎋, 🌼, 🎆), 2 danh hiệu cùng 2 theme galaxy <b>Xuân Phú Quý</b> &amp; <b>Dạ Hội Ngân Hà</b>. Toàn bộ avatar và theme <b>Winter Blue Dream</b> đã sở hữu vẫn được giữ nguyên trong Hồ sơ!</p>
+              <p>Chúc bạn năm mới 2027 rực rỡ, nhiều niềm vui và học Sử thật hiệu quả!</p>
+            </div>
             <div class="update-notice-item">
               <div class="update-notice-item-head">
                 <span>27/12/2026</span>
@@ -4217,6 +5288,34 @@ body.winter-theme-active .season-empty-mini { color: #a7c5df; }
           </div>
         </div>
 
+        <div class="ny-poster hide" id="nyPoster" data-ny-poster role="button" tabindex="0" aria-label="Mở sự kiện Tết 2027 — Thành phố Sử Quest">
+          <div class="ny-poster-copy">
+            <div class="ny-kicker">✦ SỰ KIỆN ĐẶC BIỆT · TẾT ĐINH MÙI 2027</div>
+            <h2>THÀNH PHỐ SỬ QUEST<br>BỪNG SÁNG 2027 🎆</h2>
+            <p>Mỗi bài học hoàn thành hóa thành Sao pháo hoa, cùng thắp sáng 8 công trình biểu tượng của Thành phố Sử Quest và mở khóa quà năm mới!</p>
+            <div class="ny-poster-meta">
+              <div class="ny-countdown">⏳ Còn lại <b data-ny-countdown>-- ngày -- giờ</b></div>
+              <span class="ny-poster-cta" aria-hidden="true">🎇 Bước vào Thành phố Sử Quest</span>
+            </div>
+          </div>
+          <div class="ny-poster-art" aria-hidden="true">
+            <span class="ny-poster-burst one"></span>
+            <span class="ny-poster-burst two"></span>
+            <div class="ny-poster-orb">
+              <b>2027</b>
+              <span>Sử Quest</span>
+            </div>
+            <div class="ny-poster-skyline">
+              <i style="height:24px"></i>
+              <i style="height:38px"></i>
+              <i style="height:30px"></i>
+              <i style="height:46px"></i>
+              <i style="height:34px"></i>
+              <i style="height:26px"></i>
+            </div>
+          </div>
+        </div>
+
         <div class="quick-grid">
           <div class="quick-card"><div class="big">📖</div><b id="doneCount">0/49</b><span>Bài nhỏ hoàn thành</span></div>
           <div class="quick-card"><div class="big">🧠</div><b id="questionCount">0</b><span>Lượt câu đã trả lời</span></div>
@@ -4227,10 +5326,10 @@ body.winter-theme-active .season-empty-mini { color: #a7c5df; }
         <div id="pathRoot"></div>
 
         <div class="tip-inline"><span style="font-size:21px">💬</span><span><b>Gợi ý:</b> Mỗi bài nhỏ đều có thể học tự do, gồm phần ghi nhớ, thẻ lật và tối đa 6 câu hỏi luyện tập mỗi lượt. Hoàn thành hết các bài nhỏ trong phần để mở khóa Thử thách cuối phần.</span></div>
-        <div class="footer-note" id="appFooterNote">Sử Quest 3.3.2 · Hỗ trợ lưu trên thiết bị và đồng bộ đám mây</div>
+        <div class="footer-note" id="appFooterNote">Sử Quest 3.4.0 · Hỗ trợ lưu trên thiết bị và đồng bộ đám mây</div>
       </section>
 
-      <section class="view" id="view-event"><div id="winterRoot"></div></section>
+      <section class="view" id="view-event"><div id="winterRoot"></div><div id="newYearRoot" class="hide"></div></section>
       <section class="view" id="view-lesson"></section>
       <section class="view" id="view-quiz"></section>
       <section class="view" id="view-result"></section>
@@ -4351,7 +5450,7 @@ body.winter-theme-active .season-empty-mini { color: #a7c5df; }
         </div>
         <div class="panel" style="margin-top:18px">
           <h3>Quản lý dữ liệu</h3>
-          <p class="muted" style="font-size:12px">Bản sao lưu bao gồm tiến độ học, XP, avatar đang dùng, avatar Noel đã sở hữu, kẹo sự kiện, năng lượng, theme và cài đặt âm thanh.</p>
+          <p class="muted" style="font-size:12px">Bản sao lưu bao gồm tiến độ học, XP, danh hiệu, avatar đang dùng, bộ sưu tập &amp; theme Noel, Sao pháo hoa &amp; quà Tết 2027 và cài đặt âm thanh.</p>
           <div class="button-row">
             <button class="secondary" id="exportData">⬇ Xuất tiến độ</button>
             <label class="soft-btn" for="importFile" style="display:inline-flex;align-items:center;cursor:pointer">⬆ Nhập tiến độ</label>
@@ -4384,7 +5483,7 @@ body.winter-theme-active .season-empty-mini { color: #a7c5df; }
 /* ==========================================================================
    1. CẤU HÌNH & TIỆN ÍCH CƠ BẢN
    ========================================================================== */
-const APP_VERSION = "3.3.2";
+const APP_VERSION = "3.4.0";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
@@ -4493,9 +5592,13 @@ const STORAGE_KEY = "suQuest_v2_progress";
 const FULL_BACKUP_KEY = "suQuest_v2_full_autosnapshot";
 const BACKUP_FORMAT = "su-quest-full-backup";
 const WINTER_STORAGE_KEY = "suQuest_winter_candy_2026";
+const NEWYEAR_STORAGE_KEY = "suQuest_newyear_festival_2027";
 const AUDIO_SETTINGS_KEY = "suQuest_audio_settings";
 const LAST_RESULT_KEY = "suQuest_last_result";
 const WINTER_END = new Date("2026-12-30T23:59:59+07:00").getTime();
+const NY_START = new Date("2027-01-01T00:00:00+07:00").getTime();
+const NY_END = new Date("2027-01-31T23:59:59+07:00").getTime();
+const NY_EARLY_TEST = typeof location !== "undefined" && new URLSearchParams(location.search).get("testNewYear") === "1";
 const WINTER_MAX_ENERGY = 3;
 const WINTER_RECHARGE_MS = 15 * 60 * 1000;
 const WINTER_AVATARS = [
@@ -4505,12 +5608,68 @@ const WINTER_AVATARS = [
   { icon: "🎁", name: "Hộp quà" },
   { icon: "🎅", name: "Ông già Noel" }
 ];
+const NEWYEAR_DISTRICTS = [
+  { id: "gate", name: "Cổng Khai Xuân", icon: "🏮", desc: "Cánh cổng chào đón vào Thành phố Sử Quest.", cost: 20, reward: { type: "avatar", value: "🐐", label: "Avatar Linh Dương", icon: "🐐" } },
+  { id: "bakery", name: "Tiệm Bánh Mứt", icon: "🍬", desc: "Góc phố thơm hương Tết truyền thống.", cost: 50, reward: { type: "title", value: "khai-xuan-2027", label: "Danh hiệu Khai Xuân 2027", icon: "🏅" } },
+  { id: "bookshop", name: "Hiệu Sách Ánh Sao", icon: "📚", desc: "Kho tri thức soi sáng Thành phố Sử Quest.", cost: 85, reward: { type: "avatar", value: "🎋", label: "Avatar Cành Lộc", icon: "🎋" } },
+  { id: "academy", name: "Trung Tâm Tri Thức", icon: "🏛️", desc: "Biểu tượng học thuật giữa lòng Thành phố Sử Quest.", cost: 120, reward: { type: "theme", value: "champagne", label: "Theme Xuân Phú Quý", icon: "🥂" } },
+  { id: "garden", name: "Vườn Mai", icon: "🌼", desc: "Sắc mai vàng báo hiệu mùa xuân sang.", cost: 160, reward: { type: "avatar", value: "🌼", label: "Avatar Mai Vàng", icon: "🌼" } },
+  { id: "fireworks", name: "Sân Khấu Pháo Hoa", icon: "🎆", desc: "Nơi bầu trời đêm Thành phố rực sáng.", cost: 195, reward: { type: "avatar", value: "🎆", label: "Avatar Pháo Hoa", icon: "🎆" } },
+  { id: "clock", name: "Tháp Đồng Hồ", icon: "🕰️", desc: "Đếm nhịp thời khắc giao thừa 2027.", cost: 235, reward: { type: "title", value: "nguoi-thap-sang", label: "Danh hiệu Người Thắp Sáng", icon: "✨" } },
+  { id: "palace", name: "Cung Điện Ánh Sáng", icon: "🏰", desc: "Công trình đỉnh cao của Thành phố Sử Quest.", cost: 270, reward: { type: "theme", value: "midnight", label: "Theme Dạ Hội Ngân Hà", icon: "🌌" } }
+];
+const NEWYEAR_THEMES = [
+  { key: "champagne", name: "Xuân Phú Quý", subtitle: "Champagne Galaxy", desc: "Đỏ rượu nhung – tím ngân hà chuyển sắc vàng champagne rực rỡ.", icon: "🥂" },
+  { key: "midnight", name: "Dạ Hội Ngân Hà", subtitle: "Midnight Galaxy", desc: "Đêm chàm tím vũ trụ rực rỡ ánh pháo hoa và chữ sáng rõ nét.", icon: "🌌" }
+];
+const NEWYEAR_BADGE_LABELS = {};
+const newYearDefault = () => ({
+  sparkles: 0,
+  litBuildings: [],
+  claimedBuildings: [],
+  ownedAvatars: [],
+  ownedThemes: [],
+  ownedBadges: [],
+  ownedFrames: [],
+  ownedEffects: [],
+  equippedTheme: "default",
+  equippedFrame: "",
+  equippedEffect: "",
+  totalRuns: 0,
+  starPointLog: []
+});
+function normalizeNewYearData(source) {
+  const base = newYearDefault();
+  const src = source && typeof source === "object" && !Array.isArray(source) ? source : {};
+  const d = { ...base, ...src };
+  d.sparkles = Math.max(0, Math.round((Number(d.sparkles) || 0) * 10) / 10);
+  const validIds = new Set(NEWYEAR_DISTRICTS.map(x => x.id));
+  const validAvatars = new Set(NEWYEAR_DISTRICTS.filter(b => b.reward.type === "avatar").map(b => b.reward.value));
+  const validThemes = new Set(NEWYEAR_THEMES.map(t => t.key));
+  d.litBuildings = Array.isArray(d.litBuildings) ? [...new Set(d.litBuildings.filter(id => validIds.has(id)))] : [];
+  d.claimedBuildings = Array.isArray(d.claimedBuildings) ? [...new Set(d.claimedBuildings.filter(id => validIds.has(id)))] : [];
+  d.ownedAvatars = Array.isArray(d.ownedAvatars) ? [...new Set(d.ownedAvatars.filter(x => validAvatars.has(x)))] : [];
+  d.ownedThemes = Array.isArray(d.ownedThemes) ? [...new Set(d.ownedThemes.filter(x => validThemes.has(x)))] : [];
+  d.ownedBadges = Array.isArray(d.ownedBadges) ? [...new Set(d.ownedBadges.filter(x => typeof x === "string" && x.trim()))] : [];
+  d.ownedFrames = Array.isArray(d.ownedFrames) ? [...new Set(d.ownedFrames.filter(x => typeof x === "string" && x.trim()))] : [];
+  d.ownedEffects = Array.isArray(d.ownedEffects) ? [...new Set(d.ownedEffects.filter(x => typeof x === "string" && x.trim()))] : [];
+  if (!["default", "champagne", "midnight"].includes(d.equippedTheme) || (d.equippedTheme !== "default" && !d.ownedThemes.includes(d.equippedTheme))) {
+    d.equippedTheme = "default";
+  }
+  d.equippedFrame = typeof d.equippedFrame === "string" && d.ownedFrames.includes(d.equippedFrame) ? d.equippedFrame : "";
+  d.equippedEffect = typeof d.equippedEffect === "string" && d.ownedEffects.includes(d.equippedEffect) ? d.equippedEffect : "";
+  d.totalRuns = Math.max(0, Math.floor(Number(d.totalRuns) || 0));
+  d.starPointLog = Array.isArray(d.starPointLog) ? d.starPointLog.slice(0, 60) : [];
+  return d;
+}
 
 // Danh hiệu sự kiện giới hạn (sẵn sàng bổ sung cho các event sắp tới)
 const EVENT_TITLE_CATALOG = [
   { id: "season_podium", title: "Tinh anh Mùa giải", icon: "🏅", tierClass: "rank-tier-4", desc: "Lọt Top 3 bảng xếp hạng mùa 2 tuần ít nhất 1 lần." },
   { id: "season_champ", title: "Quán quân Mùa giải", icon: "👑", tierClass: "rank-tier-5", desc: "Đạt Hạng 1 bảng xếp hạng mùa 2 tuần ít nhất 1 lần." },
-  { id: "season_legend", title: "Huyền thoại Sử Quest", icon: "💎", tierClass: "rank-tier-6", desc: "Lọt Top 3 bảng xếp hạng mùa 2 tuần từ 3 lần trở lên." }
+  { id: "season_legend", title: "Huyền thoại Sử Quest", icon: "💎", tierClass: "rank-tier-6", desc: "Lọt Top 3 bảng xếp hạng mùa 2 tuần từ 3 lần trở lên." },
+  { id: "khai-xuan-2027", title: "Khai Xuân 2027", icon: "🏅", tierClass: "rank-tier-4", desc: "Thắp sáng Tiệm Bánh Mứt tại Thành phố Sử Quest · Tết 2027." },
+  { id: "nguoi-thap-sang", title: "Người Thắp Sáng", icon: "✨", tierClass: "rank-tier-5", desc: "Thắp sáng Tháp Đồng Hồ tại Thành phố Sử Quest · Tết 2027." }
 ];
 const DISPLAY_NAME_MAX_LEN = 20;
 
@@ -4628,7 +5787,8 @@ const defaultState = () => ({
   mistakesCleared: 0,
   flashFlippedCount: 0,
   unlockedTiers: {},
-  lastLevelSeen: null
+  lastLevelSeen: null,
+  newYearData: newYearDefault()
 });
 
 const winterDefault = () => ({
@@ -4755,6 +5915,7 @@ function normalizeProgressState(raw) {
   if (next.lastLevelSeen !== null && (!Number.isFinite(Number(next.lastLevelSeen)) || Number(next.lastLevelSeen) < 1)) {
     next.lastLevelSeen = null;
   }
+  next.newYearData = normalizeNewYearData(next.newYearData);
   return next;
 }
 
@@ -4790,6 +5951,19 @@ try {
 } catch (e) {
   console.warn("Không đọc được dữ liệu sự kiện Noel; thử khôi phục từ bản sao lưu tự động", e);
   if (previousAutoBackup && isValidWinterData(previousAutoBackup.winterData)) winterData = normalizeWinterData(previousAutoBackup.winterData);
+}
+
+try {
+  const rawNy = localStorage.getItem(NEWYEAR_STORAGE_KEY);
+  if (rawNy) {
+    const parsedNy = JSON.parse(rawNy);
+    if (parsedNy && typeof parsedNy === "object" && Number.isFinite(Number(parsedNy.sparkles))) {
+      const hasStateNy = state.newYearData && (state.newYearData.sparkles > 0 || state.newYearData.litBuildings.length > 0 || state.newYearData.claimedBuildings.length > 0);
+      if (!hasStateNy) state.newYearData = normalizeNewYearData(parsedNy);
+    }
+  }
+} catch (e) {
+  console.warn("Không đọc được dữ liệu sự kiện Tết 2027 cục bộ", e);
 }
 
 try {
@@ -5446,16 +6620,30 @@ const CelebrationFX = (() => {
 
     const isMobile = w < 640;
     const isWinter = document.body.classList.contains("winter-theme-active");
+    const isNyChampagne = document.body.classList.contains("ny-theme-champagne");
+    const isNyMidnight = document.body.classList.contains("ny-theme-midnight");
     const palettes = {
-      perfect: isWinter
-        ? ["#ffd978", "#7ce2ff", "#ffffff", "#58e0b8", "#f7a8ff"]
-        : ["#f7c948", "#4779ea", "#31b98b", "#f17da2", "#ff9f43"],
-      great: isWinter
-        ? ["#71dfbd", "#8de3ff", "#ffd978", "#ffffff", "#56b9ef"]
-        : ["#31b98b", "#4779ea", "#f7c948", "#65c9ff", "#f17da2"],
-      standard: isWinter
-        ? ["#8ad8ff", "#d9f4ff", "#ffd978", "#56b9ef"]
-        : ["#4779ea", "#6e91ef", "#31b98b", "#f7c948"],
+      perfect: isNyChampagne
+        ? ["#f6d48a", "#d99252", "#f5e3c2", "#c85b5e", "#e8b45c"]
+        : isNyMidnight
+          ? ["#f4d692", "#8ecae6", "#c6b0ef", "#f2f0ff", "#e89ec6"]
+          : isWinter
+            ? ["#ffd978", "#7ce2ff", "#ffffff", "#58e0b8", "#f7a8ff"]
+            : ["#f7c948", "#4779ea", "#31b98b", "#f17da2", "#ff9f43"],
+      great: isNyChampagne
+        ? ["#f2ce85", "#e2a266", "#fff1d6", "#b84955"]
+        : isNyMidnight
+          ? ["#96cff0", "#c2aff0", "#f2d491", "#ffffff"]
+          : isWinter
+            ? ["#71dfbd", "#8de3ff", "#ffd978", "#ffffff", "#56b9ef"]
+            : ["#31b98b", "#4779ea", "#f7c948", "#65c9ff", "#f17da2"],
+      standard: isNyChampagne
+        ? ["#e8be72", "#d97a68", "#f8e8c8"]
+        : isNyMidnight
+          ? ["#9cb4f0", "#d4b5f5", "#f0d494"]
+          : isWinter
+            ? ["#8ad8ff", "#d9f4ff", "#ffd978", "#56b9ef"]
+            : ["#4779ea", "#6e91ef", "#31b98b", "#f7c948"],
       support: ["#8db2f7", "#a5e1ca", "#fde396"]
     };
     const colors = palettes[tier] || palettes.standard;
@@ -5611,7 +6799,10 @@ function updateTop() {
   $("#streakTop").textContent = state.streak;
   $("#heartsTop").textContent = state.hearts;
   const profileAvatar = $("#profileBtn");
-  if (profileAvatar) profileAvatar.textContent = state.avatar || "🧑‍🎓";
+  if (profileAvatar) {
+    profileAvatar.textContent = state.avatar || "🧑‍🎓";
+    profileAvatar.classList.toggle("frame-mai-vang", state.newYearData?.equippedFrame === "mai-vang");
+  }
 
   const done = state.completed.length;
   $("#doneCount").textContent = `${done}/${lessons.length}`;
@@ -5790,11 +6981,17 @@ function renderHome() {
   });
 }
 
+function isAnyThemePreviewActive() {
+  return !!(nyThemePreview || winterPreviewOpen);
+}
+function guardThemePreview(label = "thao tác này") {
+  if (!isAnyThemePreviewActive()) return false;
+  toast(`Đang xem thử theme — không thể ${label}. Hãy nhấn "Kết thúc xem thử" trước nhé!`);
+  return true;
+}
+
 function openLesson(id) {
-  if (winterPreviewOpen) {
-    toast("Đang xem thử theme — không thể bắt đầu bài học. Hãy kết thúc xem thử trước nhé!");
-    return;
-  }
+  if (guardThemePreview("bắt đầu bài học")) return;
   const lesson = lessons.find(l => l.id === id);
   if (!lesson) return;
   if (!Array.isArray(state.studied)) state.studied = [];
@@ -5899,6 +7096,7 @@ function updateFlash() {
 }
 
 function startLessonQuiz(id) {
+  if (guardThemePreview("bắt đầu luyện tập")) return;
   const l = lessons.find(x => x.id === id);
   if (!l) return;
   if (!l.qs.length) {
@@ -5913,6 +7111,7 @@ function startLessonQuiz(id) {
 }
 
 function launchQuiz(questions, meta = {}) {
+  if (guardThemePreview("bắt đầu lượt luyện tập")) return;
   quizState = {
     questions: shuffle(questions).map(shuffleQuestion),
     index: 0,
@@ -6745,6 +7944,7 @@ function checkProgressionUnlocks(opts = {}) {
 }
 
 function claimDailyQuest(questId) {
+  if (guardThemePreview("nhận thưởng nhiệm vụ")) return;
   const dq = ensureDailyQuests();
   const item = dq.items.find(q => q.id === questId);
   if (!item || item.claimed || item.progress < item.target) return;
@@ -6772,6 +7972,7 @@ function rollDailyChestReward() {
 }
 
 function openDailyChest() {
+  if (guardThemePreview("mở rương thưởng")) return;
   if (dailyChestOpening) return;
   const dq = ensureDailyQuests();
   if (!dq.items.every(q => q.claimed) || dq.chestClaimed) return;
@@ -6872,6 +8073,7 @@ function renderResultScreen(res, { animate = false } = {}) {
         <div class="score-chip">🎯 <span id="resScoreNum">${animate ? 0 : res.score}</span>/${res.total} câu đúng</div>
         <div class="score-chip">📊 <span id="resPctNum">${animate ? 0 : res.pct}</span>% chính xác</div>
         <div class="score-chip">⚡ <span id="resXpNum">${animate ? "+0" : "+" + res.earnedXp}</span> XP</div>
+        ${res.earnedSparkles > 0 ? `<div class="score-chip" style="background:#fdf2d4;color:#734b18;border:1px solid #ead093"><span class="ny-firework-star">✦</span> +${formatSparkleCount(res.earnedSparkles)} Sao pháo hoa</div>` : ""}
       </div>
       ${res.bonus ? `<div class="keybox" style="max-width:460px;margin:12px auto"><strong>🎁 Thưởng thêm +${res.bonus} XP</strong><ul><li>${esc(res.bonusLabel)}</li></ul></div>` : ""}
       ${unlockedItems.length ? `
@@ -7015,6 +8217,15 @@ function finishQuiz() {
       ? "Đã hoàn thành thử thách phần."
       : "Thưởng hoàn thành lượt luyện tập.";
 
+  const earnedXpTotal = score * 10 + bonus;
+  let earnedSparkles = 0;
+  if (typeof isNewYearEventActive === "function" && isNewYearEventActive()) {
+    const validForStars = (s.mode === "lesson" && passed) || s.mode === "mistakes" || s.mode === "review" || s.mode === "daily";
+    if (validForStars && earnedXpTotal > 0) {
+      earnedSparkles = awardStarPoints(s.mode, earnedXpTotal);
+    }
+  }
+
   lastResultBannerDismissed = false;
   lastCompletedResult = {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -7027,7 +8238,8 @@ function finishQuiz() {
     pct,
     passed,
     bonus,
-    earnedXp: score * 10 + bonus,
+    earnedXp: earnedXpTotal,
+    earnedSparkles,
     tier,
     tierBadge: tierMeta.badge,
     tierLabel: tierMeta.label,
@@ -7053,6 +8265,7 @@ function finishQuiz() {
 }
 
 function startChallenge(unitId) {
+  if (guardThemePreview("bắt đầu thử thách")) return;
   const u = units.find(x => x.id === unitId);
   if (!u || !unitDone(unitId)) {
     toast(`Hoàn thành hết ${unitLessons(unitId).length} bài nhỏ để mở thử thách nhé!`);
@@ -7194,6 +8407,7 @@ function renderChallenges() {
 }
 
 function openMockExam(examId) {
+  if (guardThemePreview("làm đề thi thử")) return;
   const exam = mockExams.find(x => x.id === examId);
   if (!exam) return;
   const p1 = Array.isArray(exam.part1) ? exam.part1 : [];
@@ -7570,10 +8784,12 @@ function renderMockExamResult() {
 }
 
 function startDaily() {
+  if (guardThemePreview("bắt đầu thử thách mỗi ngày")) return;
   launchQuiz(shuffle(getAllQs()).slice(0, 10), { mode: "daily", title: "Thử thách mỗi ngày" });
 }
 
 function startReview() {
+  if (guardThemePreview("ôn tập ngẫu nhiên")) return;
   const learnedIds = new Set(state.completed);
   const pool = lessons.filter(l => learnedIds.has(l.id)).flatMap(l => l.qs);
   if (pool.length < 10) {
@@ -7730,6 +8946,11 @@ function openProfile(opts = {}) {
       <span class="dot"></span>
       <span>${t.icon} ${esc(t.title)}</span>
     </button>`).join("");
+  const ny = ensureNewYearState();
+  if (Array.isArray(ny.ownedBadges) && ny.ownedBadges.includes("khai-xuan-2027")) {
+    if (!Array.isArray(state.ownedTitles)) state.ownedTitles = [];
+    if (!state.ownedTitles.includes("khai-xuan-2027")) state.ownedTitles.push("khai-xuan-2027");
+  }
   const rankCard = `
     <div class="profile-rank-card ${activeTitle.tierClass}">
       <div class="profile-rank-emblem" aria-hidden="true">${activeTitle.icon}</div>
@@ -7744,39 +8965,82 @@ function openProfile(opts = {}) {
       <span>🏷️ Đổi danh hiệu đã sở hữu</span>
     </div>
     <div class="title-picker">${titleChips}</div>
-    <p class="title-picker-hint">Danh hiệu cấp độ tự mở khi lên cấp. Các danh hiệu giới hạn từ sự kiện sắp tới cũng sẽ hiển thị tại đây.</p>`;
+    <p class="title-picker-hint">Danh hiệu cấp độ tự mở khi lên cấp. Danh hiệu giới hạn từ mùa giải và sự kiện cũng sẽ hiển thị tại đây.</p>`;
+  const cosmeticsBlock = "";
 
-  const avatars = [...new Set(["🍀", "🐱", "🐰", "🐻", "👩‍🎓", "🧑‍🎓", ...(winterData?.ownedAvatars || [])])];
+  const avatars = [...new Set(["🍀", "🐱", "🐰", "🐻", "👩‍🎓", "🧑‍🎓", ...(winterData?.ownedAvatars || []), ...(ny.ownedAvatars || [])])];
   const choices = avatars.map(a => `
-    <button type="button" class="avatar-option ${a === (state.avatar || "🧑‍🎓") ? "selected" : ""}" data-avatar="${a}" aria-label="Chọn avatar ${a}">${a}</button>`).join("");
-  const themePanel = winterData?.themeOwned
-    ? `<div class="profile-theme-card">
-         <div class="profile-theme-copy">
-           <b>❄️ Winter Blue Dream</b>
-           <span>${winterData.themeEquipped ? "Đang được áp dụng trên toàn website." : "Đã sở hữu · Chưa trang bị."}</span>
-         </div>
-         <button type="button" class="${winterData.themeEquipped ? "soft-btn" : "primary"}" data-profile-theme>${winterData.themeEquipped ? "Gỡ theme" : "Trang bị theme"}</button>
-       </div>`
-    : `<div class="profile-theme-card">
-         <div class="profile-theme-copy">
-           <b>❄️ Winter Blue Dream</b>
-           <span>Theme Noel chưa có trong bộ sưu tập của bạn.</span>
-         </div>
-         <button type="button" class="secondary" data-profile-shop>Đến cửa hàng</button>
-       </div>`;
+    <button type="button" class="avatar-option ${a === (state.avatar || "🧑‍🎓") ? "selected" : ""}" data-avatar="${esc(a)}" aria-label="Chọn avatar ${esc(a)}">${esc(a)}</button>`).join("");
+
+  const activeThemeKey = getEquippedThemeKey();
+  const themeCards = [];
+  themeCards.push(`
+    <div class="profile-theme-card">
+      <div class="profile-theme-copy">
+        <b>🌿 Giao diện mặc định</b>
+        <span>${activeThemeKey === "default" ? "Đang được áp dụng trên toàn website." : "Sáng sủa, tối giản và dịu mắt."}</span>
+      </div>
+      <button type="button" class="${activeThemeKey === "default" ? "soft-btn" : "secondary"}" data-equip-theme="default" ${activeThemeKey === "default" ? "disabled" : ""}>${activeThemeKey === "default" ? "Đang dùng" : "Sử dụng"}</button>
+    </div>`);
+
+  if (winterData?.themeOwned) {
+    const eq = activeThemeKey === "winter";
+    themeCards.push(`
+      <div class="profile-theme-card">
+        <div class="profile-theme-copy">
+          <b>❄️ Winter Blue Dream</b>
+          <span>${eq ? "Đang áp dụng · Đã lưu giữ vĩnh viễn từ sự kiện Noel." : "Đã sở hữu · Luôn sẵn sàng sử dụng."}</span>
+        </div>
+        <button type="button" class="${eq ? "soft-btn" : "primary"}" data-equip-theme="${eq ? "default" : "winter"}">${eq ? "Gỡ theme" : "Trang bị"}</button>
+      </div>`);
+  } else if (winterIsOpen()) {
+    themeCards.push(`
+      <div class="profile-theme-card">
+        <div class="profile-theme-copy">
+          <b>❄️ Winter Blue Dream</b>
+          <span>Theme Noel chưa có trong bộ sưu tập của bạn.</span>
+        </div>
+        <button type="button" class="secondary" data-profile-shop>Đến cửa hàng</button>
+      </div>`);
+  }
+
+  NEWYEAR_THEMES.forEach(t => {
+    const owned = ny.ownedThemes.includes(t.key);
+    const eq = activeThemeKey === t.key;
+    if (owned) {
+      themeCards.push(`
+        <div class="profile-theme-card">
+          <div class="profile-theme-copy">
+            <b>${t.icon} ${esc(t.name)}</b>
+            <span>${eq ? "Đang được áp dụng trên toàn website." : esc(t.desc)}</span>
+          </div>
+          <button type="button" class="${eq ? "soft-btn" : "primary"}" data-equip-theme="${eq ? "default" : t.key}">${eq ? "Gỡ theme" : "Trang bị"}</button>
+        </div>`);
+    } else if (isNewYearEventActive()) {
+      themeCards.push(`
+        <div class="profile-theme-card">
+          <div class="profile-theme-copy">
+            <b>${t.icon} ${esc(t.name)}</b>
+            <span>Mở khóa tại Thành phố Sử Quest · Tết 2027.</span>
+          </div>
+          <button type="button" class="secondary" data-ny-preview-theme="${t.key}">👁 Xem thử</button>
+        </div>`);
+    }
+  });
 
   const signedIn = !!window.SuQuestCloud?.getSummary?.().signedIn;
   modal(
     "Thông tin cá nhân",
     `${accountCard}
      ${rankCard}
+     ${cosmeticsBlock}
      <div class="divider"></div>
      <p style="margin:0 0 8px">Chọn avatar bạn đã sở hữu để thay đổi biểu tượng đại diện.</p>
      <div class="avatar-picker">${choices}</div>
      <div class="divider"></div>
      <h4 style="margin:0 0 7px;font-size:14px">🎨 Giao diện của bạn</h4>
-     ${themePanel}
-     <p style="font-size:11px;margin:12px 0 0">${signedIn ? "Toàn bộ tiến độ, tên người dùng, danh hiệu, avatar, theme, vật phẩm Noel và cài đặt đang tự động đồng bộ qua tài khoản." : "Avatar, danh hiệu và theme đang lưu trên thiết bị này. Đăng nhập phía trên để đồng bộ qua lại giữa máy tính và điện thoại."} Để chỉnh nhạc nền và âm thanh, hãy nhấn biểu tượng loa kế bên avatar.</p>`
+     ${themeCards.join("")}
+     <p style="font-size:11px;margin:12px 0 0">${signedIn ? "Toàn bộ tiến độ, tên người dùng, danh hiệu, avatar, theme, vật phẩm Noel &amp; Tết 2027 và cài đặt đang tự động đồng bộ qua tài khoản." : "Avatar, danh hiệu và theme đang lưu trên thiết bị này. Đăng nhập phía trên để đồng bộ qua lại giữa máy tính và điện thoại."} Để chỉnh nhạc nền và âm thanh, hãy nhấn biểu tượng loa kế bên avatar.</p>`
   );
   if (profileEditingName) {
     setTimeout(() => {
@@ -8187,6 +9451,7 @@ function renderMistakes() {
 }
 
 function startMistakeQuiz() {
+  if (guardThemePreview("ôn lỗi sai")) return;
   const qs = state.mistakes.map(id => getAllQs().find(q => q.uid === id)).filter(Boolean);
   if (qs.length) launchQuiz(qs, { mode: "mistakes", title: "Ôn lại lỗi sai" });
 }
@@ -8549,14 +9814,20 @@ function importProgress(file) {
       saveWinter();
       winterRun = null;
       winterPreviewOpen = false;
+      nyThemePreview = null;
       $("#winterPreviewBar")?.remove();
-      winterApplyTheme();
+      syncNewYearPreviewBanner();
+      updateEventPhaseUI();
+      applyActiveTheme();
       updateTop();
       renderStats();
       renderHome();
-      if ($("#view-event")?.classList.contains("active")) renderWinterHome();
+      if ($("#view-event")?.classList.contains("active")) {
+        if (winterIsOpen()) renderWinterHome();
+        else renderNewYearHome();
+      }
       AudioManager.playSfx("completeActivity");
-      toast(isFullBackup ? "Đã khôi phục đầy đủ tiến độ, kẹo, avatar và theme!" : "Đã nhập tiến độ cũ. Dữ liệu Noel trên thiết bị hiện tại được giữ nguyên.");
+      toast(isFullBackup ? "Đã khôi phục đầy đủ tiến độ, kẹo, Sao pháo hoa, avatar và theme!" : "Đã nhập tiến độ cũ. Dữ liệu sự kiện trên thiết bị hiện tại được giữ nguyên.");
     } catch (e) {
       console.warn("Không thể nhập bản sao lưu", e);
       toast("Tệp sao lưu không hợp lệ hoặc bị thiếu dữ liệu.");
@@ -8572,7 +9843,7 @@ function importProgress(file) {
 let winterRun = null;
 let winterPreviewOpen = false;
 
-function winterIsOpen() { return Date.now() <= WINTER_END; }
+function winterIsOpen() { return !NY_EARLY_TEST && Date.now() <= WINTER_END; }
 function winterEligibleQuestions() {
   const learned = new Set([...(state.completed || []), ...(state.studied || [])]);
   return lessons.filter(l => learned.has(l.id)).flatMap(l => l.qs);
@@ -8617,6 +9888,8 @@ function winterRechargeText() {
 
 function winterUpdateTimers() {
   winterRefreshEnergy();
+  updateEventPhaseUI();
+  updateNewYearCountdown();
   $$("[data-winter-countdown]").forEach(el => { el.textContent = winterCountdownText(); });
   $$("[data-winter-energy]").forEach(el => { el.textContent = `${winterData.energy}/${WINTER_MAX_ENERGY}`; });
   $$("[data-winter-recharge]").forEach(el => { el.textContent = winterRechargeText(); });
@@ -8624,9 +9897,557 @@ function winterUpdateTimers() {
   $$("[data-winter-energybar]").forEach(el => { el.style.width = (winterData.energy / WINTER_MAX_ENERGY * 100) + "%"; });
 }
 
-function winterApplyTheme() {
-  document.body.classList.toggle("winter-theme-active", !!winterData.themeEquipped || !!winterPreviewOpen);
-  document.body.classList.toggle("winter-theme-preview", !!winterPreviewOpen);
+let nyThemePreview = null;
+
+function ensureNewYearState() {
+  if (!state.newYearData || typeof state.newYearData !== "object") {
+    state.newYearData = newYearDefault();
+  }
+  return state.newYearData;
+}
+
+function saveNewYear(opts = {}) {
+  try {
+    localStorage.setItem(NEWYEAR_STORAGE_KEY, JSON.stringify(ensureNewYearState()));
+  } catch (e) {
+    console.warn("Không thể lưu bộ nhớ đệm sự kiện Tết 2027", e);
+  }
+  save(opts);
+}
+
+function isNewYearEventActive(nowMs = Date.now()) {
+  return (NY_EARLY_TEST && nowMs <= NY_END) || (nowMs >= NY_START && nowMs <= NY_END);
+}
+
+function getEquippedThemeKey() {
+  const ny = ensureNewYearState();
+  if (ny.equippedTheme && ny.equippedTheme !== "default" && ny.ownedThemes.includes(ny.equippedTheme)) {
+    return ny.equippedTheme;
+  }
+  if (winterData?.themeOwned && winterData?.themeEquipped) {
+    return "winter";
+  }
+  return "default";
+}
+
+function applyActiveTheme() {
+  document.body.classList.remove("winter-theme-active", "winter-theme-preview", "ny-theme-champagne", "ny-theme-midnight");
+  if (nyThemePreview && NEWYEAR_THEMES.some(t => t.key === nyThemePreview)) {
+    document.body.classList.add(`ny-theme-${nyThemePreview}`);
+    return;
+  }
+  if (winterPreviewOpen) {
+    document.body.classList.add("winter-theme-active", "winter-theme-preview");
+    return;
+  }
+  const activeKey = getEquippedThemeKey();
+  if (activeKey === "winter") {
+    document.body.classList.add("winter-theme-active");
+  } else if (activeKey === "champagne" || activeKey === "midnight") {
+    document.body.classList.add(`ny-theme-${activeKey}`);
+  }
+}
+
+function winterApplyTheme() { applyActiveTheme(); }
+
+function equipThemeFromProfile(key) {
+  const ny = ensureNewYearState();
+  nyThemePreview = null;
+  winterPreviewOpen = false;
+  $("#winterPreviewBar")?.remove();
+  syncNewYearPreviewBanner();
+
+  if (key === "default") {
+    winterData.themeEquipped = false;
+    ny.equippedTheme = "default";
+    saveWinter({ skipCloud: true });
+    saveNewYear();
+    applyActiveTheme();
+    AudioManager.playSfx("completeActivity");
+    AudioManager.syncCurrentViewTrack();
+    toast("Đã chuyển về giao diện mặc định.");
+  } else if (key === "winter") {
+    if (!winterData?.themeOwned) { toast("Bạn chưa sở hữu Winter Blue Dream."); return; }
+    winterData.themeEquipped = true;
+    ny.equippedTheme = "default";
+    saveWinter({ skipCloud: true });
+    saveNewYear();
+    applyActiveTheme();
+    AudioManager.playSfx("completeActivity");
+    AudioManager.syncCurrentViewTrack();
+    toast("Đã trang bị Winter Blue Dream! ❄️");
+  } else if (key === "champagne" || key === "midnight") {
+    if (!ny.ownedThemes.includes(key)) { toast("Bạn chưa sở hữu theme này."); return; }
+    winterData.themeEquipped = false;
+    ny.equippedTheme = key;
+    saveWinter({ skipCloud: true });
+    saveNewYear();
+    applyActiveTheme();
+    AudioManager.playSfx("completeActivity");
+    AudioManager.syncCurrentViewTrack();
+    const meta = NEWYEAR_THEMES.find(t => t.key === key);
+    toast(`Đã trang bị theme ${meta ? meta.name : key}!`);
+  }
+  openProfile();
+}
+
+function toggleNewYearFrame(frameId) {
+  const ny = ensureNewYearState();
+  if (!ny.ownedFrames.includes(frameId)) return;
+  ny.equippedFrame = ny.equippedFrame === frameId ? "" : frameId;
+  saveNewYear();
+  updateTop();
+  AudioManager.playSfx("select");
+  toast(ny.equippedFrame ? "Đã trang bị khung hồ sơ Mai Vàng! 🌼" : "Đã gỡ khung hồ sơ.");
+  openProfile();
+}
+
+function toggleNewYearEffect(effectId) {
+  const ny = ensureNewYearState();
+  if (!ny.ownedEffects.includes(effectId)) return;
+  ny.equippedEffect = ny.equippedEffect === effectId ? "" : effectId;
+  saveNewYear();
+  AudioManager.playSfx("select");
+  toast(ny.equippedEffect ? "Đã bật hiệu ứng pháo hoa hồ sơ! 🎇" : "Đã tắt hiệu ứng pháo hoa hồ sơ.");
+  openProfile();
+}
+
+function updateEventPhaseUI() {
+  const winterActive = winterIsOpen();
+  const nyActive = isNewYearEventActive();
+  document.body.classList.toggle("winter-event-ended", !winterActive);
+
+  const wPoster = document.querySelector("[data-winter-poster]");
+  if (wPoster) wPoster.classList.toggle("hide", !winterActive);
+
+  const nPoster = document.getElementById("nyPoster");
+  if (nPoster) nPoster.classList.toggle("hide", winterActive || !nyActive);
+
+  const wRoot = document.getElementById("winterRoot");
+  const nRoot = document.getElementById("newYearRoot");
+  const wasWinterVisible = !!(wRoot && !wRoot.classList.contains("hide"));
+  if (wRoot) wRoot.classList.toggle("hide", !winterActive);
+  if (nRoot) nRoot.classList.toggle("hide", winterActive);
+
+  if (!winterActive && $("#view-event")?.classList.contains("active") && (wasWinterVisible || (nRoot && !nRoot.innerHTML.trim()))) {
+    renderNewYearHome();
+  }
+  if (!winterActive && !nyActive && $("#view-event")?.classList.contains("active") && !nyThemePreview) {
+    nav("home");
+  }
+}
+
+function formatSparkleCount(value) {
+  const n = Math.max(0, Number(value) || 0);
+  return Number.isInteger(n) ? String(n) : n.toFixed(1);
+}
+
+function newYearCountdownText() {
+  const ms = Math.max(0, NY_END - Date.now());
+  if (ms <= 0) return "Đã khép lại";
+  const sec = Math.ceil(ms / 1000);
+  const days = Math.floor(sec / 86400);
+  const hours = Math.floor((sec % 86400) / 3600);
+  return `${String(days).padStart(2, "0")} ngày ${String(hours).padStart(2, "0")} giờ`;
+}
+
+function updateNewYearCountdown() {
+  const txt = newYearCountdownText();
+  $$("[data-ny-countdown]").forEach(el => { el.textContent = txt; });
+}
+
+function awardStarPoints(kind, earnedXP) {
+  const ny = ensureNewYearState();
+  const amount = Math.round((Math.max(0, Number(earnedXP) || 0) / 10) * 10) / 10;
+  if (!amount) return 0;
+  ny.sparkles = Math.round((ny.sparkles + amount) * 10) / 10;
+  ny.totalRuns = (ny.totalRuns || 0) + 1;
+  ny.starPointLog = Array.isArray(ny.starPointLog) ? ny.starPointLog : [];
+  ny.starPointLog.unshift({ kind, earnedXP: Math.max(0, Number(earnedXP) || 0), amount, at: new Date().toISOString() });
+  ny.starPointLog = ny.starPointLog.slice(0, 60);
+  saveNewYear();
+  return amount;
+}
+
+function updateNewYearPreviewOffset() {
+  const bar = document.getElementById("nyGlobalPreview");
+  if (!bar || !bar.classList.contains("visible")) {
+    document.documentElement.style.removeProperty("--ny-preview-h");
+    return;
+  }
+  const h = Math.ceil(bar.getBoundingClientRect().height || bar.offsetHeight || 50);
+  document.documentElement.style.setProperty("--ny-preview-h", `${h}px`);
+}
+if (typeof window !== "undefined") {
+  window.addEventListener("resize", () => {
+    if (document.body.classList.contains("ny-preview-active")) updateNewYearPreviewOffset();
+  }, { passive: true });
+}
+
+function syncNewYearPreviewBanner() {
+  let bar = document.getElementById("nyGlobalPreview");
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.id = "nyGlobalPreview";
+    bar.className = "ny-global-preview";
+    bar.innerHTML = '<div><b>👁 ĐANG XEM THỬ THEME</b><span>Chế độ tạm thời · Không ảnh hưởng dữ liệu</span></div><button type="button" data-ny-end-preview>Kết thúc xem thử</button>';
+    document.body.appendChild(bar);
+  }
+  const active = !!nyThemePreview;
+  bar.classList.toggle("visible", active);
+  document.body.classList.toggle("ny-preview-active", active);
+  if (active) {
+    const t = NEWYEAR_THEMES.find(x => x.key === nyThemePreview);
+    const titleEl = bar.querySelector("b");
+    if (titleEl) titleEl.textContent = "👁 XEM THỬ: " + (t ? t.name : "Theme");
+    requestAnimationFrame(updateNewYearPreviewOffset);
+    setTimeout(updateNewYearPreviewOffset, 60);
+  } else {
+    document.documentElement.style.removeProperty("--ny-preview-h");
+  }
+}
+
+function previewNewYearTheme(key) {
+  if (!NEWYEAR_THEMES.some(t => t.key === key)) return;
+  closeModal({ silent: true });
+  nyThemePreview = key;
+  winterPreviewOpen = false;
+  $("#winterPreviewBar")?.remove();
+  applyActiveTheme();
+  syncNewYearPreviewBanner();
+  renderHome();
+  showView("home");
+  toast("Đang xem thử giao diện. Nhấn \"Kết thúc xem thử\" để quay lại sự kiện!");
+}
+
+function cancelNewYearThemePreview() {
+  if (!nyThemePreview) return;
+  nyThemePreview = null;
+  applyActiveTheme();
+  syncNewYearPreviewBanner();
+  if (isNewYearEventActive()) {
+    updateEventPhaseUI();
+    renderNewYearHome();
+    showView("event");
+  } else {
+    renderHome();
+    showView("home");
+  }
+  toast("Đã kết thúc xem thử và trở về giao diện sự kiện.");
+}
+
+function openNewYearEvent() {
+  if (guardThemePreview("vào sự kiện")) return;
+  if (!isNewYearEventActive()) {
+    if (Date.now() < NY_START) {
+      toast("Sự kiện Tết 2027 sẽ chính thức mở vào 00:00 ngày 01/01/2027!");
+    } else {
+      toast("Sự kiện Tết 2027 đã khép lại.");
+    }
+    return;
+  }
+  applyActiveTheme();
+  syncNewYearPreviewBanner();
+  updateEventPhaseUI();
+  renderNewYearHome();
+  showView("event");
+}
+
+function showNewYearGift(buildingId) {
+  const ny = ensureNewYearState();
+  const d = NEWYEAR_DISTRICTS.find(x => x.id === buildingId);
+  if (!d) return;
+  document.getElementById("nyGiftOverlay")?.remove();
+  const claimed = ny.claimedBuildings.includes(buildingId);
+  const r = d.reward;
+  const overlay = document.createElement("div");
+  overlay.className = "ny-gift-overlay";
+  overlay.id = "nyGiftOverlay";
+  overlay.innerHTML = `<div class="ny-gift-box">
+    <div class="gift-icon">${claimed ? "🎁" : r.icon || "🎁"}</div>
+    <div class="eyebrow">THÀNH PHỐ SỬ QUEST · QUÀ CỘT MỐC</div>
+    <h3>${claimed ? "Phần quà đã nhận" : `Quà từ ${esc(d.name)}`}</h3>
+    <p>${claimed ? "Phần thưởng này đã được lưu vào tài khoản của bạn." : `Bạn đã thắp sáng công trình và mở khóa: <b>${esc(r.label)}</b>.`}</p>
+    <div class="ny-building-reward">${r.icon || "🎁"} ${esc(r.label)}</div>
+    <div class="button-row" style="justify-content:center">
+      <button type="button" class="secondary" data-ny-gift-close>Đóng</button>
+      ${claimed ? "" : `<button type="button" class="primary" data-ny-claim="${d.id}">Nhận quà 🎁</button>`}
+    </div>
+  </div>`;
+  document.body.appendChild(overlay);
+}
+
+function claimNewYearGift(id) {
+  if (guardThemePreview("nhận quà sự kiện")) return;
+  const ny = ensureNewYearState();
+  const d = NEWYEAR_DISTRICTS.find(x => x.id === id);
+  if (!d || ny.claimedBuildings.includes(id)) return;
+  if (!ny.litBuildings.includes(id)) { toast("Hãy thắp sáng công trình trước nhé."); return; }
+  const r = d.reward;
+  if (r.type === "xp") addStudyXp(r.value);
+  if (r.type === "badge" && !ny.ownedBadges.includes(r.value)) ny.ownedBadges.push(r.value);
+  if (r.type === "frame" && !ny.ownedFrames.includes(r.value)) {
+    ny.ownedFrames.push(r.value);
+    if (!ny.equippedFrame) ny.equippedFrame = r.value;
+  }
+  if (r.type === "effect" && !ny.ownedEffects.includes(r.value)) {
+    ny.ownedEffects.push(r.value);
+    if (!ny.equippedEffect) ny.equippedEffect = r.value;
+  }
+  if (r.type === "title") {
+    if (!Array.isArray(state.ownedTitles)) state.ownedTitles = [];
+    if (!state.ownedTitles.includes(r.value)) state.ownedTitles.push(r.value);
+  }
+  if (r.type === "avatar" && !ny.ownedAvatars.includes(r.value)) ny.ownedAvatars.push(r.value);
+  if (r.type === "theme" && !ny.ownedThemes.includes(r.value)) ny.ownedThemes.push(r.value);
+  ny.claimedBuildings.push(id);
+  saveNewYear();
+  updateTop();
+  AudioManager.playSfx("itemUnlock");
+  document.getElementById("nyGiftOverlay")?.remove();
+  renderNewYearHome();
+  toast(`Đã nhận ${r.label}! 🎉`);
+}
+
+function lightNewYearDistrict(id) {
+  if (guardThemePreview("thắp sáng công trình")) return;
+  const ny = ensureNewYearState();
+  const d = NEWYEAR_DISTRICTS.find(x => x.id === id);
+  if (!d) return;
+  if (ny.litBuildings.includes(id)) { showNewYearGift(id); return; }
+  if (ny.sparkles < d.cost) {
+    toast(`Cần ${d.cost} Sao pháo hoa tích lũy để thắp sáng ${d.name}.`);
+    return;
+  }
+  ny.litBuildings.push(id);
+  saveNewYear();
+  AudioManager.playSfx("completeActivity");
+  renderNewYearHome();
+  const card = document.querySelector(`[data-ny-building="${id}"]`);
+  if (card) {
+    card.classList.add("lighting");
+    setTimeout(() => card.classList.remove("lighting"), 1500);
+  }
+  setTimeout(() => showNewYearGift(id), 520);
+}
+
+function previewNewYearAvatar(buildingId) {
+  const d = NEWYEAR_DISTRICTS.find(x => x.id === buildingId && x.reward.type === "avatar");
+  if (!d) return;
+  document.getElementById("nyAvatarPreviewOverlay")?.remove();
+  const overlay = document.createElement("div");
+  overlay.className = "ny-gift-overlay";
+  overlay.id = "nyAvatarPreviewOverlay";
+  overlay.innerHTML = `<div class="ny-gift-box">
+    <div class="eyebrow">THÀNH PHỐ SỬ QUEST · XEM TRƯỚC AVATAR</div>
+    <div class="ny-avatar-preview-art">${esc(d.reward.value)}</div>
+    <h3>${esc(d.reward.label)}</h3>
+    <p>Phần thưởng khi thắp sáng <b>${esc(d.name)}</b> (mốc ${d.cost} ✦).</p>
+    <div class="ny-avatar-preview-note">Avatar sẽ được lưu vĩnh viễn vào bộ sưu tập Hồ sơ ngay sau khi bạn nhận quà tại công trình này.</div>
+    <div class="button-row" style="justify-content:center"><button type="button" class="primary" data-ny-avatar-preview-close>Đóng xem trước</button></div>
+  </div>`;
+  document.body.appendChild(overlay);
+}
+
+function renderNewYearCity() {
+  const ny = ensureNewYearState();
+  const totalCount = NEWYEAR_DISTRICTS.length;
+  const totalLabel = String(totalCount).padStart(2, "0");
+  const heights = [138, 178, 214, 232, 168, 206, 224, 256];
+  const widths = [86, 90, 94, 98, 88, 92, 96, 106];
+  const buildings = NEWYEAR_DISTRICTS.map((d, i) => {
+    const isLit = ny.litBuildings.includes(d.id);
+    const claimed = ny.claimedBuildings.includes(d.id);
+    const h = heights[i] || 180;
+    const w = widths[i] || 90;
+    const windows = Array.from({ length: 12 }, (_, j) => `<i class="ny-tower-window w${j + 1}"></i>`).join("");
+    return `<button type="button" style="--tower-h:${h}px;--tower-w:${w}px" class="ny-panorama-building ${isLit ? "lit" : ""} ${claimed ? "claimed" : ""} tower-style-${i % 5}" data-ny-light="${d.id}" data-ny-building="${d.id}" aria-label="${esc(d.name)} – mốc ${d.cost} Sao pháo hoa" title="${esc(d.name)} · ${isLit ? "Đã thắp sáng" : "Mốc " + d.cost + " Sao pháo hoa"}">
+      <span class="ny-tower-number">${String(i + 1).padStart(2, "0")}</span>
+      <span class="ny-tower-structure" style="--tower-h:${h}px;--tower-w:${w}px">
+        <span class="ny-tower-windows">${windows}</span><span class="ny-tower-door"></span>
+        ${isLit ? '<span class="ny-tower-lit-mark">✦</span>' : ""}
+      </span>
+      <span class="ny-tower-ground-label">${claimed ? "✓" : isLit ? "✦" : "·"}</span>
+    </button>`;
+  }).join("");
+
+  const milestones = NEWYEAR_DISTRICTS.map((d, i) => {
+    const isLit = ny.litBuildings.includes(d.id);
+    const claimed = ny.claimedBuildings.includes(d.id);
+    const canLight = ny.sparkles >= d.cost;
+    const stateLabel = claimed ? "Đã nhận quà" : isLit ? "Đã thắp sáng · Chờ nhận quà" : canLight ? "Đủ Sao pháo hoa" : "Chưa đủ Sao";
+    const remaining = Math.max(0, d.cost - ny.sparkles);
+    const previewBtn = d.reward.type === "theme"
+      ? `<button type="button" class="ny-preview-btn" data-ny-preview-theme="${d.reward.value}">👁 Xem thử</button>`
+      : d.reward.type === "avatar"
+        ? `<button type="button" class="ny-preview-btn" data-ny-preview-avatar="${d.id}">👁 Xem trước</button>`
+        : "";
+    const mainBtn = claimed
+      ? `<button type="button" disabled>✓ Đã nhận</button>`
+      : `<button type="button" data-ny-light="${d.id}">${isLit ? "Nhận quà" : canLight ? "Thắp sáng" : "Xem mốc"}</button>`;
+    return `<article class="ny-milestone ${claimed ? "claimed" : ""} ${isLit ? "lit" : ""} ${canLight && !claimed ? "ready" : ""}">
+      <div class="ny-milestone-number">${String(i + 1).padStart(2, "0")}</div>
+      <div class="ny-milestone-main">
+        <div class="ny-milestone-title">${d.icon} ${esc(d.name)}</div>
+        <div class="ny-milestone-gift">🎁 ${esc(d.reward.label)}</div>
+        <div class="ny-milestone-state">${claimed ? "✓" : isLit ? "✦" : canLight ? "●" : "🔒"} ${stateLabel}${!isLit && !claimed && !canLight ? ` · Còn ${formatSparkleCount(remaining)} ✦` : ""}</div>
+      </div>
+      <div class="ny-milestone-unlock">
+        <b>${d.cost} <span>✦</span></b>
+        <small>Sao pháo hoa</small>
+        <div class="ny-milestone-btns">${previewBtn}${mainBtn}</div>
+      </div>
+    </article>`;
+  }).join("");
+
+  const sceneClass = (nyThemePreview || ny.equippedTheme) === "midnight" ? "midnight" : "gold";
+  return `<div class="ny-city-frame">
+    <div class="ny-city-viewport" aria-label="Thành phố Sử Quest, vuốt ngang để xem đủ ${totalCount} công trình">
+      <div class="ny-city-panorama style-${sceneClass}">
+        <div class="ny-panorama-sky"></div><div class="ny-panorama-stars"></div>
+        <span class="ny-panorama-firework fw1">✺</span><span class="ny-panorama-firework fw2">✺</span><span class="ny-panorama-firework fw3">✺</span><span class="ny-panorama-firework fw4">✺</span>
+        <div class="ny-panorama-title">THÀNH PHỐ SỬ QUEST · 2027</div>
+        <div class="ny-panorama-subtitle">Mỗi ánh đèn là một cột mốc tri thức</div>
+        <div class="ny-panorama-buildings">${buildings}</div>
+        <div class="ny-panorama-platform"></div>
+        <div class="ny-panorama-waterfront"></div>
+      </div>
+    </div>
+    <div class="ny-city-scrollbar-note"><span>↔ Vuốt hoặc kéo thanh trượt để dạo quanh thành phố</span><span>${totalCount} CÔNG TRÌNH</span></div>
+    <div class="ny-city-slider-wrap"><span>01</span><input id="nyCitySlider" class="ny-city-range" type="range" min="0" max="1000" step="1" value="0" aria-label="Kéo để cuộn ngang Thành phố Sử Quest"><span>${totalLabel}</span></div>
+  </div>
+  <section class="ny-milestones-section">
+    <div class="ny-milestones-heading">
+      <div><div class="eyebrow">MILESTONE REWARDS</div><h3>🎁 Mốc thắp sáng &amp; phần quà</h3></div>
+      <span class="ny-event-badge">${totalCount} PHẦN QUÀ</span>
+    </div>
+    <p class="ny-panel-intro">Sao pháo hoa được tính theo tổng tích lũy và <b>không bị trừ</b> khi thắp sáng. Danh hiệu nhận được có thể đổi trực tiếp trong Hồ sơ cá nhân.</p>
+    <div class="ny-milestones-grid">${milestones}</div>
+  </section>
+  <p class="ny-scroll-hint">Mẹo: nhấn “Xem thử” ở mốc 4 và mốc 8 để ngắm trước 2 giao diện năm mới trên toàn bộ website.</p>`;
+}
+
+let _nyCityObserver = null;
+function initNewYearCityScroller(initialScroll = 0) {
+  const viewport = document.querySelector(".ny-city-viewport");
+  const slider = document.getElementById("nyCitySlider");
+  if (!viewport || !slider) return;
+  if (_nyCityObserver) {
+    _nyCityObserver.disconnect();
+    _nyCityObserver = null;
+  }
+
+  let isDragging = false;
+  let scrollRaf = 0;
+  const getMaxScroll = () => Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+  const syncSliderFromViewport = () => {
+    const maxScroll = getMaxScroll();
+    const wrap = slider.closest(".ny-city-slider-wrap");
+    if (wrap) wrap.style.opacity = maxScroll <= 2 ? "0.45" : "1";
+    slider.disabled = maxScroll <= 2;
+    slider.value = maxScroll > 0 ? String(Math.round((viewport.scrollLeft / maxScroll) * 1000)) : "0";
+  };
+
+  requestAnimationFrame(() => {
+    const maxScroll = getMaxScroll();
+    viewport.scrollLeft = Math.min(maxScroll, Math.max(0, Number(initialScroll) || 0));
+    syncSliderFromViewport();
+  });
+
+  const endDrag = () => { isDragging = false; };
+  slider.addEventListener("pointerdown", () => { isDragging = true; }, { passive: true });
+  slider.addEventListener("pointerup", endDrag, { passive: true });
+  slider.addEventListener("pointercancel", endDrag, { passive: true });
+  slider.addEventListener("touchstart", () => { isDragging = true; }, { passive: true });
+  slider.addEventListener("touchend", endDrag, { passive: true });
+  slider.addEventListener("change", endDrag, { passive: true });
+
+  slider.addEventListener("input", () => {
+    const maxScroll = getMaxScroll();
+    if (maxScroll <= 0) return;
+    viewport.scrollLeft = (Number(slider.value) / 1000) * maxScroll;
+  });
+
+  viewport.addEventListener("scroll", () => {
+    if (isDragging || scrollRaf) return;
+    scrollRaf = requestAnimationFrame(() => {
+      scrollRaf = 0;
+      syncSliderFromViewport();
+    });
+  }, { passive: true });
+
+  if (typeof ResizeObserver === "function") {
+    _nyCityObserver = new ResizeObserver(() => {
+      if (!isDragging) syncSliderFromViewport();
+    });
+    _nyCityObserver.observe(viewport);
+  }
+}
+
+function renderNewYearHome() {
+  updateNewYearCountdown();
+  const previousCityScroll = document.querySelector(".ny-city-viewport")?.scrollLeft || 0;
+  const root = $("#newYearRoot");
+  if (!root) return;
+  const ny = ensureNewYearState();
+  const totalCount = NEWYEAR_DISTRICTS.length;
+  const litCount = ny.litBuildings.length;
+  const claimedCount = ny.claimedBuildings.length;
+  const allDone = claimedCount === totalCount;
+  const next = NEWYEAR_DISTRICTS.find(d => !ny.litBuildings.includes(d.id));
+  const maxCost = NEWYEAR_DISTRICTS[totalCount - 1].cost;
+  const progress = Math.min(100, Math.round((ny.sparkles / maxCost) * 100));
+
+  root.innerHTML = `<div class="ny-page">
+    <div class="ny-topline">
+      <button type="button" class="soft-btn small" data-ny-action="back">← Trở về lộ trình</button>
+      <div class="ny-currency"><span class="ny-firework-star">✦</span> <b>${formatSparkleCount(ny.sparkles)}</b> Sao pháo hoa</div>
+    </div>
+    <section class="ny-hero">
+      <div class="ny-kicker">✦ THÀNH PHỐ SỬ QUEST · TẾT ĐINH MÙI 2027</div>
+      <h1>Lễ Hội Ánh Sáng<br>Thành Phố Sử Quest ✨</h1>
+      <p>Khi màn đêm giao thừa buông xuống, ${totalCount} công trình biểu tượng của <b>Thành phố Sử Quest</b> đang chờ từng tia sáng tri thức. Hoàn thành bài học, ôn lỗi sai hoặc luyện 10 câu ngẫu nhiên để gom đủ <b>${maxCost} Sao pháo hoa</b> và thắp sáng cả thành phố!</p>
+      <div class="ny-countdown">⏳ Còn lại <b data-ny-countdown>${newYearCountdownText()}</b></div>
+    </section>
+    <div class="ny-metrics">
+      <div class="ny-metric"><div class="metric-icon ny-firework-star">✦</div><b>${formatSparkleCount(ny.sparkles)}/${maxCost}</b><span>SAO PHÁO HOA</span></div>
+      <div class="ny-metric"><div class="metric-icon">🏙️</div><b>${litCount}/${totalCount}</b><span>CÔNG TRÌNH ĐÃ SÁNG</span></div>
+      <div class="ny-metric"><div class="metric-icon">🎁</div><b>${claimedCount}/${totalCount}</b><span>PHẦN QUÀ ĐÃ NHẬN</span></div>
+    </div>
+    <div class="ny-panel">
+      <div class="ny-section-head">
+        <h3>🏙️ Bản đồ Thành phố Sử Quest 2027</h3>
+        <span class="ny-event-badge">${allDone ? "THÀNH PHỐ RỰC SÁNG" : `HÀNH TRÌNH ${litCount}/${totalCount}`}</span>
+      </div>
+      <p class="ny-panel-intro">Mỗi công trình mở khóa ở một mốc Sao pháo hoa tích lũy. Không có cửa hàng — bạn nhận quà trực tiếp khi thắp sáng từng công trình.</p>
+      <div class="ny-event-progress"><span style="width:${progress}%"></span></div>
+      <p class="ny-reward-note">${progress}% hành trình · ${next ? `Công trình tiếp theo: <b>${esc(next.name)}</b> ở mốc ${next.cost} ✦` : "Bạn đã thắp sáng toàn bộ Thành phố Sử Quest!"}</p>
+      ${renderNewYearCity()}
+      ${allDone ? `<div class="keybox" style="margin-top:14px"><strong>🎇 CHÚC MỪNG BẠN ĐÃ THẮP SÁNG TOÀN BỘ THÀNH PHỐ SỬ QUEST!</strong><ul><li>Cả ${totalCount} công trình biểu tượng đã bừng sáng đón năm mới 2027.</li><li>Toàn bộ ${totalCount} phần quà giới hạn đã được lưu giữ vĩnh viễn trong hồ sơ.</li></ul></div>` : ""}
+    </div>
+    <div class="ny-panel">
+      <div class="ny-section-head">
+        <h3><span class="ny-firework-star">✦</span> Cách thu thập Sao pháo hoa</h3>
+        <span class="ny-event-badge">KHÔNG GIỚI HẠN LƯỢT</span>
+      </div>
+      <p class="ny-panel-intro">Sao pháo hoa được cộng tự động sau mỗi lượt học hoàn thành hợp lệ (theo công thức XP nhận được ÷ 10).</p>
+      <div class="ny-star-guide">
+        <div class="ny-star-source"><b>XP ÷ 10 <span class="ny-firework-star">✦</span></b><strong>📖 Bài học</strong><span>Hoàn thành bài học đạt ≥ 65%</span></div>
+        <div class="ny-star-source"><b>XP ÷ 10 <span class="ny-firework-star">✦</span></b><strong>🔁 Ôn lỗi sai</strong><span>Hoàn thành một lượt ôn lỗi sai</span></div>
+        <div class="ny-star-source"><b>XP ÷ 10 <span class="ny-firework-star">✦</span></b><strong>🎲 Ngẫu nhiên 10 câu</strong><span>Hoàn thành lượt ôn tập tổng hợp</span></div>
+      </div>
+      <p class="ny-reward-note" style="margin-top:10px">Ví dụ: nhận được 60 XP trong lượt học → bạn nhận thêm <b>6 Sao pháo hoa</b>.</p>
+    </div>
+    <div class="ny-panel">
+      <div class="ny-section-head">
+        <h3>🎁 Bộ sưu tập vĩnh viễn</h3>
+        <span class="ny-event-badge">${claimedCount}/${totalCount} ĐÃ NHẬN</span>
+      </div>
+      <div class="ny-no-shop-note">Toàn bộ avatar và theme <b>Winter Blue Dream</b> bạn đã nhận từ sự kiện Noel vẫn được giữ nguyên và sử dụng bình thường trong Hồ sơ cá nhân. Mọi avatar, danh hiệu và theme Tết 2027 cũng sẽ được lưu vĩnh viễn và tự động đồng bộ qua tài khoản!</div>
+    </div>
+    <div class="footer-note">THÀNH PHỐ SỬ QUEST · TẾT 2027 · Dữ liệu sự kiện được lưu kèm tiến độ và đồng bộ đám mây.</div>
+  </div>`;
+  initNewYearCityScroller(previousCityScroll);
 }
 
 function winterShowPreviewBar() {
@@ -8642,7 +10463,9 @@ function winterShowPreviewBar() {
 
 function winterStartThemePreview() {
   winterPreviewOpen = true;
-  winterApplyTheme();
+  nyThemePreview = null;
+  syncNewYearPreviewBanner();
+  applyActiveTheme();
   nav("home");
   winterShowPreviewBar();
   toast("Đang xem thử theme. Chế độ này chỉ để ngắm giao diện; bài học và lượt săn kẹo đang tạm khóa nhé!");
@@ -8650,23 +10473,39 @@ function winterStartThemePreview() {
 
 function winterEndThemePreview() {
   winterPreviewOpen = false;
-  winterApplyTheme();
+  applyActiveTheme();
   $("#winterPreviewBar")?.remove();
-  renderWinterShop();
-  showView("event");
+  if (winterIsOpen()) {
+    renderWinterShop();
+    showView("event");
+  } else {
+    nav("home");
+  }
 }
 
 function winterGoPreviewShop() {
+  if (!winterIsOpen()) { winterEndThemePreview(); return; }
   renderWinterShop();
   showView("event");
   winterShowPreviewBar();
 }
 
-function winterOpen() { renderWinterHome(); showView("event"); }
+function winterOpen() {
+  if (guardThemePreview("vào sự kiện")) return;
+  if (!winterIsOpen()) {
+    if (isNewYearEventActive()) openNewYearEvent();
+    else nav("home");
+    return;
+  }
+  renderWinterHome();
+  showView("event");
+}
 
 function handleOpenWinterPoster() {
-  if (winterPreviewOpen) {
-    toast("Đang xem thử theme — hãy kết thúc xem thử trước khi vào sự kiện nhé.");
+  if (guardThemePreview("vào sự kiện")) return;
+  if (!winterIsOpen()) {
+    if (isNewYearEventActive()) openNewYearEvent();
+    else toast("Sự kiện Mùa Tuyết Kẹo Ngọt đã khép lại. Quà và theme bạn đã nhận vẫn được lưu trong Hồ sơ!");
     return;
   }
   if (winterRun) winterAbandonRun();
@@ -8789,7 +10628,7 @@ function winterPickQuestion() {
 }
 
 function winterStartRun() {
-  if (winterPreviewOpen) { toast("Đang xem thử theme — hãy kết thúc xem thử trước khi săn kẹo nhé."); return; }
+  if (guardThemePreview("săn kẹo tuyết")) return;
   winterRefreshEnergy();
   if (!winterIsOpen()) { toast("Sự kiện đã khép lại."); return; }
   if (winterData.energy <= 0) { toast("Năng lượng đang hồi. Bạn quay lại sau nhé!"); renderWinterHome(); return; }
@@ -9026,6 +10865,7 @@ function winterBuyAvatar(icon) {
 }
 
 function winterToggleTheme() {
+  const ny = ensureNewYearState();
   if (!winterData.themeOwned) {
     if (winterData.candies < 300) {
       AudioManager.playSfx("wrong");
@@ -9035,28 +10875,24 @@ function winterToggleTheme() {
     winterData.candies -= 300;
     winterData.themeOwned = true;
     winterData.themeEquipped = true;
+    ny.equippedTheme = "default";
     AudioManager.playSfx("itemUnlock");
     toast("Đã đổi theme Winter Blue Dream! ❄️");
   } else {
     winterData.themeEquipped = !winterData.themeEquipped;
+    if (winterData.themeEquipped) ny.equippedTheme = "default";
     AudioManager.playSfx("completeActivity");
     toast(winterData.themeEquipped ? "Đã trang bị theme mùa đông!" : "Đã gỡ theme mùa đông.");
   }
-  saveWinter();
-  winterApplyTheme();
+  saveWinter({ skipCloud: true });
+  saveNewYear();
+  applyActiveTheme();
   AudioManager.syncCurrentViewTrack();
   renderWinterShop();
 }
 
 function winterToggleThemeFromProfile() {
-  if (!winterData.themeOwned) { toast("Bạn chưa sở hữu theme này. Hãy ghé cửa hàng Noel nhé!"); return; }
-  winterData.themeEquipped = !winterData.themeEquipped;
-  saveWinter();
-  winterApplyTheme();
-  AudioManager.playSfx("completeActivity");
-  AudioManager.syncCurrentViewTrack();
-  toast(winterData.themeEquipped ? "Đã trang bị Winter Blue Dream! ❄️" : "Đã chuyển về theme mặc định.");
-  openProfile();
+  equipThemeFromProfile(getEquippedThemeKey() === "winter" ? "default" : "winter");
 }
 
 function winterToggleMusic() {
@@ -9195,6 +11031,54 @@ document.addEventListener("click", e => {
       winterEndThemePreview();
       AudioManager.syncCurrentViewTrack();
     }
+    return;
+  }
+
+  if (e.target.closest("[data-ny-end-preview]") || e.target.closest("[data-ny-cancel-preview]")) {
+    AudioManager.playSfx("click");
+    cancelNewYearThemePreview();
+    return;
+  }
+  if (e.target.closest("#nyPoster") || e.target.closest("[data-ny-poster]")) {
+    AudioManager.playSfx("click");
+    openNewYearEvent();
+    return;
+  }
+  const nyAction = e.target.closest("[data-ny-action]");
+  if (nyAction) {
+    AudioManager.playSfx("click");
+    if (nyAction.dataset.nyAction === "back") nav("home");
+    else if (nyAction.dataset.nyAction === "home") openNewYearEvent();
+    return;
+  }
+  const nyLight = e.target.closest("[data-ny-light]");
+  if (nyLight) {
+    lightNewYearDistrict(nyLight.dataset.nyLight);
+    return;
+  }
+  const nyClaim = e.target.closest("[data-ny-claim]");
+  if (nyClaim) {
+    claimNewYearGift(nyClaim.dataset.nyClaim);
+    return;
+  }
+  if (e.target.closest("[data-ny-gift-close]") || e.target.id === "nyGiftOverlay") {
+    document.getElementById("nyGiftOverlay")?.remove();
+    return;
+  }
+  const nyAvatarPreview = e.target.closest("[data-ny-preview-avatar]");
+  if (nyAvatarPreview) {
+    AudioManager.playSfx("click");
+    previewNewYearAvatar(nyAvatarPreview.dataset.nyPreviewAvatar);
+    return;
+  }
+  if (e.target.closest("[data-ny-avatar-preview-close]") || e.target.id === "nyAvatarPreviewOverlay") {
+    document.getElementById("nyAvatarPreviewOverlay")?.remove();
+    return;
+  }
+  const nyPreview = e.target.closest("[data-ny-preview-theme]");
+  if (nyPreview) {
+    AudioManager.playSfx("click");
+    previewNewYearTheme(nyPreview.dataset.nyPreviewTheme);
     return;
   }
 
@@ -9363,12 +11247,33 @@ document.addEventListener("click", e => {
     window.SuQuestCloud?.resolveConflict?.(choice);
     return;
   }
+  const equipThemeBtn = e.target.closest("[data-equip-theme]");
+  if (equipThemeBtn) {
+    equipThemeFromProfile(equipThemeBtn.dataset.equipTheme);
+    return;
+  }
+  const nyFrameBtn = e.target.closest("[data-toggle-ny-frame]");
+  if (nyFrameBtn) {
+    toggleNewYearFrame(nyFrameBtn.dataset.toggleNyFrame);
+    return;
+  }
+  const nyEffectBtn = e.target.closest("[data-toggle-ny-effect]");
+  if (nyEffectBtn) {
+    toggleNewYearEffect(nyEffectBtn.dataset.toggleNyEffect);
+    return;
+  }
   if (e.target.closest("[data-profile-theme]")) { winterToggleThemeFromProfile(); return; }
   if (e.target.closest("[data-profile-shop]")) {
     closeModal({ silent: true });
     AudioManager.playSfx("click");
-    renderWinterShop();
-    showView("event");
+    if (winterIsOpen()) {
+      renderWinterShop();
+      showView("event");
+    } else if (isNewYearEventActive()) {
+      openNewYearEvent();
+    } else {
+      nav("home");
+    }
     return;
   }
 
@@ -9794,6 +11699,12 @@ document.addEventListener("keydown", e => {
     goHomeFromBrand();
     return;
   }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-ny-poster]")) {
+    e.preventDefault();
+    AudioManager.playSfx("click");
+    openNewYearEvent();
+    return;
+  }
   if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-winter-poster]")) {
     e.preventDefault();
     AudioManager.playSfx("click");
@@ -9852,13 +11763,15 @@ $("#tutorSuggestions").innerHTML = [
 ].map(s => `<button data-suggest="${esc(s)}">${esc(s)}</button>`).join("");
 
 applyReducedEffectsClass();
+updateEventPhaseUI();
 renderHome();
 renderRank({ skipFetch: true });
 renderChallenges();
 renderMistakes();
 updateTop();
 syncAudioUI();
-winterApplyTheme();
+applyActiveTheme();
+syncNewYearPreviewBanner();
 document.body.classList.add("home-view");
 AudioManager.syncBgmForView("home");
 winterUpdateTimers();
@@ -10082,18 +11995,24 @@ function applyPackageToApp(pkg) {
 
     winterRun = null;
     winterPreviewOpen = false;
+    nyThemePreview = null;
     $("#winterPreviewBar")?.remove();
+    syncNewYearPreviewBanner();
+    updateEventPhaseUI();
     applyReducedEffectsClass();
     AudioManager.applySettingsUpdate();
     syncAudioUI();
-    winterApplyTheme();
+    applyActiveTheme();
     updateTop();
     renderHome();
     if ($("#view-rank")?.classList.contains("active")) renderRank();
     renderChallenges();
     renderMistakes();
     renderStats();
-    if ($("#view-event")?.classList.contains("active")) renderWinterHome();
+    if ($("#view-event")?.classList.contains("active")) {
+      if (winterIsOpen()) renderWinterHome();
+      else renderNewYearHome();
+    }
   } finally {
     applyingRemote = false;
   }
